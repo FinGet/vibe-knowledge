@@ -68,6 +68,23 @@ function synth(text, out) {
     const body = JSON.stringify({ text, model_id: voice.model ?? "eleven_multilingual_v2", voice_settings: { stability: 0.45, similarity_boost: 0.8, speed: voice.speed ?? 1.05 } });
     const r = spawnSync("curl", ["-sS", "-f", "-X", "POST", `https://api.elevenlabs.io/v1/text-to-speech/${id}?output_format=mp3_44100_128`, "-H", `xi-api-key: ${key}`, "-H", "Content-Type: application/json", "--data-binary", "@-", "-o", tmp], { input: body, encoding: "utf8" });
     if (r.status !== 0) throw new Error(`ElevenLabs 失败：${r.stderr}`);
+  } else if (voice.provider === "qwen" || voice.provider === "clone") {
+    const bin = join(process.env.HOME ?? "", "AI-Models/bin/my-tts");
+    const wav = `${out}.tmp.wav`;
+    const cliArgs = [
+      "--text", text,
+      "--out", wav,
+      "--voice", voice.voice ?? "sc",
+      "--lang", voice.lang ?? "Chinese",
+      "--speed", String(voice.speed ?? 1.0),
+    ];
+    if (voice.model) cliArgs.push("--model", voice.model);
+    if (voice.refAudio) cliArgs.push("--ref-audio", voice.refAudio);
+    if (voice.refText) cliArgs.push("--ref-text", voice.refText);
+    const r = spawnSync(bin, cliArgs, { encoding: "utf8" });
+    if (r.status !== 0) throw new Error(`my-tts 失败：${r.stderr || r.stdout}`);
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-i", wav, "-ar", "44100", "-b:a", "192k", tmp]);
+    execFileSync("rm", [wav]);
   } else if (voice.provider === "say") {
     const aiff = `${out}.aiff`;
     execFileSync("say", ["-v", voice.name.startsWith("zh-") ? "Tingting" : voice.name, "-r", "210", "-o", aiff, text]);
