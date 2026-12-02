@@ -2,7 +2,7 @@ import React, { useLayoutEffect, useRef } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import type { CameraState } from "./camera";
 import type { ReactiveField } from "./reactive";
-import { H, useTheme, W } from "./theme";
+import { H, isLightTheme, useTheme, W } from "./theme";
 import { rand } from "./kit";
 
 export type CanvasBgEffect = "threads" | "dot-grid" | "orb" | "constellation";
@@ -33,16 +33,22 @@ const rgba = (rgb: [number, number, number], a: number) => `rgba(${rgb[0]},${rgb
  * - 虚拟交互指针靠近处丝线轻柔避让；
  * - 旁白卡点 / 切镜脉冲沿丝线向外传播高亮涟漪。
  */
+type Palette = {
+  accent: [number, number, number];
+  secondary: [number, number, number];
+  hot: [number, number, number];
+  light: boolean;
+};
+
 function drawThreads(
   ctx: CanvasRenderingContext2D,
   frame: number,
-  accent: [number, number, number],
-  violet: [number, number, number],
-  hot: [number, number, number],
+  pal: Palette,
   camera: CameraState | undefined,
   reactive: ReactiveField,
   intensity: number,
 ) {
+  const { accent, secondary, hot, light } = pal;
   const t = frame / 30;
   const cx = camera?.x ?? 0;
   const cy = camera?.y ?? 0;
@@ -51,7 +57,7 @@ function drawThreads(
   const stepX = 32;
 
   ctx.save();
-  ctx.globalCompositeOperation = "lighter";
+  ctx.globalCompositeOperation = light ? "source-over" : "lighter";
 
   for (let i = 0; i < lines; i++) {
     const u = i / (lines - 1); // 0..1
@@ -60,9 +66,8 @@ function drawThreads(
     const phase = i * 0.55 + t * (0.65 + (i % 3) * 0.18) - cx * 0.0009 * depth;
     const amp = (18 + (i % 4) * 11) * (1 + speed * 0.85);
 
-    // 按垂直位置在紫 → 主题强调色 → 珊瑚热色之间渐变
-    const col = i % 7 === 0 ? hot : i % 2 === 0 ? accent : violet;
-    const baseAlpha = (0.09 + 0.14 * Math.sin(u * Math.PI) + speed * 0.12) * intensity;
+    const col = i % 7 === 0 ? hot : i % 2 === 0 ? accent : secondary;
+    const baseAlpha = (light ? 0.08 + 0.12 * Math.sin(u * Math.PI) + speed * 0.1 : 0.09 + 0.14 * Math.sin(u * Math.PI) + speed * 0.12) * intensity;
 
     ctx.beginPath();
     let maxBoost = 0;
@@ -120,13 +125,12 @@ function drawThreads(
 function drawDotGrid(
   ctx: CanvasRenderingContext2D,
   frame: number,
-  accent: [number, number, number],
-  violet: [number, number, number],
-  hot: [number, number, number],
+  pal: Palette,
   camera: CameraState | undefined,
   reactive: ReactiveField,
   intensity: number,
 ) {
+  const { accent, secondary, hot, light } = pal;
   const cx = camera?.x ?? 0;
   const cy = camera?.y ?? 0;
   const cz = camera?.z ?? 0;
@@ -137,7 +141,7 @@ function drawDotGrid(
   const zBreath = 1 + Math.sin(cz * 0.0005 + frame * 0.015) * 0.02;
 
   ctx.save();
-  ctx.globalCompositeOperation = "lighter";
+  ctx.globalCompositeOperation = light ? "source-over" : "lighter";
 
   for (let gx = -spacing; gx <= W + spacing; gx += spacing) {
     for (let gy = -spacing; gy <= H + spacing; gy += spacing) {
@@ -184,7 +188,7 @@ function drawDotGrid(
       const edgeY = 1 - Math.pow((y - H / 2) / (H * 0.62), 2);
       const vignette = Math.max(0.08, Math.min(1, edgeX * edgeY));
       const alpha = (0.14 + boost * 0.72) * vignette * intensity;
-      const col = useHot ? hot : boost > 0.18 ? accent : violet;
+      const col = useHot ? hot : boost > 0.18 ? accent : secondary;
 
       // 高速运镜时把点轻微拉成速度短线
       if (speed > 0.14 && boost < 0.3) {
@@ -217,13 +221,12 @@ function drawDotGrid(
 function drawOrb(
   ctx: CanvasRenderingContext2D,
   frame: number,
-  accent: [number, number, number],
-  violet: [number, number, number],
-  hot: [number, number, number],
+  pal: Palette,
   camera: CameraState | undefined,
   reactive: ReactiveField,
   intensity: number,
 ) {
+  const { accent, secondary, hot, light } = pal;
   const t = frame / 30;
   const cx = camera?.x ?? 0;
   const cy = camera?.y ?? 0;
@@ -236,12 +239,12 @@ function drawOrb(
   const baseR = 290 + Math.sin(t * 1.1) * 14 + energy * 42;
 
   ctx.save();
-  ctx.globalCompositeOperation = "lighter";
+  ctx.globalCompositeOperation = light ? "source-over" : "lighter";
 
   // 柔和外光晕
   const glow = ctx.createRadialGradient(orbX, orbY, baseR * 0.25, orbX, orbY, baseR * 1.85);
-  glow.addColorStop(0, rgba(violet, (0.14 + energy * 0.12) * intensity));
-  glow.addColorStop(0.55, rgba(accent, (0.11 + energy * 0.1) * intensity));
+  glow.addColorStop(0, rgba(secondary, (light ? 0.07 : 0.14 + energy * 0.12) * intensity));
+  glow.addColorStop(0.55, rgba(accent, (light ? 0.05 : 0.11 + energy * 0.1) * intensity));
   glow.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = glow;
   ctx.beginPath();
@@ -260,7 +263,7 @@ function drawOrb(
   const rings = 5;
   const steps = 96;
   for (let k = 0; k < rings; k++) {
-    const col = k === 0 ? accent : k === 4 ? hot : violet;
+    const col = k === 0 ? accent : k === 4 ? hot : secondary;
     const r0 = baseR + (k - 2) * 14;
     const turb = (12 + k * 4) * (1 + energy * 1.15);
     ctx.beginPath();
@@ -320,13 +323,12 @@ function drawOrb(
 function drawConstellation(
   ctx: CanvasRenderingContext2D,
   frame: number,
-  accent: [number, number, number],
-  violet: [number, number, number],
-  hot: [number, number, number],
+  pal: Palette,
   camera: CameraState | undefined,
   reactive: ReactiveField,
   intensity: number,
 ) {
+  const { accent, secondary, hot, light } = pal;
   const cx = camera?.x ?? 0;
   const cy = camera?.y ?? 0;
   const cz = camera?.z ?? 0;
@@ -360,12 +362,12 @@ function drawConstellation(
       }
     }
 
-    const col = i % 9 === 0 ? hot : i % 3 === 0 ? accent : violet;
-    pts.push({ x, y, depth, r: (1.5 + depth * 2.2) + boost * 2.2, boost, col });
+    const col = i % 9 === 0 ? hot : i % 3 === 0 ? accent : secondary;
+    pts.push({ x, y, depth, r: 1.5 + depth * 2.2 + boost * 2.2, boost, col });
   }
 
   ctx.save();
-  ctx.globalCompositeOperation = "lighter";
+  ctx.globalCompositeOperation = light ? "source-over" : "lighter";
 
   // 星座连线（高速运镜时柔和淡出，落位后清晰呈现）
   const lineFade = Math.max(0.2, 1 - speed * 0.65);
@@ -377,7 +379,7 @@ function drawConstellation(
       const d = Math.hypot(a.x - b.x, a.y - b.y);
       if (d < maxDist) {
         const k = (1 - d / maxDist) * lineFade * (0.24 + Math.max(a.boost, b.boost) * 0.48) * intensity;
-        ctx.strokeStyle = rgba(a.boost > 0.25 || b.boost > 0.25 ? accent : violet, k);
+        ctx.strokeStyle = rgba(a.boost > 0.25 || b.boost > 0.25 ? accent : secondary, k);
         ctx.lineWidth = 0.85 + Math.max(a.boost, b.boost) * 1.1;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
@@ -421,25 +423,30 @@ export const SpaceFxLayer: React.FC<FxProps> = ({ effect, accent, camera, reacti
     if (!ctx) return;
 
     ctx.clearRect(0, 0, W, H);
-    const accRgb = hexRgb(accent);
-    const vioRgb = hexRgb(t.accents.violet ?? "#9B6BFF");
-    const hotRgb = hexRgb(t.hot);
+    const light = isLightTheme(t);
+    const pal: Palette = {
+      accent: hexRgb(accent),
+      // 浅色主题用墨灰/冷色作底线，深色主题用主题冷色或辅色，彻底去掉写死的紫色
+      secondary: hexRgb(light ? t.dim : t.cool),
+      hot: hexRgb(t.hot),
+      light,
+    };
 
     switch (effect) {
       case "threads":
-        drawThreads(ctx, frame, accRgb, vioRgb, hotRgb, camera, reactive, intensity);
+        drawThreads(ctx, frame, pal, camera, reactive, intensity);
         break;
       case "dot-grid":
-        drawDotGrid(ctx, frame, accRgb, vioRgb, hotRgb, camera, reactive, intensity);
+        drawDotGrid(ctx, frame, pal, camera, reactive, intensity);
         break;
       case "orb":
-        drawOrb(ctx, frame, accRgb, vioRgb, hotRgb, camera, reactive, intensity);
+        drawOrb(ctx, frame, pal, camera, reactive, intensity);
         break;
       case "constellation":
-        drawConstellation(ctx, frame, accRgb, vioRgb, hotRgb, camera, reactive, intensity);
+        drawConstellation(ctx, frame, pal, camera, reactive, intensity);
         break;
     }
-  }, [effect, accent, frame, camera, reactive, intensity, t.accents.violet, t.hot]);
+  }, [effect, accent, frame, camera, reactive, intensity, t]);
 
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>

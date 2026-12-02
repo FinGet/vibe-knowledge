@@ -2,7 +2,7 @@ import React, { useLayoutEffect, useRef } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import type { CameraState } from "./camera";
 import type { ReactiveField } from "./reactive";
-import { H, useTheme, W } from "./theme";
+import { H, isLightTheme, useTheme, W } from "./theme";
 
 export type ShaderBgEffect = "aurora" | "iridescence" | "beams";
 
@@ -123,11 +123,10 @@ void main() {
   float ring = exp(-pow((distPulse - uPulseProg * 1.15) * 7.5, 2.0)) * uPulseStr;
 
   vec3 col = vec3(0.0);
-  vec3 coolCyan = mix(uAccent, vec3(0.22, 0.86, 1.0), 0.35);
   col += uViolet * aurora1 * (0.48 + uSpeed * 0.28);
-  col += coolCyan * aurora2 * (0.44 + uEnergy * 0.24);
+  col += uAccent * aurora2 * (0.44 + uEnergy * 0.24);
   col += uHot * (aurora1 * aurora2 * 0.55 + ring * 0.45);
-  col += coolCyan * ring * 0.38;
+  col += uAccent * ring * 0.38;
 
   // 边缘柔和衰减，保证前景字幕与图表高对比度
   float vig = smoothstep(1.25, 0.25, length(p * vec2(0.85, 1.05)));
@@ -352,8 +351,10 @@ export const SpaceShaderLayer: React.FC<ShaderProps> = ({ effect, accent, camera
     gl.useProgram(prog);
 
     const lead = reactive.impulses.reduce((best, imp) => (!best || imp.strength > best.strength ? imp : best), reactive.impulses[0]);
+    const light = isLightTheme(t);
     const acc = hexRgb01(accent);
-    const vio = hexRgb01(t.accents.violet ?? "#9B6BFF");
+    // 完全使用当前主题冷色/热色，不再写死紫色
+    const sec = hexRgb01(t.cool);
     const hot = hexRgb01(t.hot);
 
     gl.uniform1f(loc.uTime, frame / 30);
@@ -366,13 +367,13 @@ export const SpaceShaderLayer: React.FC<ShaderProps> = ({ effect, accent, camera
     gl.uniform2f(loc.uPulsePos, lead ? lead.x / W : 0.5, lead ? 1 - lead.y / H : 0.5);
     gl.uniform1f(loc.uPulseProg, lead ? lead.progress : 1);
     gl.uniform1f(loc.uPulseStr, lead ? lead.strength : 0);
-    gl.uniform1f(loc.uIntensity, intensity);
+    gl.uniform1f(loc.uIntensity, light ? intensity * 0.42 : intensity);
     gl.uniform3f(loc.uAccent, acc[0], acc[1], acc[2]);
-    gl.uniform3f(loc.uViolet, vio[0], vio[1], vio[2]);
+    gl.uniform3f(loc.uViolet, sec[0], sec[1], sec[2]);
     gl.uniform3f(loc.uHot, hot[0], hot[1], hot[2]);
 
     gl.drawArrays(gl.TRIANGLES, 0, 6);
-  }, [effect, accent, frame, camera, reactive, intensity, t.accents.violet, t.hot]);
+  }, [effect, accent, frame, camera, reactive, intensity, t]);
 
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>

@@ -300,7 +300,45 @@ const space = (): Theme => {
   };
 };
 
-export const THEMES: Record<string, () => Theme> = { neon, blueprint, chalk, labbook, iso, yingzao, signal, zhangben, space };
+// 极简画廊（浅色 3D 空间）：暖白雾面空间 + 石墨黑字 + 朱砂红（唯一热色）+ 克莱因蓝
+const gallery = (): Theme => {
+  const hot = "#E5482B";
+  const cool = "#2B5CE6";
+  return {
+    id: "gallery",
+    background: "grid",
+    chrome: "hud",
+    enter: "lift",
+    bg: "#F4F3EE",
+    bg2: "#ECEAE2",
+    ink: "#171A21",
+    dim: "#686D78",
+    faint: "rgba(23,26,33,0.08)",
+    hot,
+    cool,
+    accents: { cyan: cool, violet: "#5A4FCF", magenta: hot, amber: "#D97706", green: "#1E8E64", red: hot, hot, cool, ink: "#171A21" },
+    glowK: 0,
+    grain: 0.25,
+    font: { display: `${fam("notoSansSC")}, ${ZH_SANS}`, body: ZH_SANS, num: `${fam("archivo")}, ${ZH_SANS}`, label: `${fam("plexMono")}, ${ZH_SANS}` },
+    displayWeight: 900,
+    radius: 18,
+    panel: "rgba(255,255,255,0.82)",
+    subtitle: { color: "#14171F", shadow: "0 0 12px rgba(244,243,238,0.98), 0 0 4px rgba(244,243,238,1)", weight: 700 },
+  };
+};
+
+export const THEMES: Record<string, () => Theme> = { neon, blueprint, chalk, labbook, iso, yingzao, signal, zhangben, space, gallery };
+
+/** 判断当前主题是否为浅色底（根据 bg 相对亮度自动适配混合模式与阴影）。 */
+export const isLightTheme = (t: Theme): boolean => {
+  const m = /^#?([0-9a-f]{6})$/i.exec(t.bg.trim());
+  if (!m) return false;
+  const n = parseInt(m[1], 16);
+  const r = (n >> 16) & 255;
+  const g = (n >> 8) & 255;
+  const b = n & 255;
+  return 0.299 * r + 0.587 * g + 0.114 * b > 155;
+};
 
 const cache = new Map<string, Theme>();
 export const getTheme = (id?: string, overrides?: Partial<Theme>): Theme => {

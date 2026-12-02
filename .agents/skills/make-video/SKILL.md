@@ -25,10 +25,10 @@ description: 一句话生成一条「Vibe 知识大赏」风格的横屏科普�
 
 ## 第 2 步：定视觉方向（每期都要做，不能跳过）
 
-先读 `.claude/skills/frontend-design/SKILL.md`。核心原则：**视觉从题材本身长出来**。每期的配色、字体、外框、动效都要能说出「为什么是这个题材的」。
+先读 `.agents/skills/frontend-design/SKILL.md`。核心原则：**视觉从题材本身长出来**。每期的配色、字体、外框、动效都要能说出「为什么是这个题材的」。
 
 1. **找题材的视觉母语**：这个领域的人平时看什么图？航空看工程图纸和风洞烟流，数学看黑板推导，生物和心理看实验记录本，天文看星图，经济看 K 线和报表，历史看地图和档案。
-2. **选主题**：在 script.json 里写 `"theme"`：
+2. **选主题（颜色与材质）**：在 script.json 里写 `"theme"`：
 
    | theme | 视觉 | 适合 |
    |---|---|---|
@@ -36,12 +36,20 @@ description: 一句话生成一条「Vibe 知识大赏」风格的横屏科普�
    | `iso` | 暖灰等轴网格纸 + 墨线 + 琥珀色，等轴测建模（`src/iso.tsx`） | 建筑、机械内部结构、城市系统、「剖开看里面怎么动」 |
    | `chalk` | 墨绿黑板 + 粉笔白 + 粉笔黄 | 数学、物理推导、公式多的题材 |
    | `labbook` | 冷灰方格纸 + 墨蓝 + 红铅笔，浅色 | 生物、心理、社会实验、统计 |
+   | `gallery` | 暖白极简画廊 + 石墨黑 + 朱砂红 + 克莱因蓝，浅色 HUD | 设计、商业、心理学、人物与生活科普 |
+   | `space` | 深空暗底 + 视差星场 + 空间 HUD | 宇宙、AI、抽象概念与宏观系统 |
    | `neon` | 暗底霓虹粒子 | 科技、AI、赛博题材。**别把它当默认值** |
 
-   都不合适时，用 `"themeOverrides"` 覆盖颜色（`bg` `bg2` `ink` `dim` `faint` `hot` `cool` `accents` `panel`），或在 `src/theme.ts` 里加一个新主题。新主题的配色可以参考 `.claude/skills/theme-factory/themes/`；`ui-ux-pro-max` 的配色库偏向网页产品，只在题材贴近时参考。
-3. **配色纪律**：4～6 个颜色。**全片只有一个「热」强调色**（`hot`），只用来标最重要的东西，比如升力、低压、结论。其余信息用 `ink`、`dim`、`cool` 区分。
-4. **避开「AI 味」**：不要全大写的英文小标签，不要「A · B」这种中点拼接，不要用 `→` 当装饰，不要每个画面都是一样的大圆角卡片，不要单词高亮堆满屏。高亮 `**…**` 每个画面最多一处。
-5. **把力气花在一个地方**：全片要有一个「啊哈」画面，通常是一个专属动画，并且要做到经得起推敲。能用真实数据或真实模型算出来的，就不要手摆。比如飞机那期的机翼绕流用 Joukowski 势流解析解（`src/episodes/fei-ji/flow.ts`），台北 101 那期的对照实验用两自由度振动模型（`src/episodes/tai-bei-101/tmd.ts`）。
+   都不合适时，优先从 `.agents/skills/theme-factory/themes/`（10 套专业配色）挑一套贴合题材的配色，用 `"themeOverrides"` 覆盖颜色（`bg` `bg2` `ink` `dim` `faint` `hot` `cool` `accents` `panel`），或在 `src/theme.ts` 里加一个新主题；`ui-ux-pro-max` 的配色库偏向网页产品，只在题材贴近时参考。
+3. **选空间镜头与交互背景（与颜色正交的基础物料）**：
+   - **`"camera": "spatial"`**：开启 3D 空间运镜（13 种弯曲轨迹自动防重复编排 + 景深飞掠 + 片尾自动拉远俯瞰整张知识星图）。任意深色/浅色主题都可开启，单个场景还可用 `"move"`（如 `"spiral-dive"` / `"orbit-arc"` / `"punch-in"` / `"slingshot"`）或 `"pose"` 微调。
+   - **`"bgEffect"`**：可选叠加随镜头速度 + 旁白卡点脉冲实时响应的交互背景（自动适配深浅色主题）：
+     - Canvas 2D：`threads`（交互光丝）、`dot-grid`（磁力点阵冲击波）、`orb`（呼吸能量环）、`constellation`（3D 星座连线）
+     - WebGL Shader：`aurora`（流体极光）、`iridescence`（液态虹彩）、`beams`（3D 体积光束）
+     - 不需要时写 `"none"` 或省略。
+4. **配色纪律**：4～6 个颜色。**全片只有一个「热」强调色**（`hot`），只用来标最重要的东西，比如升力、低压、结论。其余信息用 `ink`、`dim`、`cool` 区分。
+5. **避开「AI 味」**：不要全大写的英文小标签，不要「A · B」这种中点拼接，不要用 `→` 当装饰，不要每个画面都是一样的大圆角卡片，不要单词高亮堆满屏。高亮 `**…**` 每个画面最多一处。
+6. **把力气花在一个地方**：全片要有一个「啊哈」画面，通常是一个专属动画，并且要做到经得起推敲。能用真实数据或真实模型算出来的，就不要手摆。比如飞机那期的机翼绕流用 Joukowski 势流解析解（`src/episodes/fei-ji/flow.ts`），台北 101 那期的对照实验用两自由度振动模型（`src/episodes/tai-bei-101/tmd.ts`）。
 
 ## 第 3 步：写 `public/episodes/<slug>/script.json`
 
@@ -54,6 +62,8 @@ slug 用小写拼音或英文加连字符，例如 `shang-zeng`、`fei-ji`。
   "series": "VIBE 知识",
   "prompt": "用户原话",
   "theme": "blueprint",
+  "camera": "spatial",
+  "bgEffect": "dot-grid",
   "voice": { "provider": "edge", "name": "zh-CN-YunxiNeural", "rate": "+8%" },
   "scenes": [
     {

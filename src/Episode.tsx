@@ -7,7 +7,7 @@ import { sampleReactive } from "./reactive";
 import { Rich, SceneContext } from "./kit";
 import { SCENE_LIBRARY } from "./scenes";
 import { EPISODES } from "./episodes";
-import { accentIn, getTheme, glowT, H, SAFE, ThemeContext, useTheme, W } from "./theme";
+import { accentIn, getTheme, glowT, H, isLightTheme, SAFE, ThemeContext, useTheme, W } from "./theme";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type CustomScenes = Record<string, React.FC<any>>;
@@ -58,6 +58,7 @@ const SpatialSceneBody: React.FC<{ scene: SceneT; custom: CustomScenes; opacity:
   const name = type === "custom" ? String(props.component) : type;
   const Comp = type === "custom" ? custom[name] : SCENE_LIBRARY[type];
   const accent = accentIn(t, scene.accent);
+  const light = isLightTheme(t);
   return (
     <SceneContext.Provider value={{ cues: scene.cues, dur: scene.dur, accent, accentName: scene.accent }}>
       <AbsoluteFill
@@ -66,7 +67,7 @@ const SpatialSceneBody: React.FC<{ scene: SceneT; custom: CustomScenes; opacity:
           filter: blur > 0.25 ? `blur(${blur.toFixed(1)}px)` : undefined,
         }}
       >
-        {/* 飞掠期间隐约可见的空间玻璃底框，落位后自然融进背景 */}
+        {/* 飞掠期间隐约可见的空间玻璃/纸面底框，落位后自然融进背景 */}
         {frameGlow > 0.02 && (
           <div
             style={{
@@ -75,11 +76,11 @@ const SpatialSceneBody: React.FC<{ scene: SceneT; custom: CustomScenes; opacity:
               right: 72,
               top: SAFE.top - 12,
               height: SAFE.bottom - SAFE.top + 24,
-              borderRadius: Math.max(16, t.radius),
+              borderRadius: Math.max(12, t.radius),
               border: `1.5px solid ${accent}`,
               background: t.panel,
-              opacity: frameGlow * 0.42,
-              boxShadow: `0 0 60px ${accent}33, inset 0 0 40px ${accent}18`,
+              opacity: frameGlow * (light ? 0.68 : 0.42),
+              boxShadow: light ? `0 32px 96px rgba(20,25,35,0.12)` : `0 0 60px ${accent}33, inset 0 0 40px ${accent}18`,
               pointerEvents: "none",
             }}
           />
@@ -100,6 +101,7 @@ const SpatialSceneBody: React.FC<{ scene: SceneT; custom: CustomScenes; opacity:
 const SpatialBeacon: React.FC<{ scene: SceneT; index: number; pose: Pose; opacity: number }> = ({ scene, index, pose, opacity }) => {
   const t = useTheme();
   const accent = accentIn(t, scene.accent);
+  const light = isLightTheme(t);
   return (
     <AbsoluteFill
       style={{
@@ -116,10 +118,10 @@ const SpatialBeacon: React.FC<{ scene: SceneT; index: number; pose: Pose; opacit
           right: 110,
           top: SAFE.top + 10,
           height: SAFE.bottom - SAFE.top - 20,
-          borderRadius: Math.max(18, t.radius),
-          border: `1.5px solid ${accent}88`,
-          background: `radial-gradient(ellipse at 50% 45%, ${accent}1c, ${t.panel} 72%)`,
-          boxShadow: `0 0 80px ${accent}2a, inset 0 0 50px ${accent}14`,
+          borderRadius: Math.max(12, t.radius),
+          border: `1.5px solid ${accent}${light ? "66" : "88"}`,
+          background: light ? t.panel : `radial-gradient(ellipse at 50% 45%, ${accent}1c, ${t.panel} 72%)`,
+          boxShadow: light ? `0 24px 70px rgba(20,25,35,0.10)` : `0 0 80px ${accent}2a, inset 0 0 50px ${accent}14`,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
@@ -149,6 +151,7 @@ function sceneSummary(s: SceneT): string {
 const StarMapNode: React.FC<{ scene: SceneT; index: number; pose: Pose; opacity: number }> = ({ scene, index, pose, opacity }) => {
   const t = useTheme();
   const accent = accentIn(t, scene.accent);
+  const light = isLightTheme(t);
   const label = sceneSummary(scene);
   return (
     <AbsoluteFill
@@ -166,10 +169,10 @@ const StarMapNode: React.FC<{ scene: SceneT; index: number; pose: Pose; opacity:
           right: 80,
           top: SAFE.top - 10,
           height: SAFE.bottom - SAFE.top + 20,
-          borderRadius: 34,
+          borderRadius: Math.max(16, t.radius * 1.5),
           border: `6px solid ${accent}`,
-          background: `radial-gradient(ellipse at 50% 42%, ${accent}38, rgba(10,6,26,0.86) 72%)`,
-          boxShadow: `0 0 140px ${accent}55, inset 0 0 80px ${accent}2a`,
+          background: light ? "rgba(255,255,255,0.92)" : `radial-gradient(ellipse at 50% 42%, ${accent}38, ${t.bg}e6 72%)`,
+          boxShadow: light ? `0 40px 120px rgba(20,25,35,0.18)` : `0 0 140px ${accent}55, inset 0 0 80px ${accent}2a`,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
@@ -227,34 +230,35 @@ const StarMapOverlay: React.FC<{ timeline: Timeline; plans: ScenePlan[]; cam: Ca
   const fade = interpolate(o, [0.05, 0.35], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const badgeFade = interpolate(o, [0.74, 0.98], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
+  const light = isLightTheme(t);
   return (
     <AbsoluteFill style={{ pointerEvents: "none", opacity: fade }}>
       <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
         <defs>
           <linearGradient id="starmap-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor={t.accents.violet ?? "#9B6BFF"} />
-            <stop offset="55%" stopColor={t.cool} />
+            <stop offset="0%" stopColor={t.cool} />
+            <stop offset="55%" stopColor={light ? t.ink : t.cool} />
             <stop offset="100%" stopColor={t.hot} />
           </linearGradient>
         </defs>
         {/* 柔和宽光晕航线 */}
-        <path d={d} fill="none" stroke="url(#starmap-grad)" strokeWidth={9} strokeLinecap="round" strokeOpacity={0.22} />
-        {/* 清晰发光主航线 */}
+        <path d={d} fill="none" stroke="url(#starmap-grad)" strokeWidth={9} strokeLinecap="round" strokeOpacity={light ? 0.14 : 0.22} />
+        {/* 清晰主航线 */}
         <path d={d} fill="none" stroke="url(#starmap-grad)" strokeWidth={2.5} strokeLinecap="round" strokeDasharray="10 8" strokeOpacity={0.85} />
         {/* 每个知识节点的星标顶点 */}
         {pts.map((p, i) => {
           const r = Math.max(4, Math.min(11, 24 * p.scale)) + (p.chapterChanged ? 2.5 : 0);
           return (
             <g key={i}>
-              <circle cx={p.x} cy={p.y} r={r * 2.6} fill={p.accent} opacity={0.22} />
+              <circle cx={p.x} cy={p.y} r={r * 2.6} fill={p.accent} opacity={light ? 0.16 : 0.22} />
               <circle cx={p.x} cy={p.y} r={r} fill={p.accent} opacity={0.95} />
-              <circle cx={p.x} cy={p.y} r={r * 0.42} fill="#FFFFFF" opacity={0.95} />
+              <circle cx={p.x} cy={p.y} r={r * 0.42} fill={light ? t.bg : "#FFFFFF"} opacity={0.95} />
             </g>
           );
         })}
-        {/* 贯穿全片的流动彗星亮点 */}
-        <circle cx={cx} cy={cy} r={22} fill={t.hot} opacity={0.32} />
-        <circle cx={cx} cy={cy} r={7} fill="#FFFFFF" opacity={0.98} />
+        {/* 贯穿全片的流动亮点 */}
+        <circle cx={cx} cy={cy} r={22} fill={t.hot} opacity={light ? 0.22 : 0.32} />
+        <circle cx={cx} cy={cy} r={7} fill={light ? t.hot : "#FFFFFF"} opacity={0.98} />
       </svg>
 
       {/* 星图底部轻盈总览徽标 */}

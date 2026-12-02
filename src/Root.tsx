@@ -4,18 +4,20 @@ import { Cover, Episode } from "./Episode";
 import { EPISODES } from "./episodes";
 import type { BgEffect, Timeline } from "./types";
 
-const SPATIAL_PREVIEWS: Record<string, { suffix: string; bgEffect: BgEffect }[]> = {
+const SPATIAL_PREVIEWS: Record<string, { suffix: string; theme?: string; bgEffect: BgEffect }[]> = {
   "pai-dui-bei-lun": [
-    { suffix: "space", bgEffect: "dot-grid" },
-    { suffix: "orb", bgEffect: "orb" },
-    { suffix: "constellation", bgEffect: "constellation" },
-    { suffix: "aurora", bgEffect: "aurora" },
-    { suffix: "iridescence", bgEffect: "iridescence" },
-    { suffix: "beams", bgEffect: "beams" },
+    { suffix: "space", theme: "space", bgEffect: "dot-grid" },
+    { suffix: "gallery", theme: "gallery", bgEffect: "threads" },
+    { suffix: "orb", theme: "space", bgEffect: "orb" },
+    { suffix: "constellation", theme: "space", bgEffect: "constellation" },
+    { suffix: "aurora", theme: "space", bgEffect: "aurora" },
+    { suffix: "iridescence", theme: "space", bgEffect: "iridescence" },
+    { suffix: "beams", theme: "space", bgEffect: "beams" },
   ],
+  "fei-ji": [{ suffix: "spatial", bgEffect: "dot-grid" }],
   "zhu-yi-li": [
-    { suffix: "space", bgEffect: "threads" },
-    { suffix: "aurora", bgEffect: "aurora" },
+    { suffix: "space", theme: "space", bgEffect: "threads" },
+    { suffix: "aurora", theme: "space", bgEffect: "aurora" },
   ],
 };
 
@@ -35,7 +37,7 @@ export const Root: React.FC = () => (
             height={t.height}
             defaultProps={{ timeline: t }}
           />
-          {previews.map(({ suffix, bgEffect }) => (
+          {previews.map(({ suffix, theme, bgEffect }) => (
             <Composition
               key={suffix}
               id={`${t.slug}-${suffix}`}
@@ -44,7 +46,7 @@ export const Root: React.FC = () => (
               fps={t.fps}
               width={t.width}
               height={t.height}
-              defaultProps={{ timeline: { ...t, theme: "space", camera: "spatial", bgEffect } }}
+              defaultProps={{ timeline: { ...t, ...(theme ? { theme } : {}), camera: "spatial", bgEffect } }}
             />
           ))}
           <Still id={`${t.slug}-cover`} component={Cover} width={t.width} height={t.height} defaultProps={{ timeline: t }} />

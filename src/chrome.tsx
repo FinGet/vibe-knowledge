@@ -18,11 +18,37 @@ export const Background: React.FC<{
   bgEffect?: BgEffect;
 }> = ({ accent, intensity = 1, camera, reactive, bgEffect }) => {
   const t = useTheme();
-  if (t.background === "space") return <SpaceBg accent={accent} intensity={intensity} camera={camera} reactive={reactive} bgEffect={bgEffect} />;
-  if (t.background === "iso") return <IsoPaper camera={camera} />;
-  if (t.background === "night") return <NightBg />;
-  if (t.background === "ledger") return <LedgerPaper />;
-  return t.background === "neon" ? <NeonBg accent={accent} intensity={intensity} /> : <GridPaper camera={camera} />;
+  // 解耦：交互背景动效是基础物料，任何主题（蓝图/等轴测/浅色画廊/深空）只要配置 bgEffect 均可叠加使用
+  const resolvedEffect: Exclude<BgEffect, "auto"> = !bgEffect || bgEffect === "auto" ? (t.background === "space" ? "threads" : "none") : bgEffect;
+  const hasFx = resolvedEffect !== "none" && Boolean(reactive);
+
+  const base =
+    t.background === "space" ? (
+      <SpaceBg accent={accent} intensity={intensity} camera={camera} dimGrid={resolvedEffect === "dot-grid"} />
+    ) : t.background === "iso" ? (
+      <IsoPaper camera={camera} />
+    ) : t.background === "night" ? (
+      <NightBg />
+    ) : t.background === "ledger" ? (
+      <LedgerPaper />
+    ) : t.background === "neon" ? (
+      <NeonBg accent={accent} intensity={intensity} />
+    ) : (
+      <GridPaper camera={camera} />
+    );
+
+  if (!hasFx || !reactive) return base;
+
+  return (
+    <AbsoluteFill>
+      {base}
+      {SHADER_EFFECTS.has(resolvedEffect as ShaderBgEffect) ? (
+        <SpaceShaderLayer effect={resolvedEffect as ShaderBgEffect} accent={accent} camera={camera} reactive={reactive} intensity={intensity} />
+      ) : (
+        <SpaceFxLayer effect={resolvedEffect as CanvasBgEffect} accent={accent} camera={camera} reactive={reactive} intensity={intensity} />
+      )}
+    </AbsoluteFill>
+  );
 };
 
 const wrap = (v: number, size: number) => ((v % size) + size) % size;
@@ -30,16 +56,14 @@ const wrap = (v: number, size: number) => ((v % size) + size) % size;
 const SHADER_EFFECTS = new Set<ShaderBgEffect>(["aurora", "iridescence", "beams"]);
 
 /**
- * 深空背景（React Bits 空间感）：
- * 极光星云 + 可插拔交互背景动效（Canvas 2D 与 WebGL GLSL Shader）+ 3 层视差星场。
+ * 深空背景底面：全部颜色取自当前 theme（不写死紫色），随 3D 摄像机产生视差与穿梭拉丝。
  */
 const SpaceBg: React.FC<{
   accent: string;
   intensity: number;
   camera?: CameraState;
-  reactive?: ReactiveField;
-  bgEffect?: BgEffect;
-}> = ({ accent, intensity, camera, reactive, bgEffect }) => {
+  dimGrid?: boolean;
+}> = ({ accent, intensity, camera, dimGrid }) => {
   const t = useTheme();
   const frame = useCurrentFrame();
   const cx = camera?.x ?? 0;
@@ -51,8 +75,6 @@ const SpaceBg: React.FC<{
   const vx = camera?.vx ?? 0;
   const vy = camera?.vy ?? 0;
   const moveAngle = Math.atan2(-vy, -vx) * (180 / Math.PI);
-  const resolvedEffect: Exclude<BgEffect, "auto"> = !bgEffect || bgEffect === "auto" ? "threads" : bgEffect;
-  const hasFx = resolvedEffect !== "none" && Boolean(reactive);
 
   // 极光缓慢流动 + 极轻视差
   const ax1 = 26 + Math.sin(frame / 110) * 8 - wrap(cx * 0.004, 40) + 20;
@@ -70,16 +92,17 @@ const SpaceBg: React.FC<{
   // 空间网格随摄像机平移和潜入流动
   const gridX = wrap(-cx * 0.25, 110);
   const gridY = wrap(-cy * 0.25 - cz * 0.18 + frame * 0.45, 110);
+  const sec = t.accents.violet ?? t.cool;
 
   return (
     <AbsoluteFill style={{ background: t.bg, overflow: "hidden" }}>
-      {/* 深空底色与极光星云 */}
+      {/* 深空底色与主题氛围光晕 */}
       <AbsoluteFill
         style={{
           background: [
-            `radial-gradient(ellipse 1300px 820px at ${ax1}% ${ay1}%, rgba(114, 58, 255, ${0.26 * intensity}), transparent 68%)`,
+            `radial-gradient(ellipse 1300px 820px at ${ax1}% ${ay1}%, ${sec}33, transparent 68%)`,
             `radial-gradient(ellipse 1150px 720px at ${ax2}% ${ay2}%, ${accent}24, transparent 66%)`,
-            `radial-gradient(ellipse 900px 600px at 50% 108%, rgba(255, 92, 138, ${0.14 * intensity}), transparent 65%)`,
+            `radial-gradient(ellipse 900px 600px at 50% 108%, ${t.hot}22, transparent 65%)`,
             `linear-gradient(180deg, ${t.bg} 0%, ${t.bg2} 100%)`,
           ].join(", "),
         }}
@@ -95,23 +118,14 @@ const SpaceBg: React.FC<{
           height: 680,
           transform: `perspective(820px) rotateX(${72 - crx * 0.35}deg) rotateZ(${-cry * 0.15}deg)`,
           transformOrigin: "50% 100%",
-          backgroundImage: `linear-gradient(rgba(155, 107, 255, 0.22) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(78, 230, 255, 0.18) 1.5px, transparent 1.5px)`,
+          backgroundImage: `linear-gradient(${t.faint} 1.5px, transparent 1.5px), linear-gradient(90deg, ${t.faint} 1.5px, transparent 1.5px)`,
           backgroundSize: "110px 110px",
           backgroundPosition: `${gridX}px ${gridY}px`,
           maskImage: "linear-gradient(to top, black 8%, transparent 82%)",
           WebkitMaskImage: "linear-gradient(to top, black 8%, transparent 82%)",
-          opacity: (resolvedEffect === "dot-grid" ? 0.14 : 0.36 + speed * 0.2) * intensity,
+          opacity: (dimGrid ? 0.16 : 0.48 + speed * 0.22) * intensity,
         }}
       />
-
-      {/* React Bits 交互空间动效层（随镜头速度 + 旁白卡点脉冲实时响应） */}
-      {hasFx &&
-        reactive &&
-        (SHADER_EFFECTS.has(resolvedEffect as ShaderBgEffect) ? (
-          <SpaceShaderLayer effect={resolvedEffect as ShaderBgEffect} accent={accent} camera={camera} reactive={reactive} intensity={intensity} />
-        ) : (
-          <SpaceFxLayer effect={resolvedEffect as CanvasBgEffect} accent={accent} camera={camera} reactive={reactive} intensity={intensity} />
-        ))}
 
       {/* 三层视差星点与穿梭光丝 */}
       {layers.map((L, li) =>
@@ -119,7 +133,6 @@ const SpaceBg: React.FC<{
           const s = L.seed + i;
           const baseX = rand(s + 1) * W;
           const baseY = rand(s + 101) * H;
-          // 沿 Z 推进时，粒子从画面中心微微向外辐射（太空穿梭感）
           const dirX = (baseX - W / 2) / (W / 2);
           const dirY = (baseY - H / 2) / (H / 2);
           const zPush = -cz * L.zFactor;
@@ -127,7 +140,7 @@ const SpaceBg: React.FC<{
           const py = wrap(baseY - cy * L.factor + crx * 16 * L.factor + dirY * zPush * 0.5, H);
           const size = L.sizeMin + rand(s + 301) * (L.sizeMax - L.sizeMin);
           const twinkle = 0.45 + 0.55 * Math.sin(frame / (22 + (i % 15)) + i * 1.9);
-          const col = i % 7 === 0 ? t.hot : i % 3 === 0 ? accent : "#DCD6FF";
+          const col = i % 7 === 0 ? t.hot : i % 3 === 0 ? accent : t.ink;
           const stretch = 1 + speed * L.warp * 11;
           const isStreaking = stretch > 1.35;
           return (
@@ -152,7 +165,7 @@ const SpaceBg: React.FC<{
 
       {/* 极淡胶片颗粒 + 四周暗角聚焦 */}
       <Grain amount={t.grain} />
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 48%, transparent 52%, rgba(3,1,8,0.82) 100%)" }} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 48%, transparent 52%, rgba(0,0,0,0.68) 100%)" }} />
     </AbsoluteFill>
   );
 };
@@ -347,13 +360,13 @@ const HudFrame: React.FC<FrameProps> = ({ timeline, scene, index, camera }) => {
           </span>
         </div>
       </div>
-      <div style={{ marginTop: 14, height: 3, borderRadius: 2, background: "rgba(180,165,255,0.14)", overflow: "hidden" }}>
+      <div style={{ marginTop: 14, height: 3, borderRadius: 2, background: t.faint, overflow: "hidden" }}>
         <div
           style={{
             width: `${progress * 100}%`,
             height: "100%",
             borderRadius: 2,
-            background: `linear-gradient(90deg, ${t.accents.violet}, ${accent})`,
+            background: `linear-gradient(90deg, ${t.cool}, ${accent})`,
             boxShadow: glowT(t, accent, 0.6),
           }}
         />
