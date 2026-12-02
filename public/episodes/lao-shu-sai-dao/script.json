@@ -1,0 +1,349 @@
+{
+  "title": "老鼠赛道\n穷人为什么**恒穷**",
+  "subtitle": "不是不努力，是没有缓冲",
+  "series": "VIBE 知识",
+  "prompt": "老鼠赛道，穷人恒穷",
+  "theme": "zhangben",
+  "voice": {
+    "provider": "edge",
+    "name": "zh-CN-YunxiNeural",
+    "rate": "+8%"
+  },
+  "scenes": [
+    {
+      "id": "paycheck",
+      "chapter": "开场",
+      "accent": "red",
+      "narration": "工作第一年，月薪八千，月底一分不剩。第五年，月薪一万八，月底，还是一分不剩。",
+      "visual": {
+        "type": "custom",
+        "component": "Paycheck",
+        "props": {
+          "rows": [
+            { "label": "第 1 年", "income": 8000, "at": 0 },
+            { "label": "第 2 年", "income": 10000, "at": "0@一分不剩" },
+            { "label": "第 3 年", "income": 12500, "at": "1@第五年" },
+            { "label": "第 4 年", "income": 15000, "at": 1.15 },
+            { "label": "第 5 年", "income": 18000, "at": "1@一万八" }
+          ],
+          "slamAt": "1@还是"
+        }
+      }
+    },
+    {
+      "id": "wheel",
+      "narration": "钱多了，房子换大了，车贷来了，孩子报了补习班。你跑得越来越快，却一直在原地。",
+      "visual": {
+        "type": "custom",
+        "component": "RatWheel",
+        "props": {
+          "tags": [
+            { "text": "房子换大了", "cost": "房租 +3000", "at": "0@房子" },
+            { "text": "车贷来了", "cost": "月供 +3500", "at": "0@车贷" },
+            { "text": "孩子补习班", "cost": "学费 +2500", "at": "0@补习班" }
+          ],
+          "stayAt": "1@原地"
+        }
+      }
+    },
+    {
+      "id": "title",
+      "narration": "这就是老鼠赛道。更扎心的是，越穷的人，越难跑出去。为什么？",
+      "sfx": "hit",
+      "visual": {
+        "type": "title",
+        "title": "老鼠赛道",
+        "subtitle": "为什么穷人恒穷"
+      }
+    },
+    {
+      "id": "kiyosaki",
+      "chapter": "赛道是什么",
+      "accent": "cyan",
+      "narration": "这个说法，因为一本书火遍全球。{1997年|一九九七年}，罗伯特·清崎在《富爸爸穷爸爸》里写：穷人和中产为钱工作，富人让钱为他们工作。",
+      "visual": {
+        "type": "person",
+        "name": "罗伯特·清崎",
+        "en": "Robert Kiyosaki",
+        "years": "1997",
+        "role": "《富爸爸穷爸爸》作者",
+        "quote": "穷人和中产为钱工作\n富人让**钱为他们工作**",
+        "initials": "RK"
+      },
+      "source": "Robert Kiyosaki, Rich Dad Poor Dad, 1997"
+    },
+    {
+      "id": "loop",
+      "narration": "上班，领工资，付账单，再回去上班。收入一涨，开销跟着涨，圈子只是变大了。",
+      "visual": {
+        "type": "steps",
+        "title": "赛道上的一圈",
+        "items": [
+          { "title": "上班", "at": "0@上班" },
+          { "title": "领工资", "at": "0@领工资" },
+          { "title": "付账单", "desc": "开销跟着涨", "at": "0@付账单" },
+          { "title": "再上班", "desc": "圈子变大了", "at": "0@再回去" }
+        ]
+      }
+    },
+    {
+      "id": "bill",
+      "chapter": "缺钱会让人变笨",
+      "accent": "red",
+      "narration": "{2013年|二零一三年}，《科学》杂志上有一项研究。研究者在商场里拦住路人，先问一个问题：车坏了，修车要一千五百美元，你打算怎么办？",
+      "visual": {
+        "type": "custom",
+        "component": "RepairBill",
+        "props": {
+          "showAt": "1@商场",
+          "amountAt": "1@一千五百",
+          "questionAt": "1@你打算"
+        }
+      },
+      "source": "Mani, Mullainathan, Shafir & Zhao, Poverty Impedes Cognitive Function, Science, 2013"
+    },
+    {
+      "id": "scores",
+      "narration": "想完再做智力题。高收入的人照常发挥，低收入的人，成绩明显下滑。可如果修车只要一百五，两组人几乎一样。",
+      "visual": {
+        "type": "custom",
+        "component": "ScarcityBars",
+        "props": {
+          "groups": [
+            { "cond": "修车要 $1,500", "rich": 0.82, "poor": 0.55, "richAt": "1@高收入", "poorAt": "1@低收入", "drop": true },
+            { "cond": "修车要 $150", "rich": 0.8, "poor": 0.77, "richAt": "2@一百五", "poorAt": "2@两组人" }
+          ]
+        }
+      },
+      "source": "Mani et al., Science, 2013（柱高为示意）"
+    },
+    {
+      "id": "iq",
+      "narration": "研究者估算，这个差距大约相当于智商掉了十三分，跟一整晚没睡觉差不多。",
+      "visual": {
+        "type": "slam",
+        "label": "想着一笔还不上的钱，智力测验的落差约等于",
+        "labelAt": 0,
+        "value": "13",
+        "unit": "个智商点",
+        "at": "0@十三分",
+        "note": "和熬一整夜不睡的影响相当",
+        "noteAt": "0@一整晚"
+      },
+      "source": "Mani et al., Science, 2013；作者对效应量的换算"
+    },
+    {
+      "id": "farmers",
+      "narration": "另一组实验在印度。种甘蔗的农民一年只收一次钱。同一个人，收割前手头紧，测试分数低；收割后有了钱，分数就回来了。",
+      "visual": {
+        "type": "compare",
+        "title": "同一个农民",
+        "vs": "收割",
+        "left": { "title": "收割前", "color": "red", "items": ["手头紧", "东西拿去典当", "测试分数低"], "at": 1 },
+        "right": { "title": "收割后", "color": "cyan", "items": ["钱到手", "还上欠款", "分数回来了"], "at": "3@收割后" }
+      },
+      "source": "Mani et al., Science, 2013：印度泰米尔纳德邦甘蔗农民"
+    },
+    {
+      "id": "bandwidth",
+      "narration": "不是穷人笨，是缺钱这件事，一直在后台占着脑子。房租、欠款、下个月的学费，挤满了带宽，留给规划未来的，所剩无几。",
+      "visual": {
+        "type": "custom",
+        "component": "Bandwidth",
+        "props": {
+          "barAt": 0,
+          "items": [
+            { "text": "房租", "w": 0.3, "at": "1@房租" },
+            { "text": "欠款", "w": 0.27, "at": "1@欠款" },
+            { "text": "下个月的学费", "w": 0.28, "at": "1@学费" }
+          ],
+          "restText": "规划未来",
+          "restAt": "1@规划",
+          "caption": "不是笨，是**带宽**被占满了",
+          "captionAt": "0@占着"
+        }
+      },
+      "source": "Mullainathan & Shafir,《稀缺》, 2013"
+    },
+    {
+      "id": "boots",
+      "chapter": "穷，更贵",
+      "accent": "red",
+      "narration": "作家普拉切特有个靴子理论。好靴子五十块，能穿十年；便宜靴子十块，一年就坏。十年下来，穷人花了一百块，脚还一直是湿的。",
+      "visual": {
+        "type": "custom",
+        "component": "Boots",
+        "props": {
+          "goodAt": "1@好靴子",
+          "cheapAt": "2@便宜靴子",
+          "runAt": "3@十年下来",
+          "totalAt": "3@一百块",
+          "wetAt": "3@湿的"
+        }
+      },
+      "source": "Terry Pratchett, Men at Arms, 1993（小说里的「萨姆·维姆斯靴子理论」）"
+    },
+    {
+      "id": "premium",
+      "narration": "现实里也一样。没有余钱，只能买小包装、分期付款、急用钱借网贷。同样的东西，穷人付的价钱反而更高。",
+      "visual": {
+        "type": "compare",
+        "title": "同样的东西，价钱不一样",
+        "vs": "对比",
+        "left": { "title": "有余钱", "color": "cyan", "items": ["整箱买", "一次付清", "应急靠存款"], "at": 0 },
+        "right": { "title": "没余钱", "color": "red", "items": ["小包装", "分期加手续费", "应急借网贷"], "at": "1@没有余钱" }
+      }
+    },
+    {
+      "id": "trap-axes",
+      "chapter": "贫困陷阱",
+      "accent": "red",
+      "narration": "把这些叠在一起，就是经济学家说的贫困陷阱。横轴是今年的家底，纵轴是明年的家底。",
+      "visual": {
+        "type": "custom",
+        "component": "PovertyTrap",
+        "props": {
+          "axesAt": 0,
+          "diagAt": "1@横轴",
+          "curveAt": "1@纵轴",
+          "notes": [
+            { "text": "**贫困陷阱**", "at": "0@贫困陷阱", "big": true },
+            { "text": "横轴：今年的家底", "at": "1@横轴" },
+            { "text": "纵轴：明年的家底", "at": "1@纵轴" }
+          ]
+        }
+      },
+      "source": "Banerjee & Duflo,《贫穷的本质》, 2011 中的 S 形曲线（示意模型）"
+    },
+    {
+      "id": "trap-zones",
+      "narration": "曲线在对角线上方，家底一年比一年厚；在下方，就一年比一年薄。中间有一道门槛。",
+      "visual": {
+        "type": "custom",
+        "component": "PovertyTrap",
+        "props": {
+          "axesAt": -1,
+          "diagAt": -1,
+          "curveAt": -1,
+          "aboveAt": "0@上方",
+          "belowAt": "1@下方",
+          "thresholdAt": "2@门槛",
+          "notes": [
+            { "text": "在上方：一年比一年**厚**", "at": "0@上方", "color": "cool" },
+            { "text": "在下方：一年比一年薄", "at": "1@下方" },
+            { "text": "中间：一道门槛", "at": "2@门槛" }
+          ]
+        }
+      },
+      "source": "示意模型：明年 = 0.05 + 0.9 ÷ (1 + e^(−12(今年 − 0.5)))"
+    },
+    {
+      "id": "trap-balls",
+      "narration": "只差一点没迈过门槛的人，会被一年年拉回原地。刚好迈过去的人，会自己越滚越大。",
+      "minSeconds": 7.5,
+      "visual": {
+        "type": "custom",
+        "component": "PovertyTrap",
+        "props": {
+          "axesAt": -1,
+          "diagAt": -1,
+          "curveAt": -1,
+          "aboveAt": -1,
+          "belowAt": -1,
+          "thresholdAt": -1,
+          "balls": [
+            { "x0": 0.45, "at": "0@只差", "color": "hot", "label": "差一点" },
+            { "x0": 0.55, "at": "1@刚好", "color": "cool", "label": "刚迈过" }
+          ],
+          "notes": [
+            { "text": "差一点：被拉回**原地**", "at": "0@拉回" },
+            { "text": "刚迈过：越滚越大", "at": "1@越滚", "color": "cool" }
+          ]
+        }
+      },
+      "source": "示意模型，逐年迭代计算"
+    },
+    {
+      "id": "trap-shock",
+      "narration": "所以一场病、一次裁员，对有存款的人是个坑，爬得出来；对没存款的人，是悬崖。",
+      "minSeconds": 8,
+      "visual": {
+        "type": "custom",
+        "component": "PovertyTrap",
+        "props": {
+          "axesAt": -1,
+          "diagAt": -1,
+          "curveAt": -1,
+          "aboveAt": -1,
+          "belowAt": -1,
+          "thresholdAt": -1,
+          "balls": [
+            { "x0": 0.9455, "at": -1, "shockAt": "0@有存款", "dx": -0.3, "color": "cool", "label": "有存款" },
+            { "x0": 0.62, "at": -1, "shockAt": "1@没存款", "dx": -0.3, "color": "hot", "label": "没存款" }
+          ],
+          "notes": [
+            { "text": "一场病，一次裁员", "at": 0 },
+            { "text": "有存款：是个坑", "at": "0@有存款", "color": "cool" },
+            { "text": "没存款：是**悬崖**", "at": "1@悬崖" }
+          ]
+        }
+      },
+      "source": "示意模型：两人遭遇同样大小的冲击"
+    },
+    {
+      "id": "fed",
+      "narration": "美联储的调查里，连续几年，都有大约百分之三十七的美国成年人，拿不出四百美元的应急现金。门槛，离很多人只有一张账单那么近。",
+      "visual": {
+        "type": "slam",
+        "label": "美国成年人里，没法用现金或存款付清 400 美元急用的",
+        "labelAt": 0,
+        "value": "37",
+        "unit": "%",
+        "at": "0@百分之三十七",
+        "note": "门槛，有时只差一张账单",
+        "noteAt": "1@门槛"
+      },
+      "source": "美联储《美国家庭经济福祉报告》（SHED），2022—2024 年均为 63% 能用现金应对"
+    },
+    {
+      "id": "buffer",
+      "chapter": "跳出赛道",
+      "accent": "cyan",
+      "narration": "所以想跳出赛道，第一步不是跑得更快，而是先给自己垫一块缓冲。",
+      "visual": {
+        "type": "statement",
+        "kicker": "第一步",
+        "lines": [
+          { "text": "不是跑得更快", "at": "0@不是" },
+          { "text": "是先垫一块**缓冲**", "at": "0@垫一块" }
+        ]
+      }
+    },
+    {
+      "id": "how",
+      "narration": "先攒出三到六个月的生活费。涨了工资，先存下一部分，别急着升级生活。再把钱慢慢换成能生钱的东西。",
+      "visual": {
+        "type": "steps",
+        "items": [
+          { "title": "攒够应急金", "desc": "三到六个月的生活费", "at": "0@攒出" },
+          { "title": "涨薪先存", "desc": "别急着升级生活", "at": "1@涨了工资" },
+          { "title": "换成资产", "desc": "让钱慢慢生钱", "at": "2@换成" }
+        ]
+      }
+    },
+    {
+      "id": "outro",
+      "chapter": "结尾",
+      "accent": "red",
+      "narration": "穷，常常不是因为懒，是因为没有缓冲。赛道最可怕的，是让你以为停不下来。你现在，是在跑，还是在攒？关注我，下期见。",
+      "hold": 1.2,
+      "sfx": "hit",
+      "visual": {
+        "type": "outro",
+        "title": "穷，常常是因为没有缓冲",
+        "text": "赛道最可怕的，是让你以为停不下来",
+        "cta": "你现在，是在跑，还是在攒？"
+      }
+    }
+  ]
+}

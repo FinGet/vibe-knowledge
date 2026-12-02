@@ -1,0 +1,787 @@
+{
+  "slug": "sun-mao",
+  "title": "榫卯\n古建筑为什么**摇而不倒**",
+  "subtitle": "不硬扛，才扛得住",
+  "series": "VIBE 知识",
+  "theme": "yingzao",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "durationInFrames": 3216,
+  "bgm": "music/bgm.mp3",
+  "bgmVolume": 0.12,
+  "scenes": [
+    {
+      "id": "hook",
+      "chapter": "开场",
+      "from": 0,
+      "dur": 259,
+      "accent": "amber",
+      "sfx": null,
+      "visual": {
+        "type": "custom",
+        "component": "PagodaHero",
+        "props": {
+          "sway": 4,
+          "heightAt": "0@67",
+          "labels": [
+            {
+              "text": "1056 年建成",
+              "z": 30,
+              "at": "0@一千岁"
+            }
+          ],
+          "kicker": "应县木塔",
+          "caption": "不靠钉子\n靠**榫卯**",
+          "captionAt": "1@榫卯"
+        }
+      },
+      "source": "清华大学建筑学院资料；应县木塔建于辽清宁二年（1056 年）",
+      "cues": [
+        {
+          "text": "山西应县有座木塔，67米高，快一千岁了。",
+          "from": 6,
+          "dur": 101,
+          "audio": "episodes/sun-mao/audio/6fb7beac2704.mp3",
+          "lines": [
+            {
+              "text": "山西应县有座木塔，67米高，快一千岁了",
+              "from": 0,
+              "dur": 107
+            }
+          ]
+        },
+        {
+          "text": "它的主体全是木头，构件之间不靠钉子，靠榫卯咬在一起。",
+          "from": 113,
+          "dur": 132,
+          "audio": "episodes/sun-mao/audio/f762f13ed209.mp3",
+          "lines": [
+            {
+              "text": "它的主体全是木头，构件之间不靠钉子",
+              "from": 0,
+              "dur": 92
+            },
+            {
+              "text": "靠榫卯咬在一起",
+              "from": 92,
+              "dur": 46
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guess",
+      "chapter": "开场",
+      "from": 259,
+      "dur": 211,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "choice",
+        "question": "地震来了，房子应该……",
+        "a": "钉得越死越好",
+        "b": "留点活动",
+        "aAt": "0@钉得",
+        "bAt": "0@留点"
+      },
+      "cues": [
+        {
+          "text": "你猜：地震来了，房子是钉得越死越安全，还是留点活动更安全？",
+          "from": 6,
+          "dur": 155,
+          "audio": "episodes/sun-mao/audio/1770a97ac0e8.mp3",
+          "lines": [
+            {
+              "text": "你猜：地震来了，房子是钉得越死越安全",
+              "from": 0,
+              "dur": 99
+            },
+            {
+              "text": "还是留点活动更安全？",
+              "from": 99,
+              "dur": 62
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "chapter": "开场",
+      "from": 470,
+      "dur": 127,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "title",
+        "title": "榫卯\n古建筑为什么摇而不倒",
+        "subtitle": "不硬扛，才扛得住"
+      },
+      "cues": [
+        {
+          "text": "答案是留点活动。",
+          "from": 6,
+          "dur": 39,
+          "audio": "episodes/sun-mao/audio/d41b85226ce9.mp3",
+          "lines": [
+            {
+              "text": "答案是留点活动",
+              "from": 0,
+              "dur": 45
+            }
+          ]
+        },
+        {
+          "text": "这就是古建筑摇而不倒的秘密。",
+          "from": 51,
+          "dur": 62,
+          "audio": "episodes/sun-mao/audio/a33bbbd95f1d.mp3",
+          "lines": [
+            {
+              "text": "这就是古建筑摇而不倒的秘密",
+              "from": 0,
+              "dur": 68
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mortise",
+      "chapter": "一凸一凹",
+      "from": 597,
+      "dur": 140,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "MortiseJoint",
+        "props": {
+          "labels": [
+            {
+              "text": "榫",
+              "part": "tenon",
+              "at": "1@榫"
+            },
+            {
+              "text": "卯",
+              "part": "mortise",
+              "at": "1@卯"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "text": "榫卯，就是一凸一凹。",
+          "from": 6,
+          "dur": 50,
+          "audio": "episodes/sun-mao/audio/431a49a05287.mp3",
+          "lines": [
+            {
+              "text": "榫卯，就是一凸一凹",
+              "from": 0,
+              "dur": 56
+            }
+          ]
+        },
+        {
+          "text": "凸出来的叫榫，凹进去的叫卯。",
+          "from": 62,
+          "dur": 64,
+          "audio": "episodes/sun-mao/audio/c037a6342f3e.mp3",
+          "lines": [
+            {
+              "text": "凸出来的叫榫，凹进去的叫卯",
+              "from": 0,
+              "dur": 70
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dovetail",
+      "chapter": "一凸一凹",
+      "from": 737,
+      "dur": 206,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "MortiseJoint",
+        "props": {
+          "dropAt": "1@插",
+          "pullAt": "1@横着",
+          "labels": [
+            {
+              "text": "里宽",
+              "part": "wide",
+              "at": "0@里宽"
+            },
+            {
+              "text": "外窄",
+              "part": "narrow",
+              "at": "0@外窄"
+            }
+          ],
+          "caption": "燕尾榫：**拔不出来**",
+          "captionAt": "1@拔不出来"
+        }
+      },
+      "cues": [
+        {
+          "text": "最常见的燕尾榫，像燕子尾巴，里宽外窄。",
+          "from": 6,
+          "dur": 107,
+          "audio": "episodes/sun-mao/audio/dfdd5c2b3c86.mp3",
+          "lines": [
+            {
+              "text": "最常见的燕尾榫，像燕子尾巴，里宽外窄",
+              "from": 0,
+              "dur": 113
+            }
+          ]
+        },
+        {
+          "text": "从上往下一插，横着就拔不出来。",
+          "from": 119,
+          "dur": 73,
+          "audio": "episodes/sun-mao/audio/e090d43c4831.mp3",
+          "lines": [
+            {
+              "text": "从上往下一插，横着就拔不出来",
+              "from": 0,
+              "dur": 79
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dougong",
+      "chapter": "斗拱",
+      "from": 943,
+      "dur": 223,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "Dougong",
+        "props": {
+          "assembleAt": 0,
+          "labels": [
+            {
+              "text": "斗",
+              "part": "ludou",
+              "at": "0@斗拱"
+            },
+            {
+              "text": "拱",
+              "part": "gong",
+              "at": "0@斗拱"
+            },
+            {
+              "text": "枋",
+              "part": "fang",
+              "at": "0@斗拱"
+            }
+          ],
+          "caption": "应县木塔\n用了 **54 种**",
+          "captionAt": "1@54"
+        }
+      },
+      "source": "清华大学建筑学院资料",
+      "cues": [
+        {
+          "text": "柱子顶上，还有一层层叠起来的木块，叫斗拱。",
+          "from": 6,
+          "dur": 113,
+          "audio": "episodes/sun-mao/audio/bd596d6c3c4b.mp3",
+          "lines": [
+            {
+              "text": "柱子顶上，还有一层层叠起来的木块，叫斗拱",
+              "from": 0,
+              "dur": 119
+            }
+          ]
+        },
+        {
+          "text": "光是应县木塔，就用了54种斗拱。",
+          "from": 125,
+          "dur": 84,
+          "audio": "episodes/sun-mao/audio/8f6b4b862f29.mp3",
+          "lines": [
+            {
+              "text": "光是应县木塔，就用了54种斗拱",
+              "from": 0,
+              "dur": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "chapter": "地震来了",
+      "from": 1166,
+      "dur": 180,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "ShakeTest",
+        "props": {
+          "from": 0,
+          "to": 5.5,
+          "labelsAt": "1@左边"
+        }
+      },
+      "source": "示意模型：单自由度框架，榫卯按摩擦滑移 + 间隙模型",
+      "cues": [
+        {
+          "text": "做个实验。",
+          "from": 6,
+          "dur": 20,
+          "audio": "episodes/sun-mao/audio/68fdde06eafa.mp3",
+          "lines": [
+            {
+              "text": "做个实验",
+              "from": 0,
+              "dur": 26
+            }
+          ]
+        },
+        {
+          "text": "同一场地震，左边的框架用铁件钉死，右边用榫卯。",
+          "from": 32,
+          "dur": 128,
+          "audio": "episodes/sun-mao/audio/042f127ecd40.mp3",
+          "lines": [
+            {
+              "text": "同一场地震，左边的框架用铁件钉死，右边用榫卯",
+              "from": 0,
+              "dur": 134
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "force",
+      "chapter": "地震来了",
+      "from": 1346,
+      "dur": 215,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "ShakeTest",
+        "props": {
+          "from": 5.5,
+          "to": 12,
+          "capAt": "1@松一松"
+        }
+      },
+      "source": "示意模型：单自由度框架，榫卯按摩擦滑移 + 间隙模型",
+      "cues": [
+        {
+          "text": "钉死的接头只能硬扛，受力一路飙升。",
+          "from": 6,
+          "dur": 85,
+          "audio": "episodes/sun-mao/audio/a443fa4994e4.mp3",
+          "lines": [
+            {
+              "text": "钉死的接头只能硬扛，受力一路飙升",
+              "from": 0,
+              "dur": 91
+            }
+          ]
+        },
+        {
+          "text": "榫卯受力到一定程度，就松一松，滑一滑。",
+          "from": 97,
+          "dur": 104,
+          "audio": "episodes/sun-mao/audio/3fa992ba5420.mp3",
+          "lines": [
+            {
+              "text": "榫卯受力到一定程度，就松一松，滑一滑",
+              "from": 0,
+              "dur": 110
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "chapter": "面积就是能量",
+      "from": 1561,
+      "dur": 240,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "Hysteresis",
+        "props": {
+          "rigidAt": 0,
+          "areaAt": "2@这块面积"
+        }
+      },
+      "source": "古建筑榫卯节点试验：滞回曲线呈 Z 形、捏拢明显（太和殿 1:8 模型等研究）",
+      "cues": [
+        {
+          "text": "秘密在这张图里。",
+          "from": 6,
+          "dur": 35,
+          "audio": "episodes/sun-mao/audio/17928aa036f5.mp3",
+          "lines": [
+            {
+              "text": "秘密在这张图里",
+              "from": 0,
+              "dur": 41
+            }
+          ]
+        },
+        {
+          "text": "榫卯每滑一次，木头之间就摩擦一次。",
+          "from": 47,
+          "dur": 89,
+          "audio": "episodes/sun-mao/audio/68c118febf5b.mp3",
+          "lines": [
+            {
+              "text": "榫卯每滑一次，木头之间就摩擦一次",
+              "from": 0,
+              "dur": 95
+            }
+          ]
+        },
+        {
+          "text": "这块面积，就是被摩擦吃掉的地震能量。",
+          "from": 142,
+          "dur": 84,
+          "audio": "episodes/sun-mao/audio/062d4fc79240.mp3",
+          "lines": [
+            {
+              "text": "这块面积，就是被摩擦吃掉的地震能量",
+              "from": 0,
+              "dur": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dougong-shake",
+      "chapter": "面积就是能量",
+      "from": 1801,
+      "dur": 179,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "Dougong",
+        "props": {
+          "assembled": true,
+          "layout": "center",
+          "shakeAt": "1@错动"
+        }
+      },
+      "cues": [
+        {
+          "text": "斗拱也一样。",
+          "from": 6,
+          "dur": 22,
+          "audio": "episodes/sun-mao/audio/f61e74a39ce3.mp3",
+          "lines": [
+            {
+              "text": "斗拱也一样",
+              "from": 0,
+              "dur": 28
+            }
+          ]
+        },
+        {
+          "text": "几十块木头层层压着，地震时互相错动，像一个大弹簧垫。",
+          "from": 34,
+          "dur": 131,
+          "audio": "episodes/sun-mao/audio/7d5f138c5a59.mp3",
+          "lines": [
+            {
+              "text": "几十块木头层层压着，地震时互相错动",
+              "from": 0,
+              "dur": 91
+            },
+            {
+              "text": "像一个大弹簧垫",
+              "from": 91,
+              "dur": 46
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "chapter": "柱子不埋死",
+      "from": 1980,
+      "dur": 244,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "BaseSlide",
+        "props": {
+          "shakeAt": "1@地震来了",
+          "labels": [
+            {
+              "text": "柱子",
+              "at": "0@柱子"
+            },
+            {
+              "text": "柱础",
+              "at": "0@柱础"
+            }
+          ],
+          "caption": "柱脚**滑一滑**",
+          "captionAt": "1@滑一滑"
+        }
+      },
+      "source": "柱与柱础摩擦滑移隔震研究；四川古建筑震害调查",
+      "cues": [
+        {
+          "text": "就连柱子，也不是埋死在地里，只是立在石头柱础上。",
+          "from": 6,
+          "dur": 120,
+          "audio": "episodes/sun-mao/audio/b298d82b03ed.mp3",
+          "lines": [
+            {
+              "text": "就连柱子，也不是埋死在地里，只是立在石头柱础上",
+              "from": 0,
+              "dur": 126
+            }
+          ]
+        },
+        {
+          "text": "地震来了，柱脚能滑一滑，把晃动挡在下面。",
+          "from": 132,
+          "dur": 98,
+          "audio": "episodes/sun-mao/audio/6e903d380993.mp3",
+          "lines": [
+            {
+              "text": "地震来了，柱脚能滑一滑，把晃动挡在下面",
+              "from": 0,
+              "dur": 104
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "principle",
+      "chapter": "柱子不埋死",
+      "from": 2224,
+      "dur": 182,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "statement",
+        "lines": [
+          {
+            "text": "不硬碰硬",
+            "at": 0
+          },
+          {
+            "text": "**摇而不倒**",
+            "at": "1@摇而不倒"
+          }
+        ],
+        "size": 110
+      },
+      "cues": [
+        {
+          "text": "整座房子不跟地震硬碰硬，靠摇和滑把能量花掉。",
+          "from": 6,
+          "dur": 111,
+          "audio": "episodes/sun-mao/audio/d53da916b693.mp3",
+          "lines": [
+            {
+              "text": "整座房子不跟地震硬碰硬，靠摇和滑把能量花掉",
+              "from": 0,
+              "dur": 117
+            }
+          ]
+        },
+        {
+          "text": "这就叫，摇而不倒。",
+          "from": 123,
+          "dur": 45,
+          "audio": "episodes/sun-mao/audio/57964392653d.mp3",
+          "lines": [
+            {
+              "text": "这就叫，摇而不倒",
+              "from": 0,
+              "dur": 51
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "same-idea",
+      "chapter": "柱子不埋死",
+      "from": 2406,
+      "dur": 190,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "compare",
+        "left": {
+          "title": "台北101",
+          "items": [
+            "挂一颗大球",
+            "球晃，把能量带走"
+          ],
+          "at": "0@台北"
+        },
+        "right": {
+          "title": "古建筑",
+          "items": [
+            "榫卯和斗拱",
+            "滑和磨，把能量花掉"
+          ],
+          "at": "0@木头摩擦"
+        },
+        "vs": "＝"
+      },
+      "cues": [
+        {
+          "text": "和上期的台北101是同一个思路：一个挂大球，一个靠木头摩擦，都是把能量花掉。",
+          "from": 6,
+          "dur": 170,
+          "audio": "episodes/sun-mao/audio/a09ffda194b1.mp3",
+          "lines": [
+            {
+              "text": "和上期的台北101是同一个思路：一个挂大球",
+              "from": 0,
+              "dur": 100
+            },
+            {
+              "text": "一个靠木头摩擦，都是把能量花掉",
+              "from": 100,
+              "dur": 76
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "chapter": "快一千年",
+      "from": 2596,
+      "dur": 346,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "timeline",
+        "events": [
+          {
+            "year": "1056",
+            "text": "木塔建成"
+          },
+          {
+            "year": "1920 年代",
+            "text": "中炮两百多发，未倒"
+          },
+          {
+            "year": "今天",
+            "text": "塔身倾斜，修缮仍在论证"
+          }
+        ]
+      },
+      "source": "清华大学建筑学院资料；新华社、澎湃新闻关于木塔修缮的报道",
+      "cues": [
+        {
+          "text": "应县木塔在1056年建成。",
+          "from": 6,
+          "dur": 67,
+          "audio": "episodes/sun-mao/audio/f1ff6f88fe7a.mp3",
+          "lines": [
+            {
+              "text": "应县木塔在1056年建成",
+              "from": 0,
+              "dur": 73
+            }
+          ]
+        },
+        {
+          "text": "20世纪20年代，它挨了两百多发炮弹，也没倒。",
+          "from": 79,
+          "dur": 113,
+          "audio": "episodes/sun-mao/audio/d2134b715f6b.mp3",
+          "lines": [
+            {
+              "text": "20世纪20年代，它挨了两百多发炮弹，也没倒",
+              "from": 0,
+              "dur": 119
+            }
+          ]
+        },
+        {
+          "text": "但木头会老，塔身已经倾斜，修缮方案争论了近三十年。",
+          "from": 198,
+          "dur": 134,
+          "audio": "episodes/sun-mao/audio/70e25e086699.mp3",
+          "lines": [
+            {
+              "text": "但木头会老，塔身已经倾斜，修缮方案争论了近三十年",
+              "from": 0,
+              "dur": 140
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "chapter": "结尾",
+      "from": 2942,
+      "dur": 274,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "outro",
+        "title": "留一点余地",
+        "text": "古人这一手，今天还用得上吗？",
+        "cta": "评论区聊聊"
+      },
+      "cues": [
+        {
+          "text": "一千年前的工匠没学过力学，却懂得给房子留一点活动的余地。",
+          "from": 6,
+          "dur": 125,
+          "audio": "episodes/sun-mao/audio/e33dd6f56106.mp3",
+          "lines": [
+            {
+              "text": "一千年前的工匠没学过力学",
+              "from": 0,
+              "dur": 58
+            },
+            {
+              "text": "却懂得给房子留一点活动的余地",
+              "from": 58,
+              "dur": 73
+            }
+          ]
+        },
+        {
+          "text": "你觉得，这一手现代建筑还用得上吗？",
+          "from": 137,
+          "dur": 87,
+          "audio": "episodes/sun-mao/audio/da60b13e5f65.mp3",
+          "lines": [
+            {
+              "text": "你觉得，这一手现代建筑还用得上吗？",
+              "from": 0,
+              "dur": 93
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

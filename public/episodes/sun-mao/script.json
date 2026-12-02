@@ -1,0 +1,307 @@
+{
+  "title": "榫卯\n古建筑为什么**摇而不倒**",
+  "subtitle": "不硬扛，才扛得住",
+  "series": "VIBE 知识",
+  "prompt": "古建筑系列第一期：榫卯和斗拱",
+  "theme": "yingzao",
+  "voice": {
+    "provider": "edge",
+    "name": "zh-CN-YunxiNeural",
+    "rate": "+10%"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "chapter": "开场",
+      "accent": "amber",
+      "narration": "山西{应县|映县}有座木塔，{67|六十七}米高，快一千岁了。它的主体全是木头，构件之间不靠钉子，靠榫卯咬在一起。",
+      "visual": {
+        "type": "custom",
+        "component": "PagodaHero",
+        "props": {
+          "sway": 4,
+          "heightAt": "0@67",
+          "labels": [
+            {
+              "text": "1056 年建成",
+              "z": 30,
+              "at": "0@一千岁"
+            }
+          ],
+          "kicker": "应县木塔",
+          "caption": "不靠钉子\n靠**榫卯**",
+          "captionAt": "1@榫卯"
+        }
+      },
+      "source": "清华大学建筑学院资料；应县木塔建于辽清宁二年（1056 年）"
+    },
+    {
+      "id": "guess",
+      "narration": "你猜：地震来了，房子是钉得越死越安全，还是留点活动更安全？",
+      "hold": 1.2,
+      "visual": {
+        "type": "choice",
+        "question": "地震来了，房子应该……",
+        "a": "钉得越死越好",
+        "b": "留点活动",
+        "aAt": "0@钉得",
+        "bAt": "0@留点"
+      }
+    },
+    {
+      "id": "title",
+      "narration": "答案是留点活动。这就是古建筑摇而不倒的秘密。",
+      "visual": {
+        "type": "title",
+        "title": "榫卯\n古建筑为什么摇而不倒",
+        "subtitle": "不硬扛，才扛得住"
+      }
+    },
+    {
+      "id": "mortise",
+      "chapter": "一凸一凹",
+      "accent": "cyan",
+      "narration": "榫卯，就是一凸一凹。凸出来的叫榫，凹进去的叫卯。",
+      "visual": {
+        "type": "custom",
+        "component": "MortiseJoint",
+        "props": {
+          "labels": [
+            {
+              "text": "榫",
+              "part": "tenon",
+              "at": "1@榫"
+            },
+            {
+              "text": "卯",
+              "part": "mortise",
+              "at": "1@卯"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dovetail",
+      "narration": "最常见的燕尾榫，像燕子尾巴，里宽外窄。从上往下一插，横着就拔不出来。",
+      "visual": {
+        "type": "custom",
+        "component": "MortiseJoint",
+        "props": {
+          "dropAt": "1@插",
+          "pullAt": "1@横着",
+          "labels": [
+            {
+              "text": "里宽",
+              "part": "wide",
+              "at": "0@里宽"
+            },
+            {
+              "text": "外窄",
+              "part": "narrow",
+              "at": "0@外窄"
+            }
+          ],
+          "caption": "燕尾榫：**拔不出来**",
+          "captionAt": "1@拔不出来"
+        }
+      }
+    },
+    {
+      "id": "dougong",
+      "chapter": "斗拱",
+      "accent": "amber",
+      "narration": "柱子顶上，还有一层层叠起来的木块，叫{斗拱|抖拱}。光是{应县|映县}木塔，就用了{54|五十四}种{斗拱|抖拱}。",
+      "visual": {
+        "type": "custom",
+        "component": "Dougong",
+        "props": {
+          "assembleAt": 0,
+          "labels": [
+            {
+              "text": "斗",
+              "part": "ludou",
+              "at": "0@斗拱"
+            },
+            {
+              "text": "拱",
+              "part": "gong",
+              "at": "0@斗拱"
+            },
+            {
+              "text": "枋",
+              "part": "fang",
+              "at": "0@斗拱"
+            }
+          ],
+          "caption": "应县木塔\n用了 **54 种**",
+          "captionAt": "1@54"
+        }
+      },
+      "source": "清华大学建筑学院资料"
+    },
+    {
+      "id": "test",
+      "chapter": "地震来了",
+      "accent": "cyan",
+      "narration": "做个实验。同一场地震，左边的框架用铁件钉死，右边用榫卯。",
+      "minSeconds": 6,
+      "visual": {
+        "type": "custom",
+        "component": "ShakeTest",
+        "props": {
+          "from": 0,
+          "to": 5.5,
+          "labelsAt": "1@左边"
+        }
+      },
+      "source": "示意模型：单自由度框架，榫卯按摩擦滑移 + 间隙模型"
+    },
+    {
+      "id": "force",
+      "narration": "钉死的接头只能硬扛，受力一路飙升。榫卯受力到一定程度，就松一松，滑一滑。",
+      "visual": {
+        "type": "custom",
+        "component": "ShakeTest",
+        "props": {
+          "from": 5.5,
+          "to": 12,
+          "capAt": "1@松一松"
+        }
+      },
+      "source": "示意模型：单自由度框架，榫卯按摩擦滑移 + 间隙模型"
+    },
+    {
+      "id": "loop",
+      "chapter": "面积就是能量",
+      "accent": "amber",
+      "narration": "秘密在这张图里。榫卯每滑一次，木头之间就摩擦一次。这块面积，就是被摩擦吃掉的地震能量。",
+      "visual": {
+        "type": "custom",
+        "component": "Hysteresis",
+        "props": {
+          "rigidAt": 0,
+          "areaAt": "2@这块面积"
+        }
+      },
+      "source": "古建筑榫卯节点试验：滞回曲线呈 Z 形、捏拢明显（太和殿 1:8 模型等研究）"
+    },
+    {
+      "id": "dougong-shake",
+      "narration": "{斗拱|抖拱}也一样。几十块木头层层压着，地震时互相错动，像一个大弹簧垫。",
+      "visual": {
+        "type": "custom",
+        "component": "Dougong",
+        "props": {
+          "assembled": true,
+          "layout": "center",
+          "shakeAt": "1@错动"
+        }
+      }
+    },
+    {
+      "id": "base",
+      "chapter": "柱子不埋死",
+      "accent": "cyan",
+      "narration": "就连柱子，也不是埋死在地里，只是立在石头柱础上。地震来了，柱脚能滑一滑，把晃动挡在下面。",
+      "visual": {
+        "type": "custom",
+        "component": "BaseSlide",
+        "props": {
+          "shakeAt": "1@地震来了",
+          "labels": [
+            {
+              "text": "柱子",
+              "at": "0@柱子"
+            },
+            {
+              "text": "柱础",
+              "at": "0@柱础"
+            }
+          ],
+          "caption": "柱脚**滑一滑**",
+          "captionAt": "1@滑一滑"
+        }
+      },
+      "source": "柱与柱础摩擦滑移隔震研究；四川古建筑震害调查"
+    },
+    {
+      "id": "principle",
+      "narration": "整座房子不跟地震硬碰硬，靠摇和滑把能量花掉。这就叫，摇而不倒。",
+      "visual": {
+        "type": "statement",
+        "lines": [
+          {
+            "text": "不硬碰硬",
+            "at": 0
+          },
+          {
+            "text": "**摇而不倒**",
+            "at": "1@摇而不倒"
+          }
+        ],
+        "size": 110
+      }
+    },
+    {
+      "id": "same-idea",
+      "narration": "和上期的台北{101|一零一}是同一个思路：一个挂大球，一个靠木头摩擦，都是把能量花掉。",
+      "visual": {
+        "type": "compare",
+        "left": {
+          "title": "台北101",
+          "items": [
+            "挂一颗大球",
+            "球晃，把能量带走"
+          ],
+          "at": "0@台北"
+        },
+        "right": {
+          "title": "古建筑",
+          "items": [
+            "榫卯和斗拱",
+            "滑和磨，把能量花掉"
+          ],
+          "at": "0@木头摩擦"
+        },
+        "vs": "＝"
+      }
+    },
+    {
+      "id": "history",
+      "chapter": "快一千年",
+      "accent": "cyan",
+      "narration": "{应县|映县}木塔在{1056年|一零五六年}建成。{20世纪20年代|二十世纪二十年代}，它挨了两百多发炮弹，也没倒。但木头会老，塔身已经倾斜，修缮方案争论了近三十年。",
+      "visual": {
+        "type": "timeline",
+        "events": [
+          {
+            "year": "1056",
+            "text": "木塔建成"
+          },
+          {
+            "year": "1920 年代",
+            "text": "中炮两百多发，未倒"
+          },
+          {
+            "year": "今天",
+            "text": "塔身倾斜，修缮仍在论证"
+          }
+        ]
+      },
+      "source": "清华大学建筑学院资料；新华社、澎湃新闻关于木塔修缮的报道"
+    },
+    {
+      "id": "outro",
+      "chapter": "结尾",
+      "narration": "一千年前的工匠没学过力学，却懂得给房子留一点活动的余地。你觉得，这一手现代建筑还用得上吗？",
+      "hold": 1.2,
+      "visual": {
+        "type": "outro",
+        "title": "留一点余地",
+        "text": "古人这一手，今天还用得上吗？",
+        "cta": "评论区聊聊"
+      }
+    }
+  ]
+}

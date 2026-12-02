@@ -1,0 +1,371 @@
+{
+  "title": "台北101\n为什么挂一颗\n**660 吨**的大球",
+  "subtitle": "一颗会晃的球，让整栋楼少晃",
+  "series": "VIBE 知识",
+  "prompt": "台北101（等轴画风）",
+  "theme": "iso",
+  "voice": {
+    "provider": "edge",
+    "name": "zh-CN-YunxiNeural",
+    "rate": "+10%"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "chapter": "开场",
+      "accent": "amber",
+      "narration": "台北{101|一零一}的{88|八十八}层，吊着一颗{660|六百六十}吨的金色大球。台风天，它会在楼里来回荡，摆幅能到一米。",
+      "visual": {
+        "type": "custom",
+        "component": "TowerHero",
+        "props": {
+          "sway": 10,
+          "period": 2.4,
+          "windAt": 1,
+          "cutAt": "0@金色大球",
+          "heightAt": 0,
+          "labels": [
+            {
+              "text": "88 层",
+              "floor": 88,
+              "at": "0@88",
+              "hot": true
+            }
+          ]
+        }
+      },
+      "source": "台北101 官方资料；苏迪勒台风相关报道"
+    },
+    {
+      "id": "guess",
+      "narration": "你猜：往一栋楼的头顶加这么重的东西，楼是更危险，还是更稳？",
+      "visual": {
+        "type": "choice",
+        "question": "楼顶加了 660 吨",
+        "a": "更危险",
+        "b": "更稳",
+        "aAt": "0@更危险",
+        "bAt": "0@更稳"
+      },
+      "hold": 1.2
+    },
+    {
+      "id": "title",
+      "narration": "答案是更稳。这颗球，是整栋楼的减震器。",
+      "visual": {
+        "type": "title",
+        "title": "台北101\n为什么挂一颗大球",
+        "subtitle": "一颗会晃的球，让整栋楼少晃"
+      }
+    },
+    {
+      "id": "ruler",
+      "chapter": "楼为什么会晃",
+      "accent": "cyan",
+      "narration": "先说个反直觉的事：高楼本来就会晃。它不像一块石头，更像一把插在桌上的钢尺。",
+      "visual": {
+        "type": "custom",
+        "component": "RulerAnalogy",
+        "props": {
+          "towerAt": "0@高楼",
+          "caption": "高楼像一把**钢尺**",
+          "captionAt": "1@钢尺"
+        }
+      }
+    },
+    {
+      "id": "period",
+      "narration": "风一推，它就弯过去，再弹回来。台北{101|一零一}来回晃一趟，大约{6.7|六点七}秒。",
+      "visual": {
+        "type": "custom",
+        "component": "TowerHero",
+        "props": {
+          "layout": "left",
+          "sway": 26,
+          "period": 2.2,
+          "windAt": 0,
+          "kicker": "一阶振型，晃动放大显示",
+          "caption": "来回一趟\n约 **6.7 秒**",
+          "captionAt": "1@6.7",
+          "trace": 0.5,
+          "traceLabel": "一个来回"
+        }
+      },
+      "source": "Academia Sinica 2016 年对台北101的实测：基频约 0.15 Hz"
+    },
+    {
+      "id": "resonance",
+      "narration": "麻烦在阵风。如果风推的节奏，刚好对上这{6.7|六点七}秒，每一推都在加码，越晃越大。",
+      "visual": {
+        "type": "plot",
+        "expr": "x / 40 * Math.sin(2 * Math.PI * x / 6.7)",
+        "domain": [
+          0,
+          40
+        ],
+        "range": [
+          -1.1,
+          1.1
+        ],
+        "xLabel": "时间（秒）",
+        "yLabel": "晃动",
+        "area": false,
+        "caption": "节奏对上，**越推越大**",
+        "captionAt": "1@加码"
+      }
+    },
+    {
+      "id": "zoom",
+      "chapter": "那颗大球",
+      "accent": "amber",
+      "narration": "工程师的办法，是在楼顶附近，再挂一个会晃的东西。",
+      "visual": {
+        "type": "custom",
+        "component": "TowerHero",
+        "props": {
+          "sway": 6,
+          "period": 2.4,
+          "cutAt": 0,
+          "zoomAt": "0@再挂"
+        }
+      }
+    },
+    {
+      "id": "anatomy",
+      "narration": "它由{41|四十一}层钢板叠成，直径{5.5|五点五}米。八根钢索把它吊在{92|九十二}层，底下还连着液压阻尼器。",
+      "visual": {
+        "type": "custom",
+        "component": "DamperRoom",
+        "props": {
+          "swing": 0.5,
+          "labels": [
+            {
+              "text": "41 层钢板",
+              "part": "plates",
+              "at": "0@41"
+            },
+            {
+              "text": "直径 5.5 米",
+              "part": "dia",
+              "at": "0@5.5"
+            },
+            {
+              "text": "8 根钢索",
+              "part": "cables",
+              "at": "1@八根"
+            },
+            {
+              "text": "吊在 92 层",
+              "part": "top",
+              "at": "1@92"
+            },
+            {
+              "text": "液压阻尼器",
+              "part": "dampers",
+              "at": "1@液压",
+              "hot": true
+            }
+          ],
+          "big": {
+            "text": "660 t",
+            "sub": "世界最大的调谐质量阻尼器之一",
+            "at": 0
+          }
+        }
+      },
+      "source": "台北101 官方资料；南台科技大学《台北101阻尼器》讲义"
+    },
+    {
+      "id": "tuning",
+      "narration": "关键在调音。这颗球摆一趟的时间，被调到和大楼几乎一样。",
+      "visual": {
+        "type": "wave",
+        "waves": [
+          {
+            "freq": 2,
+            "amp": 70,
+            "color": "cyan",
+            "label": "大楼",
+            "at": 0
+          },
+          {
+            "freq": 2,
+            "amp": 70,
+            "color": "amber",
+            "label": "大球",
+            "at": "1@被调到"
+          }
+        ],
+        "caption": "同一个节奏",
+        "captionAt": "1@几乎一样"
+      }
+    },
+    {
+      "id": "duel-gust",
+      "chapter": "做个实验",
+      "accent": "cyan",
+      "narration": "做个实验。左边的楼没有球，右边有球，吹同一阵风。",
+      "minSeconds": 6,
+      "visual": {
+        "type": "custom",
+        "component": "Duel",
+        "props": {
+          "from": 0,
+          "to": 34,
+          "labelsAt": "1@左边"
+        }
+      },
+      "source": "示意模型：两自由度振动 + Den Hartog 最优调谐，质量比 1%"
+    },
+    {
+      "id": "duel-calm",
+      "narration": "风停了。左边还在晃，右边很快安静下来。",
+      "minSeconds": 6.5,
+      "visual": {
+        "type": "custom",
+        "component": "Duel",
+        "props": {
+          "from": 34,
+          "to": 80,
+          "labelsAt": 0,
+          "stat": "1@右边"
+        }
+      },
+      "source": "示意模型：两自由度振动 + Den Hartog 最优调谐，质量比 1%"
+    },
+    {
+      "id": "phase",
+      "chapter": "秘密在节奏差",
+      "accent": "amber",
+      "narration": "秘密在节奏差。楼往一边晃，球总要慢四分之一拍，正好在往回拽它。",
+      "visual": {
+        "type": "custom",
+        "component": "DamperRoom",
+        "props": {
+          "swing": 1.6,
+          "phase": 0.6
+        }
+      }
+    },
+    {
+      "id": "energy",
+      "narration": "楼的晃动能量，就这样一点点转给了球，再被阻尼器变成热，散掉。",
+      "visual": {
+        "type": "steps",
+        "items": [
+          {
+            "title": "风推楼",
+            "at": 0
+          },
+          {
+            "title": "楼带球",
+            "at": "0@转给了球"
+          },
+          {
+            "title": "球拽楼",
+            "at": "0@转给了球"
+          },
+          {
+            "title": "变成热",
+            "at": "0@变成热"
+          }
+        ]
+      }
+    },
+    {
+      "id": "forty",
+      "narration": "按制造商的说法，它最多能让大楼的晃动减少约四成。",
+      "visual": {
+        "type": "number",
+        "value": 40,
+        "suffix": "%",
+        "label": "晃动最多减少",
+        "note": "数据来自阻尼器制造商"
+      },
+      "source": "阻尼器制造商 A+H Tuned Mass Dampers"
+    },
+    {
+      "id": "comfort",
+      "narration": "注意，它不是为了防止大楼倒下。它是为了让楼里的人，不头晕。",
+      "visual": {
+        "type": "statement",
+        "lines": [
+          {
+            "text": "不是为了不倒",
+            "at": 0
+          },
+          {
+            "text": "是为了让人**不晕**",
+            "at": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "history",
+      "chapter": "它真的上过场",
+      "accent": "cyan",
+      "narration": "台北{101|一零一}在{2004年|二零零四年}落成。{2015年|二零一五年}苏迪勒台风，球摆了约一米。{2024年|二零二四年}花莲大地震，它也荡了起来。",
+      "visual": {
+        "type": "timeline",
+        "events": [
+          {
+            "year": "2004",
+            "text": "大楼落成"
+          },
+          {
+            "year": "2015",
+            "text": "苏迪勒台风，摆幅约 1 米"
+          },
+          {
+            "year": "2024",
+            "text": "花莲地震，大球摆动"
+          }
+        ]
+      },
+      "source": "苏迪勒台风、花莲地震期间的新闻报道"
+    },
+    {
+      "id": "siblings",
+      "chapter": "身边的阻尼器",
+      "accent": "amber",
+      "narration": "上海中心大厦也有一颗，质量块重达一千吨。高压线上那些小哑铃，叫防振锤，原理也差不多。",
+      "visual": {
+        "type": "custom",
+        "component": "Siblings",
+        "props": {
+          "items": [
+            {
+              "title": "台北101",
+              "sub": "660 吨，87～92 层",
+              "at": 0
+            },
+            {
+              "title": "上海中心大厦",
+              "sub": "1000 吨，125～126 层",
+              "at": "0@上海中心"
+            },
+            {
+              "title": "防振锤",
+              "sub": "高压线上的小哑铃",
+              "at": "1@小哑铃"
+            }
+          ]
+        }
+      },
+      "source": "新华社等关于上海中心大厦阻尼器的报道"
+    },
+    {
+      "id": "outro",
+      "chapter": "结尾",
+      "narration": "下次在高楼里，感觉它在微微晃动，别慌。那是它在弯腰卸力。你觉得，楼会晃，是缺点还是本事？",
+      "hold": 1.2,
+      "visual": {
+        "type": "outro",
+        "title": "会晃，才站得稳",
+        "text": "楼会晃：缺点，还是本事？",
+        "cta": "评论区告诉我"
+      }
+    }
+  ]
+}

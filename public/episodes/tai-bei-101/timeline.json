@@ -1,0 +1,910 @@
+{
+  "slug": "tai-bei-101",
+  "title": "台北101\n为什么挂一颗\n**660 吨**的大球",
+  "subtitle": "一颗会晃的球，让整栋楼少晃",
+  "series": "VIBE 知识",
+  "theme": "iso",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "durationInFrames": 3507,
+  "bgm": "music/bgm.mp3",
+  "bgmVolume": 0.12,
+  "scenes": [
+    {
+      "id": "hook",
+      "chapter": "开场",
+      "from": 0,
+      "dur": 245,
+      "accent": "amber",
+      "sfx": null,
+      "visual": {
+        "type": "custom",
+        "component": "TowerHero",
+        "props": {
+          "sway": 10,
+          "period": 2.4,
+          "windAt": 1,
+          "cutAt": "0@金色大球",
+          "heightAt": 0,
+          "labels": [
+            {
+              "text": "88 层",
+              "floor": 88,
+              "at": "0@88",
+              "hot": true
+            }
+          ]
+        }
+      },
+      "source": "台北101 官方资料；苏迪勒台风相关报道",
+      "cues": [
+        {
+          "text": "台北101的88层，吊着一颗660吨的金色大球。",
+          "from": 6,
+          "dur": 120,
+          "audio": "episodes/tai-bei-101/audio/75213188155b.mp3",
+          "lines": [
+            {
+              "text": "台北101的88层，吊着一颗660吨的金色大球",
+              "from": 0,
+              "dur": 126
+            }
+          ]
+        },
+        {
+          "text": "台风天，它会在楼里来回荡，摆幅能到一米。",
+          "from": 132,
+          "dur": 99,
+          "audio": "episodes/tai-bei-101/audio/456fbe56160b.mp3",
+          "lines": [
+            {
+              "text": "台风天，它会在楼里来回荡，摆幅能到一米",
+              "from": 0,
+              "dur": 105
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guess",
+      "chapter": "开场",
+      "from": 245,
+      "dur": 222,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "Guess",
+        "props": {
+          "question": "楼顶加了 660 吨",
+          "a": "更危险",
+          "b": "更稳",
+          "aAt": "0@更危险",
+          "bAt": "0@更稳"
+        }
+      },
+      "cues": [
+        {
+          "text": "你猜：往一栋楼的头顶加这么重的东西，楼是更危险，还是更稳？",
+          "from": 6,
+          "dur": 166,
+          "audio": "episodes/tai-bei-101/audio/5830cfcb8c66.mp3",
+          "lines": [
+            {
+              "text": "你猜：往一栋楼的头顶加这么重的东西，楼是更危险",
+              "from": 0,
+              "dur": 139
+            },
+            {
+              "text": "还是更稳？",
+              "from": 139,
+              "dur": 33
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "chapter": "开场",
+      "from": 467,
+      "dur": 116,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "title",
+        "title": "台北101\n为什么挂一颗大球",
+        "subtitle": "一颗会晃的球，让整栋楼少晃"
+      },
+      "cues": [
+        {
+          "text": "答案是更稳。",
+          "from": 6,
+          "dur": 21,
+          "audio": "episodes/tai-bei-101/audio/9baa94873f81.mp3",
+          "lines": [
+            {
+              "text": "答案是更稳",
+              "from": 0,
+              "dur": 27
+            }
+          ]
+        },
+        {
+          "text": "这颗球，是整栋楼的减震器。",
+          "from": 33,
+          "dur": 69,
+          "audio": "episodes/tai-bei-101/audio/641d90dddafd.mp3",
+          "lines": [
+            {
+              "text": "这颗球，是整栋楼的减震器",
+              "from": 0,
+              "dur": 75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ruler",
+      "chapter": "楼为什么会晃",
+      "from": 583,
+      "dur": 196,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "RulerAnalogy",
+        "props": {
+          "towerAt": "0@高楼",
+          "caption": "高楼像一把**钢尺**",
+          "captionAt": "1@钢尺"
+        }
+      },
+      "cues": [
+        {
+          "text": "先说个反直觉的事：高楼本来就会晃。",
+          "from": 6,
+          "dur": 82,
+          "audio": "episodes/tai-bei-101/audio/550c42076b8f.mp3",
+          "lines": [
+            {
+              "text": "先说个反直觉的事：高楼本来就会晃",
+              "from": 0,
+              "dur": 88
+            }
+          ]
+        },
+        {
+          "text": "它不像一块石头，更像一把插在桌上的钢尺。",
+          "from": 94,
+          "dur": 88,
+          "audio": "episodes/tai-bei-101/audio/f10226b19a39.mp3",
+          "lines": [
+            {
+              "text": "它不像一块石头，更像一把插在桌上的钢尺",
+              "from": 0,
+              "dur": 94
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "period",
+      "chapter": "楼为什么会晃",
+      "from": 779,
+      "dur": 193,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "TowerHero",
+        "props": {
+          "layout": "left",
+          "sway": 26,
+          "period": 2.2,
+          "windAt": 0,
+          "kicker": "一阶振型，晃动放大显示",
+          "caption": "来回一趟\n约 **6.7 秒**",
+          "captionAt": "1@6.7",
+          "trace": 0.5,
+          "traceLabel": "一个来回"
+        }
+      },
+      "source": "Academia Sinica 2016 年对台北101的实测：基频约 0.15 Hz",
+      "cues": [
+        {
+          "text": "风一推，它就弯过去，再弹回来。",
+          "from": 6,
+          "dur": 84,
+          "audio": "episodes/tai-bei-101/audio/e73e9d069608.mp3",
+          "lines": [
+            {
+              "text": "风一推，它就弯过去，再弹回来",
+              "from": 0,
+              "dur": 90
+            }
+          ]
+        },
+        {
+          "text": "台北101来回晃一趟，大约6.7秒。",
+          "from": 96,
+          "dur": 83,
+          "audio": "episodes/tai-bei-101/audio/b71d4e44c9e1.mp3",
+          "lines": [
+            {
+              "text": "台北101来回晃一趟，大约6.7秒",
+              "from": 0,
+              "dur": 89
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resonance",
+      "chapter": "楼为什么会晃",
+      "from": 972,
+      "dur": 212,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "plot",
+        "expr": "x / 40 * Math.sin(2 * Math.PI * x / 6.7)",
+        "domain": [
+          0,
+          40
+        ],
+        "range": [
+          -1.1,
+          1.1
+        ],
+        "xLabel": "时间（秒）",
+        "yLabel": "晃动",
+        "area": false,
+        "caption": "节奏对上，**越推越大**",
+        "captionAt": "1@加码"
+      },
+      "cues": [
+        {
+          "text": "麻烦在阵风。",
+          "from": 6,
+          "dur": 27,
+          "audio": "episodes/tai-bei-101/audio/532051e7b91b.mp3",
+          "lines": [
+            {
+              "text": "麻烦在阵风",
+              "from": 0,
+              "dur": 33
+            }
+          ]
+        },
+        {
+          "text": "如果风推的节奏，刚好对上这6.7秒，每一推都在加码，越晃越大。",
+          "from": 39,
+          "dur": 159,
+          "audio": "episodes/tai-bei-101/audio/f0fab0e82a50.mp3",
+          "lines": [
+            {
+              "text": "如果风推的节奏，刚好对上这6.7秒，每一推都在加码",
+              "from": 0,
+              "dur": 135
+            },
+            {
+              "text": "越晃越大",
+              "from": 135,
+              "dur": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zoom",
+      "chapter": "那颗大球",
+      "from": 1184,
+      "dur": 132,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "TowerHero",
+        "props": {
+          "sway": 6,
+          "period": 2.4,
+          "cutAt": 0,
+          "zoomAt": "0@再挂"
+        }
+      },
+      "cues": [
+        {
+          "text": "工程师的办法，是在楼顶附近，再挂一个会晃的东西。",
+          "from": 6,
+          "dur": 112,
+          "audio": "episodes/tai-bei-101/audio/58d48a39396e.mp3",
+          "lines": [
+            {
+              "text": "工程师的办法，是在楼顶附近，再挂一个会晃的东西",
+              "from": 0,
+              "dur": 118
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anatomy",
+      "chapter": "那颗大球",
+      "from": 1316,
+      "dur": 226,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "DamperRoom",
+        "props": {
+          "swing": 0.5,
+          "labels": [
+            {
+              "text": "41 层钢板",
+              "part": "plates",
+              "at": "0@41"
+            },
+            {
+              "text": "直径 5.5 米",
+              "part": "dia",
+              "at": "0@5.5"
+            },
+            {
+              "text": "8 根钢索",
+              "part": "cables",
+              "at": "1@八根"
+            },
+            {
+              "text": "吊在 92 层",
+              "part": "top",
+              "at": "1@92"
+            },
+            {
+              "text": "液压阻尼器",
+              "part": "dampers",
+              "at": "1@液压",
+              "hot": true
+            }
+          ],
+          "big": {
+            "text": "660 t",
+            "sub": "世界最大的调谐质量阻尼器之一",
+            "at": 0
+          }
+        }
+      },
+      "source": "台北101 官方资料；南台科技大学《台北101阻尼器》讲义",
+      "cues": [
+        {
+          "text": "它由41层钢板叠成，直径5.5米。",
+          "from": 6,
+          "dur": 82,
+          "audio": "episodes/tai-bei-101/audio/75ea2438b67c.mp3",
+          "lines": [
+            {
+              "text": "它由41层钢板叠成，直径5.5米",
+              "from": 0,
+              "dur": 88
+            }
+          ]
+        },
+        {
+          "text": "八根钢索把它吊在92层，底下还连着液压阻尼器。",
+          "from": 94,
+          "dur": 118,
+          "audio": "episodes/tai-bei-101/audio/9f7b885c2fd9.mp3",
+          "lines": [
+            {
+              "text": "八根钢索把它吊在92层，底下还连着液压阻尼器",
+              "from": 0,
+              "dur": 124
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuning",
+      "chapter": "那颗大球",
+      "from": 1542,
+      "dur": 149,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "wave",
+        "waves": [
+          {
+            "freq": 2,
+            "amp": 70,
+            "color": "cyan",
+            "label": "大楼",
+            "at": 0
+          },
+          {
+            "freq": 2,
+            "amp": 70,
+            "color": "amber",
+            "label": "大球",
+            "at": "1@被调到"
+          }
+        ],
+        "caption": "同一个节奏",
+        "captionAt": "1@几乎一样"
+      },
+      "cues": [
+        {
+          "text": "关键在调音。",
+          "from": 6,
+          "dur": 30,
+          "audio": "episodes/tai-bei-101/audio/065fb0b8e731.mp3",
+          "lines": [
+            {
+              "text": "关键在调音",
+              "from": 0,
+              "dur": 36
+            }
+          ]
+        },
+        {
+          "text": "这颗球摆一趟的时间，被调到和大楼几乎一样。",
+          "from": 42,
+          "dur": 93,
+          "audio": "episodes/tai-bei-101/audio/995ad65bc348.mp3",
+          "lines": [
+            {
+              "text": "这颗球摆一趟的时间，被调到和大楼几乎一样",
+              "from": 0,
+              "dur": 99
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "duel-gust",
+      "chapter": "做个实验",
+      "from": 1691,
+      "dur": 180,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "Duel",
+        "props": {
+          "from": 0,
+          "to": 34,
+          "labelsAt": "1@左边"
+        }
+      },
+      "source": "示意模型：两自由度振动 + Den Hartog 最优调谐，质量比 1%",
+      "cues": [
+        {
+          "text": "做个实验。",
+          "from": 6,
+          "dur": 20,
+          "audio": "episodes/tai-bei-101/audio/68fdde06eafa.mp3",
+          "lines": [
+            {
+              "text": "做个实验",
+              "from": 0,
+              "dur": 26
+            }
+          ]
+        },
+        {
+          "text": "左边的楼没有球，右边有球，吹同一阵风。",
+          "from": 32,
+          "dur": 101,
+          "audio": "episodes/tai-bei-101/audio/6e2d8dd95e6b.mp3",
+          "lines": [
+            {
+              "text": "左边的楼没有球，右边有球，吹同一阵风",
+              "from": 0,
+              "dur": 107
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "duel-calm",
+      "chapter": "做个实验",
+      "from": 1871,
+      "dur": 195,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "Duel",
+        "props": {
+          "from": 34,
+          "to": 80,
+          "labelsAt": 0,
+          "stat": "1@右边"
+        }
+      },
+      "source": "示意模型：两自由度振动 + Den Hartog 最优调谐，质量比 1%",
+      "cues": [
+        {
+          "text": "风停了。",
+          "from": 6,
+          "dur": 19,
+          "audio": "episodes/tai-bei-101/audio/91f174731092.mp3",
+          "lines": [
+            {
+              "text": "风停了",
+              "from": 0,
+              "dur": 25
+            }
+          ]
+        },
+        {
+          "text": "左边还在晃，右边很快安静下来。",
+          "from": 31,
+          "dur": 73,
+          "audio": "episodes/tai-bei-101/audio/6ba0f3b6b350.mp3",
+          "lines": [
+            {
+              "text": "左边还在晃，右边很快安静下来",
+              "from": 0,
+              "dur": 79
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase",
+      "chapter": "秘密在节奏差",
+      "from": 2066,
+      "dur": 174,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "DamperRoom",
+        "props": {
+          "swing": 1.6,
+          "phase": 0.6
+        }
+      },
+      "cues": [
+        {
+          "text": "秘密在节奏差。",
+          "from": 6,
+          "dur": 35,
+          "audio": "episodes/tai-bei-101/audio/80f34c1dec8d.mp3",
+          "lines": [
+            {
+              "text": "秘密在节奏差",
+              "from": 0,
+              "dur": 41
+            }
+          ]
+        },
+        {
+          "text": "楼往一边晃，球总要慢四分之一拍，正好在往回拽它。",
+          "from": 47,
+          "dur": 113,
+          "audio": "episodes/tai-bei-101/audio/8626ba5d746a.mp3",
+          "lines": [
+            {
+              "text": "楼往一边晃，球总要慢四分之一拍，正好在往回拽它",
+              "from": 0,
+              "dur": 119
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "chapter": "秘密在节奏差",
+      "from": 2240,
+      "dur": 174,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "steps",
+        "items": [
+          {
+            "title": "风推楼",
+            "at": 0
+          },
+          {
+            "title": "楼带球",
+            "at": "0@转给了球"
+          },
+          {
+            "title": "球拽楼",
+            "at": "0@转给了球"
+          },
+          {
+            "title": "变成热",
+            "at": "0@变成热"
+          }
+        ]
+      },
+      "cues": [
+        {
+          "text": "楼的晃动能量，就这样一点点转给了球，再被阻尼器变成热，散掉。",
+          "from": 6,
+          "dur": 154,
+          "audio": "episodes/tai-bei-101/audio/d98cdc9d8b12.mp3",
+          "lines": [
+            {
+              "text": "楼的晃动能量，就这样一点点转给了球",
+              "from": 0,
+              "dur": 95
+            },
+            {
+              "text": "再被阻尼器变成热，散掉",
+              "from": 95,
+              "dur": 65
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forty",
+      "chapter": "秘密在节奏差",
+      "from": 2414,
+      "dur": 148,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "number",
+        "value": 40,
+        "suffix": "%",
+        "label": "晃动最多减少",
+        "note": "数据来自阻尼器制造商"
+      },
+      "source": "阻尼器制造商 A+H Tuned Mass Dampers",
+      "cues": [
+        {
+          "text": "按制造商的说法，它最多能让大楼的晃动减少约四成。",
+          "from": 6,
+          "dur": 128,
+          "audio": "episodes/tai-bei-101/audio/cdc3d69aaee0.mp3",
+          "lines": [
+            {
+              "text": "按制造商的说法，它最多能让大楼的晃动减少约四成",
+              "from": 0,
+              "dur": 134
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comfort",
+      "chapter": "秘密在节奏差",
+      "from": 2562,
+      "dur": 160,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "statement",
+        "lines": [
+          {
+            "text": "不是为了不倒",
+            "at": 0
+          },
+          {
+            "text": "是为了让人**不晕**",
+            "at": 1
+          }
+        ]
+      },
+      "cues": [
+        {
+          "text": "注意，它不是为了防止大楼倒下。",
+          "from": 6,
+          "dur": 70,
+          "audio": "episodes/tai-bei-101/audio/efb05d0bd12e.mp3",
+          "lines": [
+            {
+              "text": "注意，它不是为了防止大楼倒下",
+              "from": 0,
+              "dur": 76
+            }
+          ]
+        },
+        {
+          "text": "它是为了让楼里的人，不头晕。",
+          "from": 82,
+          "dur": 64,
+          "audio": "episodes/tai-bei-101/audio/2b678b3fc8a7.mp3",
+          "lines": [
+            {
+              "text": "它是为了让楼里的人，不头晕",
+              "from": 0,
+              "dur": 70
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "chapter": "它真的上过场",
+      "from": 2722,
+      "dur": 261,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "timeline",
+        "events": [
+          {
+            "year": "2004",
+            "text": "大楼落成"
+          },
+          {
+            "year": "2015",
+            "text": "苏迪勒台风，摆幅约 1 米"
+          },
+          {
+            "year": "2024",
+            "text": "花莲地震，大球摆动"
+          }
+        ]
+      },
+      "source": "苏迪勒台风、花莲地震期间的新闻报道",
+      "cues": [
+        {
+          "text": "台北101在2004年落成。",
+          "from": 6,
+          "dur": 61,
+          "audio": "episodes/tai-bei-101/audio/3bdadb009e9e.mp3",
+          "lines": [
+            {
+              "text": "台北101在2004年落成",
+              "from": 0,
+              "dur": 67
+            }
+          ]
+        },
+        {
+          "text": "2015年苏迪勒台风，球摆了约一米。",
+          "from": 73,
+          "dur": 86,
+          "audio": "episodes/tai-bei-101/audio/0cb46aca393f.mp3",
+          "lines": [
+            {
+              "text": "2015年苏迪勒台风，球摆了约一米",
+              "from": 0,
+              "dur": 92
+            }
+          ]
+        },
+        {
+          "text": "2024年花莲大地震，它也荡了起来。",
+          "from": 165,
+          "dur": 82,
+          "audio": "episodes/tai-bei-101/audio/e96786b9f391.mp3",
+          "lines": [
+            {
+              "text": "2024年花莲大地震，它也荡了起来",
+              "from": 0,
+              "dur": 88
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "siblings",
+      "chapter": "身边的阻尼器",
+      "from": 2983,
+      "dur": 233,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "Siblings",
+        "props": {
+          "items": [
+            {
+              "title": "台北101",
+              "sub": "660 吨，87～92 层",
+              "at": 0
+            },
+            {
+              "title": "上海中心大厦",
+              "sub": "1000 吨，125～126 层",
+              "at": "0@上海中心"
+            },
+            {
+              "title": "防振锤",
+              "sub": "高压线上的小哑铃",
+              "at": "1@小哑铃"
+            }
+          ]
+        }
+      },
+      "source": "新华社等关于上海中心大厦阻尼器的报道",
+      "cues": [
+        {
+          "text": "上海中心大厦也有一颗，质量块重达一千吨。",
+          "from": 6,
+          "dur": 98,
+          "audio": "episodes/tai-bei-101/audio/deffde97cf89.mp3",
+          "lines": [
+            {
+              "text": "上海中心大厦也有一颗，质量块重达一千吨",
+              "from": 0,
+              "dur": 104
+            }
+          ]
+        },
+        {
+          "text": "高压线上那些小哑铃，叫防振锤，原理也差不多。",
+          "from": 110,
+          "dur": 109,
+          "audio": "episodes/tai-bei-101/audio/9b7c5adbe766.mp3",
+          "lines": [
+            {
+              "text": "高压线上那些小哑铃，叫防振锤，原理也差不多",
+              "from": 0,
+              "dur": 115
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "chapter": "结尾",
+      "from": 3216,
+      "dur": 291,
+      "sfx": "whoosh",
+      "visual": {
+        "type": "outro",
+        "title": "会晃，才站得稳",
+        "text": "楼会晃：缺点，还是本事？",
+        "cta": "评论区告诉我"
+      },
+      "cues": [
+        {
+          "text": "下次在高楼里，感觉它在微微晃动，别慌。",
+          "from": 6,
+          "dur": 96,
+          "audio": "episodes/tai-bei-101/audio/86101795eac2.mp3",
+          "lines": [
+            {
+              "text": "下次在高楼里，感觉它在微微晃动，别慌",
+              "from": 0,
+              "dur": 102
+            }
+          ]
+        },
+        {
+          "text": "那是它在弯腰卸力。",
+          "from": 108,
+          "dur": 37,
+          "audio": "episodes/tai-bei-101/audio/2d2b54a3892d.mp3",
+          "lines": [
+            {
+              "text": "那是它在弯腰卸力",
+              "from": 0,
+              "dur": 43
+            }
+          ]
+        },
+        {
+          "text": "你觉得，楼会晃，是缺点还是本事？",
+          "from": 151,
+          "dur": 90,
+          "audio": "episodes/tai-bei-101/audio/2827ef4bb204.mp3",
+          "lines": [
+            {
+              "text": "你觉得，楼会晃，是缺点还是本事？",
+              "from": 0,
+              "dur": 96
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

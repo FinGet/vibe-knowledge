@@ -1,0 +1,850 @@
+{
+  "slug": "pai-dui-bei-lun",
+  "title": "旁边那队，总是更快？",
+  "subtitle": "排队里藏着的三个陷阱",
+  "series": "VIBE · 知识",
+  "theme": "neon",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "durationInFrames": 3197,
+  "bgm": "music/bgm.mp3",
+  "bgmVolume": 0.12,
+  "scenes": [
+    {
+      "id": "hook",
+      "chapter": "开场",
+      "from": 0,
+      "dur": 124,
+      "accent": "cyan",
+      "sfx": null,
+      "visual": {
+        "type": "title",
+        "kicker": "QUEUE PARADOX",
+        "title": "旁边那队，总是更快？"
+      },
+      "cues": [
+        {
+          "text": "你有没有发现，不管排哪一队，旁边那队总是更快？",
+          "from": 6,
+          "dur": 104,
+          "audio": "episodes/pai-dui-bei-lun/audio/e3406850737d.mp3",
+          "lines": [
+            {
+              "text": "你有没有发现，不管排哪一队，旁边那队总是更快？",
+              "from": 0,
+              "dur": 110
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-luck",
+      "chapter": "开场",
+      "from": 124,
+      "dur": 103,
+      "accent": "violet",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "statement",
+        "lines": [
+          {
+            "text": "不是你**运气差**",
+            "at": 0
+          },
+          {
+            "text": "而是 **3** 个陷阱",
+            "at": 1
+          }
+        ]
+      },
+      "cues": [
+        {
+          "text": "这不是你运气差。",
+          "from": 6,
+          "dur": 29,
+          "audio": "episodes/pai-dui-bei-lun/audio/a6ee73996ff6.mp3",
+          "lines": [
+            {
+              "text": "这不是你运气差",
+              "from": 0,
+              "dur": 35
+            }
+          ]
+        },
+        {
+          "text": "背后至少藏着三个陷阱。",
+          "from": 41,
+          "dur": 48,
+          "audio": "episodes/pai-dui-bei-lun/audio/ba679cce69ab.mp3",
+          "lines": [
+            {
+              "text": "背后至少藏着三个陷阱",
+              "from": 0,
+              "dur": 54
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preview",
+      "chapter": "开场",
+      "from": 227,
+      "dur": 201,
+      "accent": "violet",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "steps",
+        "title": "THREE TRAPS",
+        "items": [
+          {
+            "title": "概率",
+            "desc": "你本来就大概率不是最快的"
+          },
+          {
+            "title": "检查悖论",
+            "desc": "慢的时刻被你记得更久"
+          },
+          {
+            "title": "损失厌恶",
+            "desc": "被超过的痛被放大两倍"
+          }
+        ]
+      },
+      "cues": [
+        {
+          "text": "第一个，是概率。",
+          "from": 6,
+          "dur": 38,
+          "audio": "episodes/pai-dui-bei-lun/audio/21bb4afe50dc.mp3",
+          "lines": [
+            {
+              "text": "第一个，是概率",
+              "from": 0,
+              "dur": 44
+            }
+          ]
+        },
+        {
+          "text": "第二个，叫检查悖论。",
+          "from": 50,
+          "dur": 54,
+          "audio": "episodes/pai-dui-bei-lun/audio/2e2c6e9656f6.mp3",
+          "lines": [
+            {
+              "text": "第二个，叫检查悖论",
+              "from": 0,
+              "dur": 60
+            }
+          ]
+        },
+        {
+          "text": "第三个，来自卡尼曼的损失厌恶。",
+          "from": 110,
+          "dur": 77,
+          "audio": "episodes/pai-dui-bei-lun/audio/cc54ae6f505e.mp3",
+          "lines": [
+            {
+              "text": "第三个，来自卡尼曼的损失厌恶",
+              "from": 0,
+              "dur": 83
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-third",
+      "chapter": "01 · 概率",
+      "from": 428,
+      "dur": 186,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "number",
+        "value": 33.3,
+        "decimals": 1,
+        "suffix": "%",
+        "label": "你挑中**最快那队**的概率",
+        "at": 1
+      },
+      "cues": [
+        {
+          "text": "假设有三个收银台，你随便挑一队。",
+          "from": 6,
+          "dur": 70,
+          "audio": "episodes/pai-dui-bei-lun/audio/0295129db9af.mp3",
+          "lines": [
+            {
+              "text": "假设有三个收银台，你随便挑一队",
+              "from": 0,
+              "dur": 76
+            }
+          ]
+        },
+        {
+          "text": "你恰好挑中最快那一队的概率，只有三分之一。",
+          "from": 82,
+          "dur": 90,
+          "audio": "episodes/pai-dui-bei-lun/audio/bca9aaa0f0de.mp3",
+          "lines": [
+            {
+              "text": "你恰好挑中最快那一队的概率，只有三分之一",
+              "from": 0,
+              "dur": 96
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dots",
+      "chapter": "01 · 概率",
+      "from": 614,
+      "dur": 168,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "dots",
+        "total": 100,
+        "cols": 10,
+        "highlight": 67,
+        "color": "magenta",
+        "highlightAt": 0.5,
+        "label": "次更慢",
+        "caption": "三选一，你只有 1/3 的机会排到最快那队",
+        "captionAt": 0.6
+      },
+      "cues": [
+        {
+          "text": "也就是说，每排一百次队，大约有六十七次，旁边总有一队比你快。",
+          "from": 6,
+          "dur": 148,
+          "audio": "episodes/pai-dui-bei-lun/audio/ca51fcd4d0d0.mp3",
+          "lines": [
+            {
+              "text": "也就是说，每排一百次队，大约有六十七次",
+              "from": 0,
+              "dur": 97
+            },
+            {
+              "text": "旁边总有一队比你快",
+              "from": 97,
+              "dur": 57
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "more-lanes",
+      "chapter": "01 · 概率",
+      "from": 782,
+      "dur": 153,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "plot",
+        "title": "P = 1 − 1/n",
+        "expr": "1 - 1/x",
+        "domain": [
+          1,
+          10
+        ],
+        "range": [
+          0,
+          1
+        ],
+        "xLabel": "收银台数量 n",
+        "yLabel": "有队比你快",
+        "area": true,
+        "marks": [
+          {
+            "x": 3,
+            "label": "67%",
+            "at": 0.5
+          },
+          {
+            "x": 10,
+            "label": "90%",
+            "at": 1.3
+          }
+        ],
+        "caption": "窗口越多，\n你越难恰好站在**最快**的那一队",
+        "captionAt": 0
+      },
+      "cues": [
+        {
+          "text": "收银台越多，这个概率越高。",
+          "from": 6,
+          "dur": 56,
+          "audio": "episodes/pai-dui-bei-lun/audio/aacdf840fa28.mp3",
+          "lines": [
+            {
+              "text": "收银台越多，这个概率越高",
+              "from": 0,
+              "dur": 62
+            }
+          ]
+        },
+        {
+          "text": "十个收银台，就是百分之九十。",
+          "from": 68,
+          "dur": 71,
+          "audio": "episodes/pai-dui-bei-lun/audio/09ee427b48df.mp3",
+          "lines": [
+            {
+              "text": "十个收银台，就是百分之九十",
+              "from": 0,
+              "dur": 77
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inspection",
+      "chapter": "02 · 检查悖论",
+      "from": 935,
+      "dur": 96,
+      "accent": "magenta",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "title",
+        "kicker": "INSPECTION PARADOX",
+        "title": "检查悖论"
+      },
+      "cues": [
+        {
+          "text": "但还有更隐蔽的一层，叫检查悖论。",
+          "from": 6,
+          "dur": 76,
+          "audio": "episodes/pai-dui-bei-lun/audio/81a8cbe85b3e.mp3",
+          "lines": [
+            {
+              "text": "但还有更隐蔽的一层，叫检查悖论",
+              "from": 0,
+              "dur": 82
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fast-slow",
+      "chapter": "02 · 检查悖论",
+      "from": 1031,
+      "dur": 240,
+      "accent": "magenta",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "compare",
+        "left": {
+          "title": "快的队",
+          "items": [
+            "**2** 分钟就走",
+            "几乎没印象"
+          ],
+          "color": "green",
+          "at": 0
+        },
+        "right": {
+          "title": "慢的队",
+          "items": [
+            "卡了 **15** 分钟",
+            "一直盯着旁边"
+          ],
+          "color": "red",
+          "at": 1
+        }
+      },
+      "cues": [
+        {
+          "text": "排得快的时候，你两分钟就走了，根本没印象。",
+          "from": 6,
+          "dur": 99,
+          "audio": "episodes/pai-dui-bei-lun/audio/5e1b181a4f94.mp3",
+          "lines": [
+            {
+              "text": "排得快的时候，你两分钟就走了，根本没印象",
+              "from": 0,
+              "dur": 105
+            }
+          ]
+        },
+        {
+          "text": "排得慢的时候，你要站十五分钟，一直盯着旁边。",
+          "from": 111,
+          "dur": 115,
+          "audio": "episodes/pai-dui-bei-lun/audio/4ce5f2ffbab2.mp3",
+          "lines": [
+            {
+              "text": "排得慢的时候，你要站十五分钟，一直盯着旁边",
+              "from": 0,
+              "dur": 121
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "chapter": "02 · 检查悖论",
+      "from": 1271,
+      "dur": 145,
+      "accent": "magenta",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "bars",
+        "title": "MEMORY WEIGHT",
+        "unit": " 分钟",
+        "items": [
+          {
+            "label": "快的队",
+            "value": 2,
+            "color": "green",
+            "at": 0
+          },
+          {
+            "label": "慢的队",
+            "value": 15,
+            "color": "red",
+            "at": 0.4
+          }
+        ]
+      },
+      "cues": [
+        {
+          "text": "你在慢队里待得更久，所以你记住的排队时光，大部分都是慢的。",
+          "from": 6,
+          "dur": 125,
+          "audio": "episodes/pai-dui-bei-lun/audio/0814ae538713.mp3",
+          "lines": [
+            {
+              "text": "你在慢队里待得更久，所以你记住的排队时光",
+              "from": 0,
+              "dur": 91
+            },
+            {
+              "text": "大部分都是慢的",
+              "from": 91,
+              "dur": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bus",
+      "chapter": "02 · 检查悖论",
+      "from": 1416,
+      "dur": 195,
+      "accent": "magenta",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "statement",
+        "lines": [
+          {
+            "text": "为什么公交**总是很挤**？",
+            "at": 0
+          },
+          {
+            "text": "挤的车上，本来就**有更多的你**",
+            "at": 1
+          }
+        ]
+      },
+      "cues": [
+        {
+          "text": "就像你总觉得公交车很挤。",
+          "from": 6,
+          "dur": 61,
+          "audio": "episodes/pai-dui-bei-lun/audio/5897e24adf12.mp3",
+          "lines": [
+            {
+              "text": "就像你总觉得公交车很挤",
+              "from": 0,
+              "dur": 67
+            }
+          ]
+        },
+        {
+          "text": "因为挤的那趟车上，本来就装着更多的人，你也在其中。",
+          "from": 73,
+          "dur": 108,
+          "audio": "episodes/pai-dui-bei-lun/audio/a8b54b0bc904.mp3",
+          "lines": [
+            {
+              "text": "因为挤的那趟车上，本来就装着更多的人，你也在其中",
+              "from": 0,
+              "dur": 114
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kahneman",
+      "chapter": "03 · 损失厌恶",
+      "from": 1611,
+      "dur": 269,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "person",
+        "name": "丹尼尔·卡尼曼",
+        "en": "Daniel Kahneman",
+        "years": "1934–2024",
+        "role": "心理学家 · 2002 年诺贝尔经济学奖",
+        "quote": "损失比收获**更刺痛**",
+        "initials": "DK"
+      },
+      "cues": [
+        {
+          "text": "最后一层，来自心理学家丹尼尔·卡尼曼。",
+          "from": 6,
+          "dur": 111,
+          "audio": "episodes/pai-dui-bei-lun/audio/b5c34e098209.mp3",
+          "lines": [
+            {
+              "text": "最后一层，来自心理学家丹尼尔·卡尼曼",
+              "from": 0,
+              "dur": 117
+            }
+          ]
+        },
+        {
+          "text": "他和特沃斯基发现，人对损失的感受，比同等的收获强烈得多。",
+          "from": 123,
+          "dur": 132,
+          "audio": "episodes/pai-dui-bei-lun/audio/9996ea28a992.mp3",
+          "lines": [
+            {
+              "text": "他和特沃斯基发现，人对损失的感受",
+              "from": 0,
+              "dur": 79
+            },
+            {
+              "text": "比同等的收获强烈得多",
+              "from": 79,
+              "dur": 59
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lambda",
+      "chapter": "03 · 损失厌恶",
+      "from": 1880,
+      "dur": 150,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "formula",
+        "title": "LOSS AVERSION",
+        "tex": "v(-x) \\approx -\\lambda \\cdot v(x)",
+        "notes": [
+          {
+            "text": "**λ ≈ 2.25**：损失的分量是收获的两倍多",
+            "at": 0.5
+          }
+        ]
+      },
+      "cues": [
+        {
+          "text": "在他们的实验里，损失带来的痛苦，大约是同等收获的两倍多。",
+          "from": 6,
+          "dur": 130,
+          "audio": "episodes/pai-dui-bei-lun/audio/0cfa73f804d1.mp3",
+          "lines": [
+            {
+              "text": "在他们的实验里，损失带来的痛苦",
+              "from": 0,
+              "dur": 73
+            },
+            {
+              "text": "大约是同等收获的两倍多",
+              "from": 73,
+              "dur": 63
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "value-curve",
+      "chapter": "03 · 损失厌恶",
+      "from": 2030,
+      "dur": 150,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "plot",
+        "title": "VALUE FUNCTION",
+        "curves": [
+          {
+            "expr": "x >= 0 ? Math.pow(x, 0.88) : -2.25 * Math.pow(-x, 0.88)",
+            "color": "amber",
+            "at": 0
+          }
+        ],
+        "domain": [
+          -4,
+          4
+        ],
+        "range": [
+          -8,
+          4
+        ],
+        "xLabel": "得失",
+        "yLabel": "感受",
+        "marks": [
+          {
+            "x": 3,
+            "label": "超过别人",
+            "at": 0.7
+          },
+          {
+            "x": -3,
+            "label": "被超过",
+            "at": 0.3
+          }
+        ],
+        "caption": "同样大小的得失，\n**亏**的那一边，曲线陡得多",
+        "captionAt": 0.2
+      },
+      "cues": [
+        {
+          "text": "所以被别人超过一次的懊恼，远远盖过你超过别人一次的开心。",
+          "from": 6,
+          "dur": 130,
+          "audio": "episodes/pai-dui-bei-lun/audio/6470d62313e8.mp3",
+          "lines": [
+            {
+              "text": "所以被别人超过一次的懊恼",
+              "from": 0,
+              "dur": 60
+            },
+            {
+              "text": "远远盖过你超过别人一次的开心",
+              "from": 60,
+              "dur": 76
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack",
+      "chapter": "三层叠加",
+      "from": 2180,
+      "dur": 291,
+      "accent": "violet",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "steps",
+        "items": [
+          {
+            "title": "概率：本来就**容易输**",
+            "at": 0
+          },
+          {
+            "title": "记忆：慢的**记得更久**",
+            "at": 0.35
+          },
+          {
+            "title": "心理：输的**感觉加倍**",
+            "at": 0.7
+          }
+        ]
+      },
+      "cues": [
+        {
+          "text": "概率上你本来就容易输，慢的时刻被你记得更久，输的感觉又被心理加倍。",
+          "from": 6,
+          "dur": 162,
+          "audio": "episodes/pai-dui-bei-lun/audio/4e3410f210b3.mp3",
+          "lines": [
+            {
+              "text": "概率上你本来就容易输，慢的时刻被你记得更久",
+              "from": 0,
+              "dur": 108
+            },
+            {
+              "text": "输的感觉又被心理加倍",
+              "from": 108,
+              "dur": 60
+            }
+          ]
+        },
+        {
+          "text": "三层叠在一起，你就会坚信，旁边那队总是更快。",
+          "from": 174,
+          "dur": 103,
+          "audio": "episodes/pai-dui-bei-lun/audio/12e0a16b679e.mp3",
+          "lines": [
+            {
+              "text": "三层叠在一起，你就会坚信，旁边那队总是更快",
+              "from": 0,
+              "dur": 109
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snake",
+      "chapter": "怎么办",
+      "from": 2471,
+      "dur": 298,
+      "accent": "green",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "compare",
+        "left": {
+          "title": "多条队",
+          "items": [
+            "各排各的",
+            "一个窗口卡住，整队遭殃"
+          ],
+          "color": "red",
+          "at": 0
+        },
+        "right": {
+          "title": "一条蛇形队",
+          "items": [
+            "谁空了谁上",
+            "等得**更短**，也**更公平**"
+          ],
+          "color": "green",
+          "at": 0.5
+        }
+      },
+      "cues": [
+        {
+          "text": "所以很多银行和机场，会把几条队合成一条蛇形队，谁空了谁上。",
+          "from": 6,
+          "dur": 170,
+          "audio": "episodes/pai-dui-bei-lun/audio/1bb0ca864913.mp3",
+          "lines": [
+            {
+              "text": "所以很多银行和机场，会把几条队合成一条蛇形队",
+              "from": 0,
+              "dur": 137
+            },
+            {
+              "text": "谁空了谁上",
+              "from": 137,
+              "dur": 39
+            }
+          ]
+        },
+        {
+          "text": "排队论告诉我们，这样平均等得更短，也更公平。",
+          "from": 182,
+          "dur": 102,
+          "audio": "episodes/pai-dui-bei-lun/audio/22ab29f8ec96.mp3",
+          "lines": [
+            {
+              "text": "排队论告诉我们，这样平均等得更短，也更公平",
+              "from": 0,
+              "dur": 108
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dont-switch",
+      "chapter": "怎么办",
+      "from": 2769,
+      "dur": 141,
+      "accent": "green",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "statement",
+        "kicker": "STRATEGY",
+        "text": "选好了，**就别换**",
+        "size": 100
+      },
+      "cues": [
+        {
+          "text": "而对你来说，最好的策略往往是，选好了，就别换。",
+          "from": 6,
+          "dur": 121,
+          "audio": "episodes/pai-dui-bei-lun/audio/29f50532a05d.mp3",
+          "lines": [
+            {
+              "text": "而对你来说，最好的策略往往是，选好了，就别换",
+              "from": 0,
+              "dur": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "chapter": "结尾",
+      "from": 2910,
+      "dur": 287,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "outro",
+        "title": "别人的队，**看起来**总是更快",
+        "text": "你只是一直站在自己**最慢的那几分钟**里",
+        "cta": "关注我 · 下期见"
+      },
+      "cues": [
+        {
+          "text": "生活里也一样。",
+          "from": 6,
+          "dur": 26,
+          "audio": "episodes/pai-dui-bei-lun/audio/44efc463ff15.mp3",
+          "lines": [
+            {
+              "text": "生活里也一样",
+              "from": 0,
+              "dur": 32
+            }
+          ]
+        },
+        {
+          "text": "你看到别人走得飞快，往往只是因为，你一直站在自己最慢的那几分钟里。",
+          "from": 38,
+          "dur": 147,
+          "audio": "episodes/pai-dui-bei-lun/audio/7cb00a88cc9e.mp3",
+          "lines": [
+            {
+              "text": "你看到别人走得飞快，往往只是因为",
+              "from": 0,
+              "dur": 74
+            },
+            {
+              "text": "你一直站在自己最慢的那几分钟里",
+              "from": 74,
+              "dur": 79
+            }
+          ]
+        },
+        {
+          "text": "关注我，下期见。",
+          "from": 191,
+          "dur": 46,
+          "audio": "episodes/pai-dui-bei-lun/audio/27bc442af0bb.mp3",
+          "lines": [
+            {
+              "text": "关注我，下期见",
+              "from": 0,
+              "dur": 52
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

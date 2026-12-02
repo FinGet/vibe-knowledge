@@ -1,0 +1,343 @@
+{
+  "title": "注意力\n就是**钱**",
+  "subtitle": "明星、网红、短剧、钩子，都在抢同一样东西",
+  "series": "VIBE 知识",
+  "prompt": "先讲注意力；结合明星、网红、视频钩子、注意力就是钱，多用身边的例子",
+  "theme": "signal",
+  "voice": {
+    "provider": "edge",
+    "name": "zh-CN-YunxiNeural",
+    "rate": "+10%"
+  },
+  "scenes": [
+    {
+      "id": "three",
+      "chapter": "开场",
+      "narration": "一条视频，你通常只给它三秒。三秒内没勾住你，手指一划，就走了。",
+      "visual": {
+        "type": "custom",
+        "component": "ThreeSeconds",
+        "props": {
+          "startAt": 0,
+          "swipeAt": "1@一划"
+        }
+      }
+    },
+    {
+      "id": "hooks",
+      "chapter": "开场",
+      "narration": "平台也知道。很多平台会看你停留了多久，再决定推给多少人，所以开头三秒，决定一条视频的生死。于是满屏都是这样的开头。",
+      "visual": {
+        "type": "custom",
+        "component": "HookAnatomy",
+        "props": {
+          "curveAt": "1@停留",
+          "hooks": [
+            {
+              "text": "千万别……",
+              "why": "怕吃亏",
+              "at": "2@满屏"
+            },
+            {
+              "text": "最后一个太离谱了",
+              "why": "好奇",
+              "at": "2@这样的"
+            },
+            {
+              "text": "我后悔了",
+              "why": "冲突",
+              "at": "2@开头"
+            },
+            {
+              "text": "看到最后有彩蛋",
+              "why": "没合上的口子",
+              "at": 2.95
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "title",
+      "narration": "就连这条视频的开头，也是个钩子。为什么人人都在抢这三秒？因为注意力，就是钱。",
+      "visual": {
+        "type": "title",
+        "title": "注意力，就是钱",
+        "subtitle": "明星、网红、短剧、钩子，都在抢同一样东西"
+      },
+      "sfx": "hit"
+    },
+    {
+      "id": "simon",
+      "chapter": "一秒值多少钱",
+      "accent": "cyan",
+      "narration": "{1971年|一九七一年}，后来拿了诺贝尔经济学奖的赫伯特·西蒙写道：信息的丰富，造成了注意力的贫乏。贫乏的东西，就值钱。",
+      "visual": {
+        "type": "person",
+        "name": "赫伯特·西蒙",
+        "en": "Herbert A. Simon",
+        "years": "1916–2001",
+        "role": "1978 年诺贝尔经济学奖",
+        "quote": "信息的丰富，造成了**注意力的贫乏**",
+        "initials": "HS"
+      },
+      "source": "Simon, Designing Organizations for an Information-Rich World, 1971"
+    },
+    {
+      "id": "price",
+      "narration": "{2024年|二零二四年}美国超级碗，一条三十秒的广告，大约七百万美元。同一时间，平均有一亿两千多万人在看。摊到每个人头上，买你三十秒，大约四毛钱。",
+      "visual": {
+        "type": "custom",
+        "component": "AttentionPrice",
+        "props": {
+          "price": 7000000,
+          "viewers": 123700000,
+          "rate": 7.2,
+          "priceAt": "0@七百万",
+          "viewersAt": "1@一亿两千",
+          "resultAt": "2@四毛"
+        }
+      },
+      "source": "超级碗广告报价与尼尔森收视（2024 年 CBS 平均 1.237 亿观众）；汇率按 7.2 估算"
+    },
+    {
+      "id": "fame",
+      "chapter": "明星和网红",
+      "accent": "red",
+      "narration": "明星和网红，本质上是注意力的大户。粉丝数、热搜、播放量，是注意力的计量单位；代言费、广告报价、带货佣金，是它换成的钱。",
+      "visual": {
+        "type": "custom",
+        "component": "Ledger",
+        "props": {
+          "rows": [
+            {
+              "from": "粉丝数",
+              "to": "广告报价",
+              "at": "0@网红"
+            },
+            {
+              "from": "热搜",
+              "to": "代言费",
+              "at": "1@热搜"
+            },
+            {
+              "from": "直播在线人数",
+              "to": "带货佣金",
+              "at": "1@播放量"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "live",
+      "narration": "直播间里的仅剩最后几单、倒计时、三二一上链接，都是在抢你最后那几秒的犹豫。",
+      "visual": {
+        "type": "custom",
+        "component": "LiveRoom",
+        "props": {
+          "stockAt": 0,
+          "countAt": "0@三二一",
+          "linkAt": "0@上链接"
+        }
+      }
+    },
+    {
+      "id": "zeigarnik",
+      "narration": "这些钩子，背后是同一个心理学原理。上世纪二十年代，心理学家蔡格尼克在餐馆里注意到：服务员对没结账的单记得清清楚楚，一结完账，转头就忘。",
+      "visual": {
+        "type": "custom",
+        "component": "OpenLoops",
+        "props": {
+          "ringAt": 0,
+          "caption": "蔡格尼克效应",
+          "captionAt": "1@蔡格尼克",
+          "items": [
+            {
+              "text": "没结账的单：记得清清楚楚",
+              "at": "1@没结账"
+            },
+            {
+              "text": "结完账：转头就忘",
+              "at": "1@一结完账"
+            }
+          ]
+        }
+      },
+      "source": "Bluma Zeigarnik，1920 年代的未完成任务研究",
+      "chapter": "钩子为什么管用",
+      "accent": "amber"
+    },
+    {
+      "id": "loops",
+      "narration": "没做完的事，比做完的事更让人放不下。短剧卡在高潮，红点没点开，看到最后有彩蛋，都是故意给你留一个没合上的口子。",
+      "visual": {
+        "type": "custom",
+        "component": "OpenLoops",
+        "props": {
+          "ringAt": 0,
+          "items": [
+            {
+              "text": "短剧卡在高潮",
+              "at": "1@短剧"
+            },
+            {
+              "text": "红点没点开",
+              "at": "1@红点"
+            },
+            {
+              "text": "看到最后有彩蛋",
+              "at": "1@看到最后"
+            }
+          ],
+          "caption": "没做完的\n**放不下**",
+          "captionAt": 0
+        }
+      }
+    },
+    {
+      "id": "drama",
+      "narration": "最会留口子的，是短剧。刷到第十集，女主刚要揭穿真相，画面一黑：解锁后续，九块九。",
+      "visual": {
+        "type": "custom",
+        "component": "DramaPaywall",
+        "props": {
+          "line": "你以为，我真的什么都不知道吗……",
+          "lineAt": "1@女主",
+          "blackAt": "1@画面一黑",
+          "payAt": "1@解锁"
+        }
+      },
+      "chapter": "最会留口子的生意",
+      "accent": "red"
+    },
+    {
+      "id": "curiosity",
+      "narration": "很多人就是在这一秒付的钱。你买的不是剧情，是那口没咽下去的好奇心。",
+      "visual": {
+        "type": "statement",
+        "lines": [
+          {
+            "text": "你买的不是剧情",
+            "at": "1@你买的"
+          },
+          {
+            "text": "是**没咽下去的好奇心**",
+            "at": "1@没咽下去"
+          }
+        ],
+        "size": 92,
+        "kicker": "很多人在这一秒付了钱"
+      },
+      "accent": "red"
+    },
+    {
+      "id": "market",
+      "narration": "行业预估，{2024年|二零二四年}微短剧的市场规模超过五百亿，可能第一次超过了全国电影票房。",
+      "visual": {
+        "type": "slam",
+        "label": "2024 年微短剧市场规模（行业预估）",
+        "labelAt": 0,
+        "value": "504",
+        "unit": "亿",
+        "at": "0@五百亿",
+        "note": "可能首次超过全国电影票房（预计约 470 亿）",
+        "noteAt": "0@电影票房"
+      },
+      "source": "《中国微短剧行业发展白皮书（2024）》，中国网络视听协会；两者均为预估"
+    },
+    {
+      "id": "span",
+      "chapter": "你被拿走多少",
+      "accent": "red",
+      "narration": "{2004年|二零零四年}前后，人盯着一块屏幕，平均能专注两分半钟。到了近几年，只剩{47|四十七}秒。",
+      "visual": {
+        "type": "custom",
+        "component": "Stopwatches",
+        "props": {
+          "aAt": "0@人盯着",
+          "bAt": "1@近几年",
+          "aLabel": "2004 年前后",
+          "bLabel": "近几年",
+          "aShowAt": 0
+        }
+      },
+      "source": "Gloria Mark，加州大学尔湾分校；UC Newsroom 2024 年采访"
+    },
+    {
+      "id": "slot",
+      "narration": "为什么停不下来？因为下一条可能更好看，而好看的那条什么时候来，没人知道。这和老虎机让人上瘾，是同一个原理。",
+      "visual": {
+        "type": "custom",
+        "component": "RewardFeed",
+        "props": {
+          "startAt": 0,
+          "caption": "不定时的奖励\n最让人**上瘾**",
+          "captionAt": "2@老虎机"
+        }
+      },
+      "source": "斯金纳的强化程式研究：变比率强化最难消退"
+    },
+    {
+      "id": "calendar",
+      "narration": "到{2025年|二零二五年}底，我国网民平均每天看视频超过两百分钟。按每天醒着十六个小时算，一年里有七十多天，都交给了屏幕。",
+      "visual": {
+        "type": "custom",
+        "component": "YearCalendar",
+        "props": {
+          "minutesPerDay": 201,
+          "fillAt": "1@按每天",
+          "numberAt": "1@七十多天"
+        }
+      },
+      "source": "《中国网络视听发展研究报告（2026）》：人均单日使用时长 201 分钟"
+    },
+    {
+      "id": "close",
+      "chapter": "合上口子",
+      "accent": "amber",
+      "narration": "知道了原理，就能反过来用。既然勾住你的是没合上的口子，那就自己把它合上。",
+      "visual": {
+        "type": "custom",
+        "component": "OpenLoops",
+        "props": {
+          "ringAt": 0,
+          "closeAt": "1@自己把它合上",
+          "items": [],
+          "caption": "自己把口子**合上**",
+          "captionAt": "1@自己"
+        }
+      }
+    },
+    {
+      "id": "note",
+      "narration": "要切走之前，花十秒写一句：我停在哪，下一步做什么。研究发现，这样能明显减轻对上一件事的牵挂。",
+      "visual": {
+        "type": "custom",
+        "component": "ResumeNote",
+        "props": {
+          "task": "写方案：第三部分",
+          "pingAt": 0,
+          "writeAt": "0@写一句",
+          "doneAt": "1@明显减轻",
+          "note": "停在：第三部分第二段\n下一步：补上数据来源",
+          "result": "口子合上，**心就放下了**"
+        }
+      },
+      "source": "Masicampo & Baumeister 2011；Leroy & Glomb 2018"
+    },
+    {
+      "id": "outro",
+      "chapter": "结尾",
+      "narration": "明星靠注意力赚钱，平台靠注意力赚钱。你的注意力，也是钱。下次被勾住的时候，先问一句：这几秒，是谁在赚？",
+      "hold": 1.2,
+      "visual": {
+        "type": "outro",
+        "title": "你的注意力，也是钱",
+        "text": "被勾住时问一句：这几秒，谁在赚？",
+        "cta": "关注我，下期见"
+      },
+      "sfx": "hit"
+    }
+  ]
+}

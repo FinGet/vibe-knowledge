@@ -1,0 +1,976 @@
+{
+  "slug": "fei-ji",
+  "title": "飞机\n为什么能飞？",
+  "subtitle": "一张图纸，讲清升力从哪来",
+  "series": "VIBE 知识",
+  "theme": "blueprint",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "durationInFrames": 4260,
+  "bgm": "music/bgm.mp3",
+  "bgmVolume": 0.12,
+  "scenes": [
+    {
+      "id": "hook",
+      "chapter": "开场",
+      "from": 0,
+      "dur": 110,
+      "accent": "amber",
+      "sfx": null,
+      "visual": {
+        "type": "title",
+        "title": "四百吨，凭什么飘在天上？"
+      },
+      "cues": [
+        {
+          "text": "一架满载的波音747，凭什么能飘在天上？",
+          "from": 6,
+          "dur": 90,
+          "audio": "episodes/fei-ji/audio/4fab839f511b.mp3",
+          "lines": [
+            {
+              "text": "一架满载的波音747，凭什么能飘在天上？",
+              "from": 0,
+              "dur": 96
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weight",
+      "chapter": "开场",
+      "from": 110,
+      "dur": 148,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "number",
+        "value": 396.9,
+        "decimals": 1,
+        "suffix": " 吨",
+        "label": "波音 747-400 最大起飞重量",
+        "note": "约等于 **300 辆**小轿车",
+        "at": 0
+      },
+      "cues": [
+        {
+          "text": "它的最大起飞重量接近四百吨，差不多是三百辆小轿车。",
+          "from": 6,
+          "dur": 128,
+          "audio": "episodes/fei-ji/audio/ad3b8f669ad3.mp3",
+          "lines": [
+            {
+              "text": "它的最大起飞重量接近四百吨",
+              "from": 0,
+              "dur": 72
+            },
+            {
+              "text": "差不多是三百辆小轿车",
+              "from": 72,
+              "dur": 62
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forces",
+      "chapter": "先看受力",
+      "from": 258,
+      "dur": 211,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "FourForces",
+        "props": {
+          "caption": "想留在天上，**升力**至少要等于重力"
+        }
+      },
+      "cues": [
+        {
+          "text": "飞机在天上受四个力，升力向上，重力向下。",
+          "from": 6,
+          "dur": 107,
+          "audio": "episodes/fei-ji/audio/c1788099fd3c.mp3",
+          "lines": [
+            {
+              "text": "飞机在天上受四个力，升力向上，重力向下",
+              "from": 0,
+              "dur": 113
+            }
+          ]
+        },
+        {
+          "text": "发动机提供推力，空气带来阻力。",
+          "from": 119,
+          "dur": 78,
+          "audio": "episodes/fei-ji/audio/e4cdedef594e.mp3",
+          "lines": [
+            {
+              "text": "发动机提供推力，空气带来阻力",
+              "from": 0,
+              "dur": 84
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "chapter": "先看受力",
+      "from": 469,
+      "dur": 116,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "statement",
+        "text": "升力，**从哪来？**",
+        "size": 120
+      },
+      "cues": [
+        {
+          "text": "所以问题只有一个：升力到底从哪来？",
+          "from": 6,
+          "dur": 96,
+          "audio": "episodes/fei-ji/audio/d92664258258.mp3",
+          "lines": [
+            {
+              "text": "所以问题只有一个：升力到底从哪来？",
+              "from": 0,
+              "dur": 102
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "myth",
+      "chapter": "流行的解释",
+      "from": 585,
+      "dur": 305,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "Airflow",
+        "props": {
+          "alpha": 3,
+          "myth": 0.2,
+          "streamlines": false
+        }
+      },
+      "cues": [
+        {
+          "text": "课本上常见的说法是，机翼上表面更弯，路程更长。",
+          "from": 6,
+          "dur": 123,
+          "audio": "episodes/fei-ji/audio/add6962ff7b6.mp3",
+          "lines": [
+            {
+              "text": "课本上常见的说法是，机翼上表面更弯，路程更长",
+              "from": 0,
+              "dur": 129
+            }
+          ]
+        },
+        {
+          "text": "上下两股空气要在后缘同时汇合，上面就得跑得更快，压强更小。",
+          "from": 135,
+          "dur": 156,
+          "audio": "episodes/fei-ji/audio/65464c45b5a7.mp3",
+          "lines": [
+            {
+              "text": "上下两股空气要在后缘同时汇合，上面就得跑得更快",
+              "from": 0,
+              "dur": 132
+            },
+            {
+              "text": "压强更小",
+              "from": 132,
+              "dur": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "myth-name",
+      "chapter": "流行的解释",
+      "from": 890,
+      "dur": 131,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "title",
+        "kicker": "等时假说",
+        "title": "这个说法，是错的"
+      },
+      "cues": [
+        {
+          "text": "这个说法叫等时假说。",
+          "from": 6,
+          "dur": 55,
+          "audio": "episodes/fei-ji/audio/53b8e1f86671.mp3",
+          "lines": [
+            {
+              "text": "这个说法叫等时假说",
+              "from": 0,
+              "dur": 61
+            }
+          ]
+        },
+        {
+          "text": "可惜，它是错的。",
+          "from": 67,
+          "dur": 50,
+          "audio": "episodes/fei-ji/audio/c8e0bc2a0f38.mp3",
+          "lines": [
+            {
+              "text": "可惜，它是错的",
+              "from": 0,
+              "dur": 56
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pulse",
+      "chapter": "风洞里的真相",
+      "from": 1021,
+      "dur": 280,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "Airflow",
+        "props": {
+          "alpha": 6,
+          "streamlines": 0,
+          "pulse": 0.4
+        }
+      },
+      "cues": [
+        {
+          "text": "我们在机翼前方，同时放出一排烟。",
+          "from": 6,
+          "dur": 77,
+          "audio": "episodes/fei-ji/audio/4f4c5d4fdd89.mp3",
+          "lines": [
+            {
+              "text": "我们在机翼前方，同时放出一排烟",
+              "from": 0,
+              "dur": 83
+            }
+          ]
+        },
+        {
+          "text": "上面的烟跑得飞快，早早越过了后缘。",
+          "from": 89,
+          "dur": 81,
+          "audio": "episodes/fei-ji/audio/2187414bc2d1.mp3",
+          "lines": [
+            {
+              "text": "上面的烟跑得飞快，早早越过了后缘",
+              "from": 0,
+              "dur": 87
+            }
+          ]
+        },
+        {
+          "text": "下面的烟还落在后头，两边根本没有汇合。",
+          "from": 176,
+          "dur": 90,
+          "audio": "episodes/fei-ji/audio/396d7cd4daf8.mp3",
+          "lines": [
+            {
+              "text": "下面的烟还落在后头，两边根本没有汇合",
+              "from": 0,
+              "dur": 96
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-enough",
+      "chapter": "风洞里的真相",
+      "from": 1301,
+      "dur": 221,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "statement",
+        "lines": [
+          {
+            "text": "按它算，升力**远远不够**",
+            "at": 0
+          },
+          {
+            "text": "飞机还能**倒着飞**",
+            "at": 1
+          }
+        ]
+      },
+      "cues": [
+        {
+          "text": "而且照等时假说去算，升力远远不够托起一架飞机。",
+          "from": 6,
+          "dur": 124,
+          "audio": "episodes/fei-ji/audio/1bb117528b77.mp3",
+          "lines": [
+            {
+              "text": "而且照等时假说去算，升力远远不够托起一架飞机",
+              "from": 0,
+              "dur": 130
+            }
+          ]
+        },
+        {
+          "text": "更别说，特技飞机还能倒着飞。",
+          "from": 136,
+          "dur": 71,
+          "audio": "episodes/fei-ji/audio/333c3cbbd6d4.mp3",
+          "lines": [
+            {
+              "text": "更别说，特技飞机还能倒着飞",
+              "from": 0,
+              "dur": 77
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inverted",
+      "chapter": "风洞里的真相",
+      "from": 1522,
+      "dur": 186,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "Airflow",
+        "props": {
+          "alpha": 10,
+          "inverted": true,
+          "streamlines": 0,
+          "smoke": 0.3,
+          "dims": 0.6,
+          "lift": 1.2,
+          "liftLabel": "升力照样向上"
+        }
+      },
+      "cues": [
+        {
+          "text": "倒飞时，机翼弯的那一面朝下。",
+          "from": 6,
+          "dur": 68,
+          "audio": "episodes/fei-ji/audio/11c81e0d7afd.mp3",
+          "lines": [
+            {
+              "text": "倒飞时，机翼弯的那一面朝下",
+              "from": 0,
+              "dur": 74
+            }
+          ]
+        },
+        {
+          "text": "只要机头抬起一个角度，升力照样朝上。",
+          "from": 80,
+          "dur": 92,
+          "audio": "episodes/fei-ji/audio/4f683b70b45b.mp3",
+          "lines": [
+            {
+              "text": "只要机头抬起一个角度，升力照样朝上",
+              "from": 0,
+              "dur": 98
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "downwash",
+      "chapter": "真正的原因",
+      "from": 1708,
+      "dur": 223,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "Airflow",
+        "props": {
+          "alpha": 7,
+          "layout": "left",
+          "streamlines": 0,
+          "downwash": 0.5,
+          "lift": 1.4,
+          "caption": "机翼是一台\n把空气**往下扳**的机器",
+          "captionAt": 1
+        }
+      },
+      "cues": [
+        {
+          "text": "真正的关键，是机翼把空气往下扳。",
+          "from": 6,
+          "dur": 78,
+          "audio": "episodes/fei-ji/audio/b2c8184bb575.mp3",
+          "lines": [
+            {
+              "text": "真正的关键，是机翼把空气往下扳",
+              "from": 0,
+              "dur": 84
+            }
+          ]
+        },
+        {
+          "text": "翼前的气流被抬起，翼后的气流整体压向下方。",
+          "from": 90,
+          "dur": 119,
+          "audio": "episodes/fei-ji/audio/e4ccd5352d98.mp3",
+          "lines": [
+            {
+              "text": "翼前的气流被抬起，翼后的气流整体压向下方",
+              "from": 0,
+              "dur": 125
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "newton",
+      "chapter": "真正的原因",
+      "from": 1931,
+      "dur": 161,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "ActionReaction",
+        "props": {
+          "left": "机翼把空气**往下推**",
+          "right": "空气把机翼**往上推**"
+        }
+      },
+      "cues": [
+        {
+          "text": "根据牛顿第三定律，你把空气往下推，空气就把你往上推。",
+          "from": 6,
+          "dur": 141,
+          "audio": "episodes/fei-ji/audio/b7cfba280863.mp3",
+          "lines": [
+            {
+              "text": "根据牛顿第三定律，你把空气往下推",
+              "from": 0,
+              "dur": 92
+            },
+            {
+              "text": "空气就把你往上推",
+              "from": 92,
+              "dur": 55
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pressure",
+      "chapter": "真正的原因",
+      "from": 2092,
+      "dur": 276,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "Airflow",
+        "props": {
+          "alpha": 7,
+          "layout": "left",
+          "pressure": 0,
+          "streamlines": 0.3,
+          "lift": 1.4,
+          "caption": "**橙色**是低压\n把机翼往上吸",
+          "captionAt": 0.5,
+          "notes": [
+            {
+              "text": "青色是高压，从下面往上托",
+              "at": 0.8
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "text": "换成压强来看：气流被扳弯，上表面形成一大片低压区，下表面压强略高。",
+          "from": 6,
+          "dur": 186,
+          "audio": "episodes/fei-ji/audio/96320d545750.mp3",
+          "lines": [
+            {
+              "text": "换成压强来看：气流被扳弯，上表面形成一大片低压区",
+              "from": 0,
+              "dur": 141
+            },
+            {
+              "text": "下表面压强略高",
+              "from": 141,
+              "dur": 51
+            }
+          ]
+        },
+        {
+          "text": "上吸下托，合起来就是升力。",
+          "from": 198,
+          "dur": 64,
+          "audio": "episodes/fei-ji/audio/25295a4dd148.mp3",
+          "lines": [
+            {
+              "text": "上吸下托，合起来就是升力",
+              "from": 0,
+              "dur": 70
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "both",
+      "chapter": "真正的原因",
+      "from": 2368,
+      "dur": 210,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "compare",
+        "vs": "＝",
+        "left": {
+          "title": "伯努利",
+          "items": [
+            "看**压强**",
+            "上面低压，下面高压"
+          ],
+          "color": "cyan",
+          "at": 0.5
+        },
+        "right": {
+          "title": "牛顿",
+          "items": [
+            "看**动量**",
+            "空气被推下，机翼被推上"
+          ],
+          "color": "amber",
+          "at": 1
+        }
+      },
+      "cues": [
+        {
+          "text": "所以伯努利和牛顿其实不矛盾。",
+          "from": 6,
+          "dur": 78,
+          "audio": "episodes/fei-ji/audio/5dae11012ef9.mp3",
+          "lines": [
+            {
+              "text": "所以伯努利和牛顿其实不矛盾",
+              "from": 0,
+              "dur": 84
+            }
+          ]
+        },
+        {
+          "text": "一个看压强，一个看动量，说的是同一件事。",
+          "from": 90,
+          "dur": 106,
+          "audio": "episodes/fei-ji/audio/83ab59b2e1a1.mp3",
+          "lines": [
+            {
+              "text": "一个看压强，一个看动量，说的是同一件事",
+              "from": 0,
+              "dur": 112
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "chapter": "升力有多大",
+      "from": 2578,
+      "dur": 262,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "formula",
+        "tex": "L = \\tfrac{1}{2}\\,\\rho\\, v^{2}\\, S\\, C_L",
+        "notes": [
+          {
+            "text": "ρ 空气密度，S 机翼面积，C_L 升力系数",
+            "at": 1
+          },
+          {
+            "text": "**v²**：速度翻倍，升力变成四倍",
+            "at": 1.6
+          }
+        ]
+      },
+      "cues": [
+        {
+          "text": "工程师算升力，用的是这个公式。",
+          "from": 6,
+          "dur": 73,
+          "audio": "episodes/fei-ji/audio/4b50d3a78b3a.mp3",
+          "lines": [
+            {
+              "text": "工程师算升力，用的是这个公式",
+              "from": 0,
+              "dur": 79
+            }
+          ]
+        },
+        {
+          "text": "升力跟空气密度、机翼面积、升力系数成正比，还跟速度的平方成正比。",
+          "from": 85,
+          "dur": 163,
+          "audio": "episodes/fei-ji/audio/30324d0fd43f.mp3",
+          "lines": [
+            {
+              "text": "升力跟空气密度、机翼面积、升力系数成正比",
+              "from": 0,
+              "dur": 105
+            },
+            {
+              "text": "还跟速度的平方成正比",
+              "from": 105,
+              "dur": 64
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "chapter": "升力有多大",
+      "from": 2840,
+      "dur": 287,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "plot",
+        "expr": "(x/300)*(x/300)*100",
+        "domain": [
+          0,
+          330
+        ],
+        "range": [
+          0,
+          125
+        ],
+        "xLabel": "速度 km/h",
+        "yLabel": "升力 / 重力 %",
+        "area": true,
+        "marks": [
+          {
+            "x": 150,
+            "label": "25%",
+            "at": 0.3
+          },
+          {
+            "x": 300,
+            "label": "100% 离地",
+            "at": 1.6
+          }
+        ],
+        "caption": "速度减半\n升力只剩**四分之一**",
+        "captionAt": 0.5
+      },
+      "cues": [
+        {
+          "text": "速度只有一半，升力只剩四分之一。",
+          "from": 6,
+          "dur": 82,
+          "audio": "episodes/fei-ji/audio/ab3f969aa269.mp3",
+          "lines": [
+            {
+              "text": "速度只有一半，升力只剩四分之一",
+              "from": 0,
+              "dur": 88
+            }
+          ]
+        },
+        {
+          "text": "所以飞机要在跑道上拼命加速，大约到每小时三百公里，升力才追上重力。",
+          "from": 94,
+          "dur": 179,
+          "audio": "episodes/fei-ji/audio/385ae72ca82b.mp3",
+          "lines": [
+            {
+              "text": "所以飞机要在跑道上拼命加速",
+              "from": 0,
+              "dur": 78
+            },
+            {
+              "text": "大约到每小时三百公里，升力才追上重力",
+              "from": 78,
+              "dur": 107
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sweep",
+      "chapter": "升力有多大",
+      "from": 3127,
+      "dur": 201,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "custom",
+        "component": "Airflow",
+        "props": {
+          "alpha": 1,
+          "alphaTo": 12,
+          "sweepAt": 0.6,
+          "sweepSec": 3.2,
+          "streamlines": 0,
+          "smoke": 0,
+          "dims": 0.3,
+          "lift": 0.6
+        }
+      },
+      "cues": [
+        {
+          "text": "另一个办法是加大迎角。",
+          "from": 6,
+          "dur": 56,
+          "audio": "episodes/fei-ji/audio/da1538e36b6b.mp3",
+          "lines": [
+            {
+              "text": "另一个办法是加大迎角",
+              "from": 0,
+              "dur": 62
+            }
+          ]
+        },
+        {
+          "text": "机头越往上抬，被扳下去的空气越多，升力也就越大。",
+          "from": 68,
+          "dur": 119,
+          "audio": "episodes/fei-ji/audio/a1a7caf1fa99.mp3",
+          "lines": [
+            {
+              "text": "机头越往上抬，被扳下去的空气越多，升力也就越大",
+              "from": 0,
+              "dur": 125
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stall",
+      "chapter": "升力有多大",
+      "from": 3328,
+      "dur": 256,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "plot",
+        "expr": "x <= 15 ? 0.2 + 0.11 * x : Math.max(0.55, 1.85 - 0.1 * (x - 15) * (x - 15))",
+        "domain": [
+          0,
+          21
+        ],
+        "range": [
+          0,
+          2.1
+        ],
+        "xLabel": "迎角 °",
+        "yLabel": "升力系数",
+        "marks": [
+          {
+            "x": 15,
+            "label": "失速",
+            "at": 1.3
+          }
+        ],
+        "caption": "超过临界迎角\n气流**分离**，升力骤降",
+        "captionAt": 2
+      },
+      "cues": [
+        {
+          "text": "但角度不能无限大。",
+          "from": 6,
+          "dur": 42,
+          "audio": "episodes/fei-ji/audio/aede79c98c68.mp3",
+          "lines": [
+            {
+              "text": "但角度不能无限大",
+              "from": 0,
+              "dur": 48
+            }
+          ]
+        },
+        {
+          "text": "超过大约十五度，气流就贴不住机翼，突然散开，升力断崖式下跌。",
+          "from": 54,
+          "dur": 158,
+          "audio": "episodes/fei-ji/audio/2cec4a3273c4.mp3",
+          "lines": [
+            {
+              "text": "超过大约十五度，气流就贴不住机翼，突然散开",
+              "from": 0,
+              "dur": 115
+            },
+            {
+              "text": "升力断崖式下跌",
+              "from": 115,
+              "dur": 49
+            }
+          ]
+        },
+        {
+          "text": "这就是失速。",
+          "from": 218,
+          "dur": 24,
+          "audio": "episodes/fei-ji/audio/97847483ec2c.mp3",
+          "lines": [
+            {
+              "text": "这就是失速",
+              "from": 0,
+              "dur": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "chapter": "一百二十年",
+      "from": 3584,
+      "dur": 324,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "timeline",
+        "events": [
+          {
+            "year": "1903",
+            "text": "莱特兄弟首飞\n**12 秒**，36.5 米",
+            "at": 0
+          },
+          {
+            "year": "1969",
+            "text": "波音 747 首飞\n宽体客机时代开始",
+            "at": 1
+          },
+          {
+            "year": "今天",
+            "text": "全球每天约\n**10 万**个航班",
+            "at": 2
+          }
+        ]
+      },
+      "cues": [
+        {
+          "text": "1903年，莱特兄弟第一次飞上天，只坚持了十二秒。",
+          "from": 6,
+          "dur": 121,
+          "audio": "episodes/fei-ji/audio/3174ef1fc438.mp3",
+          "lines": [
+            {
+              "text": "1903年，莱特兄弟第一次飞上天，只坚持了十二秒",
+              "from": 0,
+              "dur": 127
+            }
+          ]
+        },
+        {
+          "text": "1969年，波音747首飞。",
+          "from": 133,
+          "dur": 75,
+          "audio": "episodes/fei-ji/audio/77b7e5f049bc.mp3",
+          "lines": [
+            {
+              "text": "1969年，波音747首飞",
+              "from": 0,
+              "dur": 81
+            }
+          ]
+        },
+        {
+          "text": "今天，全球每天大约有十万个航班起降。",
+          "from": 214,
+          "dur": 96,
+          "audio": "episodes/fei-ji/audio/549ad288be9c.mp3",
+          "lines": [
+            {
+              "text": "今天，全球每天大约有十万个航班起降",
+              "from": 0,
+              "dur": 102
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "chapter": "结尾",
+      "from": 3908,
+      "dur": 352,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "outro",
+        "title": "飞行没有魔法\n只是一刻不停地**把空气往下推**",
+        "text": "下次坐飞机，看看窗外的机翼",
+        "cta": "关注我，下期见"
+      },
+      "cues": [
+        {
+          "text": "所以飞行没有魔法，只是一刻不停地把空气往下推。",
+          "from": 6,
+          "dur": 131,
+          "audio": "episodes/fei-ji/audio/8463dbd47106.mp3",
+          "lines": [
+            {
+              "text": "所以飞行没有魔法，只是一刻不停地把空气往下推",
+              "from": 0,
+              "dur": 137
+            }
+          ]
+        },
+        {
+          "text": "下次坐飞机，看看窗外的机翼，它正在做这件事。",
+          "from": 143,
+          "dur": 105,
+          "audio": "episodes/fei-ji/audio/31edf0e2b3de.mp3",
+          "lines": [
+            {
+              "text": "下次坐飞机，看看窗外的机翼，它正在做这件事",
+              "from": 0,
+              "dur": 111
+            }
+          ]
+        },
+        {
+          "text": "关注我，下期见。",
+          "from": 254,
+          "dur": 48,
+          "audio": "episodes/fei-ji/audio/82de3c88a631.mp3",
+          "lines": [
+            {
+              "text": "关注我，下期见",
+              "from": 0,
+              "dur": 54
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
