@@ -12,6 +12,12 @@ export const TRANSITION_FRAMES = 26;
 export const OVERVIEW_FRAMES = 108;
 
 export type TrajectoryKind =
+  | "continue"
+  | "zoom-in"
+  | "zoom-bottom"
+  | "zoom-top"
+  | "zoom-left"
+  | "zoom-right"
   | "whip-right"
   | "whip-left"
   | "spiral-dive"
@@ -24,7 +30,20 @@ export type TrajectoryKind =
   | "pendulum"
   | "diagonal-glide"
   | "drift-peek"
-  | "bank-turn";
+  | "bank-turn"
+  | "dolly-in"
+  | "dolly-out"
+  | "pan-left"
+  | "pan-right"
+  | "tilt-up"
+  | "tilt-down"
+  | "crane-up"
+  | "crane-down"
+  | "dolly-zoom"
+  | "whip-pan"
+  | "hard-cut"
+  | "dissolve"
+  | "fade-black";
 
 export type IdleKind = "push" | "orbit-drift" | "tilt-float" | "pull-slow";
 
@@ -48,9 +67,13 @@ export type CameraState = Pose & {
   activeIndex: number;
   /** 进入当前场景的过渡进度 0~1（1 表示镜头已落位）。 */
   transitionProgress: number;
-  /** 片尾拉远俯瞰整张知识星图的进度 0~1（0 为正常观看，1 为完全拉远俯瞰）。 */
+  /** 片尾拉远俯瞰整张知识星图的进度 0~1（0 为正常观看）。 */
   overviewProgress: number;
-  /** 当前正在执行的轨迹类型。 */
+  /** 动态透视焦距（px）：平时 1400，希区柯克滑动变焦（dolly-zoom）时动态拉扯畸变。 */
+  perspective: number;
+  /** 黑场淡入淡出遮罩强度 0~1（fade-black 转场峰值接近 1）。 */
+  cutFade: number;
+  /** 当前正在执行的轨迹/剪辑类型。 */
   move: TrajectoryKind;
 };
 
@@ -177,6 +200,30 @@ export function computePlans(scenes: SceneT[], slug = "default"): ScenePlan[] {
     }
 
     const prev = plans[i - 1].pose;
+
+    // 1. 空间回访（returnTo）：镜头倒飞回前面某幕的 3D 坐标继续讲第 2 阶段（微偏移 -40px Z 防止 Z-fighting）
+    if (s.returnTo) {
+      const targetIdx = scenes.slice(0, i).findIndex((sc) => sc.id === s.returnTo);
+      if (targetIdx >= 0) {
+        const anchor = plans[targetIdx].pose;
+        const dir: 1 | -1 = (seed + i) % 2 === 0 ? 1 : -1;
+        plans.push({
+          pose: {
+            x: s.pose?.x ?? anchor.x,
+            y: s.pose?.y ?? anchor.y,
+            z: s.pose?.z ?? anchor.z - 40,
+            rx: s.pose?.rx ?? anchor.rx,
+            ry: s.pose?.ry ?? anchor.ry,
+            rz: s.pose?.rz ?? anchor.rz,
+          },
+          move: "pull-reveal",
+          dir,
+          idle,
+        });
+        continue;
+      }
+    }
+
     const { move, dir } = pickTrajectory(s, scenes[i - 1], i, seed, recent);
     recent.push(move);
     if (recent.length > 3) recent.shift();
@@ -189,6 +236,55 @@ export function computePlans(scenes: SceneT[], slug = "default"): ScenePlan[] {
     let rz = 0;
 
     switch (move) {
+      case "continue":
+        // 同台演进：保持在同一视觉舞台中心，极轻推进（供连续视觉元素无缝演变）
+        dx = 0;
+        dy = 0;
+        dz = -140;
+        rx = prev.rx;
+        ry = prev.ry;
+        rz = prev.rz;
+        break;
+      case "zoom-in":
+        dx = 0;
+        dy = 0;
+        dz = -520;
+        rx = prev.rx;
+        ry = prev.ry;
+        rz = 0;
+        break;
+      case "zoom-bottom":
+        dx = 0;
+        dy = 260;
+        dz = -420;
+        rx = 4;
+        ry = prev.ry * 0.5;
+        rz = 0;
+        break;
+      case "zoom-top":
+        dx = 0;
+        dy = -260;
+        dz = -420;
+        rx = -4;
+        ry = prev.ry * 0.5;
+        rz = 0;
+        break;
+      case "zoom-left":
+        dx = -380;
+        dy = 0;
+        dz = -420;
+        rx = 0;
+        ry = -6;
+        rz = 0;
+        break;
+      case "zoom-right":
+        dx = 380;
+        dy = 0;
+        dz = -420;
+        rx = 0;
+        ry = 6;
+        rz = 0;
+        break;
       case "whip-right":
         dx = 2100;
         dy = -160 * dir;
@@ -293,6 +389,107 @@ export function computePlans(scenes: SceneT[], slug = "default"): ScenePlan[] {
         ry = dir * 18;
         rz = dir * 2.6;
         break;
+      case "dolly-in":
+        // 推镜头：直线推进压缩周围环境，聚焦细节或情绪爆发点
+        dx = 0;
+        dy = 0;
+        dz = -1280;
+        rx = prev.rx * 0.4;
+        ry = prev.ry * 0.4;
+        rz = 0;
+        break;
+      case "dolly-out":
+        // 拉镜头：大幅后拉揭示全局环境，制造反转或孤寂感
+        dx = 0;
+        dy = -80;
+        dz = 1180;
+        rx = -3;
+        ry = 0;
+        rz = 0;
+        break;
+      case "pan-left":
+        // 左摇镜头：机位近乎固定，水平向左转动连接两个主体
+        dx = -1750;
+        dy = 0;
+        dz = -120;
+        rx = 0;
+        ry = -14;
+        rz = 0;
+        break;
+      case "pan-right":
+        // 右摇镜头：水平向右转动连接两个主体
+        dx = 1750;
+        dy = 0;
+        dz = -120;
+        rx = 0;
+        ry = 14;
+        rz = 0;
+        break;
+      case "tilt-up":
+        // 上摇镜头：机位固定向上仰摇，揭示高处/宏大主体
+        dx = 0;
+        dy = -1220;
+        dz = -120;
+        rx = 11;
+        ry = 0;
+        rz = 0;
+        break;
+      case "tilt-down":
+        // 下摇镜头：机位固定向下俯摇，揭示下方细节或结果
+        dx = 0;
+        dy = 1220;
+        dz = -120;
+        rx = -11;
+        ry = 0;
+        rz = 0;
+        break;
+      case "crane-up":
+        // 升降镜头（升摇臂）：大幅垂直爬升 + 俯视压角，适合宏大揭示
+        dx = dir * 320;
+        dy = -1480;
+        dz = 460;
+        rx = -10;
+        ry = dir * 6;
+        rz = 0;
+        break;
+      case "crane-down":
+        // 升降镜头（降摇臂）：从高空垂直降落贴近主体
+        dx = dir * 320;
+        dy = 1480;
+        dz = -580;
+        rx = 8;
+        ry = -dir * 6;
+        rz = 0;
+        break;
+      case "dolly-zoom":
+        // 希区柯克变焦：空间纵深推进 + 透视焦距反向拉扯，制造强烈心理眩晕冲击
+        dx = 0;
+        dy = 0;
+        dz = -880;
+        rx = 0;
+        ry = 0;
+        rz = 0;
+        break;
+      case "whip-pan":
+        // 极速甩镜遮挡转场：超快水平甩动制造“伪一镜到底”
+        dx = dir * 2600;
+        dy = 0;
+        dz = -260;
+        rx = 0;
+        ry = dir * 16;
+        rz = dir * 2.5;
+        break;
+      case "hard-cut":
+      case "dissolve":
+      case "fade-black":
+        // 剪辑转场（硬切/叠化/黑场淡入淡出）：切换到干净的新坐标平面，不带运镜拖尾
+        dx = dir * 2200;
+        dy = 0;
+        dz = -900;
+        rx = 0;
+        ry = 0;
+        rz = 0;
+        break;
     }
 
     plans.push({
@@ -325,6 +522,14 @@ const easeFastOut = Easing.bezier(0.12, 0.92, 0.24, 1);
 /** 不同轨迹各自的时长（帧），快慢错落才有节奏感。 */
 function trajectoryDuration(move: TrajectoryKind): number {
   switch (move) {
+    case "continue":
+      return 14;
+    case "zoom-in":
+    case "zoom-bottom":
+    case "zoom-top":
+    case "zoom-left":
+    case "zoom-right":
+      return 18;
     case "whip-right":
     case "whip-left":
       return 15;
@@ -344,6 +549,26 @@ function trajectoryDuration(move: TrajectoryKind): number {
     case "spiral-dive":
     case "pull-reveal":
       return 26;
+    case "hard-cut":
+      return 1;
+    case "whip-pan":
+      return 10;
+    case "dissolve":
+      return 16;
+    case "fade-black":
+      return 22;
+    case "pan-left":
+    case "pan-right":
+    case "tilt-up":
+    case "tilt-down":
+      return 20;
+    case "dolly-in":
+    case "dolly-out":
+      return 24;
+    case "crane-up":
+    case "crane-down":
+    case "dolly-zoom":
+      return 28;
   }
 }
 
@@ -409,6 +634,27 @@ function interpolateTrajectory(from: Pose, to: Pose, rawT: number, move: Traject
   const sWave = Math.sin(rawT * Math.PI * 2); // 0 → +1 → 0 → -1 → 0 S形双波
 
   switch (move) {
+    case "continue":
+    case "zoom-in":
+    case "zoom-bottom":
+    case "zoom-top":
+    case "zoom-left":
+    case "zoom-right": {
+      // 同台演进 / 局部特写推入：零回拉、零晃动，丝滑推进到同一舞台的下一阶段
+      const t = easeSmooth(rawT);
+      return {
+        progress: t,
+        pose: {
+          x: lerp(from.x, to.x, t),
+          y: lerp(from.y, to.y, t),
+          z: lerp(from.z, to.z, t),
+          rx: lerp(from.rx, to.rx, t),
+          ry: lerp(from.ry, to.ry, t),
+          rz: lerp(from.rz, to.rz, t),
+        },
+      };
+    }
+
     case "whip-right":
     case "whip-left": {
       const s = move === "whip-right" ? 1 : -1;
@@ -601,36 +847,147 @@ function interpolateTrajectory(from: Pose, to: Pose, rawT: number, move: Traject
         },
       };
     }
+
+    case "dolly-in":
+    case "dolly-out": {
+      const t = easeSmooth(rawT);
+      return {
+        progress: t,
+        pose: {
+          x: lerp(from.x, to.x, t),
+          y: lerp(from.y, to.y, t),
+          z: lerp(from.z, to.z, t),
+          rx: lerp(from.rx, to.rx, t),
+          ry: lerp(from.ry, to.ry, t),
+          rz: lerp(from.rz, to.rz, t),
+        },
+      };
+    }
+
+    case "pan-left":
+    case "pan-right": {
+      const t = easeExpoInOut(rawT);
+      const sign = move === "pan-right" ? 1 : -1;
+      return {
+        progress: t,
+        pose: {
+          x: lerp(from.x, to.x, t),
+          y: lerp(from.y, to.y, t),
+          z: lerp(from.z, to.z, t) + bell * 120,
+          rx: lerp(from.rx, to.rx, t),
+          ry: lerp(from.ry, to.ry, t) + sign * bell * 22,
+          rz: lerp(from.rz, to.rz, t),
+        },
+      };
+    }
+
+    case "tilt-up":
+    case "tilt-down": {
+      const t = easeExpoInOut(rawT);
+      const sign = move === "tilt-up" ? 1 : -1;
+      return {
+        progress: t,
+        pose: {
+          x: lerp(from.x, to.x, t),
+          y: lerp(from.y, to.y, t),
+          z: lerp(from.z, to.z, t) + bell * 120,
+          rx: lerp(from.rx, to.rx, t) + sign * bell * 18,
+          ry: lerp(from.ry, to.ry, t),
+          rz: lerp(from.rz, to.rz, t),
+        },
+      };
+    }
+
+    case "crane-up":
+    case "crane-down": {
+      const t = easeGentle(rawT);
+      const sign = move === "crane-up" ? -1 : 1;
+      return {
+        progress: t,
+        pose: {
+          x: lerp(from.x, to.x, t) + dir * bell * 220,
+          y: lerp(from.y, to.y, t),
+          z: lerp(from.z, to.z, t) + bell * 420,
+          rx: lerp(from.rx, to.rx, t) + sign * bell * 12,
+          ry: lerp(from.ry, to.ry, t) + dir * bell * 8,
+          rz: lerp(from.rz, to.rz, t),
+        },
+      };
+    }
+
+    case "dolly-zoom": {
+      // 希区柯克滑动变焦：前推同时在 evalPose 里动态压缩 perspective，制造强烈心理眩晕感
+      const t = easeExpoInOut(rawT);
+      return {
+        progress: t,
+        pose: {
+          x: lerp(from.x, to.x, t),
+          y: lerp(from.y, to.y, t),
+          z: lerp(from.z, to.z, t) - bell * 320,
+          rx: lerp(from.rx, to.rx, t),
+          ry: lerp(from.ry, to.ry, t),
+          rz: lerp(from.rz, to.rz, t) + bell * 2.2 * dir,
+        },
+      };
+    }
+
+    case "whip-pan": {
+      const t = easeSnap(rawT);
+      return {
+        progress: t,
+        pose: {
+          x: lerp(from.x, to.x, t),
+          y: lerp(from.y, to.y, t),
+          z: lerp(from.z, to.z, t) + bell * 160,
+          rx: lerp(from.rx, to.rx, t),
+          ry: lerp(from.ry, to.ry, t) + dir * bell * 34,
+          rz: lerp(from.rz, to.rz, t) + dir * bell * 6,
+        },
+      };
+    }
+
+    case "hard-cut":
+    case "dissolve":
+    case "fade-black": {
+      // 剪辑类转场：摄像机直接落位到目标平面，由 Episode.tsx 负责干脆硬切/叠化/黑场淡入淡出
+      return {
+        progress: rawT,
+        pose: to,
+      };
+    }
   }
 }
 
-/** 计算整张知识星图的 3D 包围盒中心与最佳俯瞰拉远位姿。 */
+/** 计算整张知识星图的 3D 包围盒中心与干净的 3/4 俯瞰拉远位姿（斜角展开纵深，避免卡片堆叠遮挡）。 */
 function computeOverviewPose(plans: ScenePlan[], orbitT: number): Pose {
   let minX = Infinity,
     maxX = -Infinity,
     minY = Infinity,
     maxY = -Infinity,
+    minZ = Infinity,
     maxZ = -Infinity;
   for (const p of plans) {
     minX = Math.min(minX, p.pose.x);
     maxX = Math.max(maxX, p.pose.x);
     minY = Math.min(minY, p.pose.y);
     maxY = Math.max(maxY, p.pose.y);
+    minZ = Math.min(minZ, p.pose.z);
     maxZ = Math.max(maxZ, p.pose.z);
   }
   const midX = (minX + maxX) / 2;
   const midY = (minY + maxY) / 2;
   const spanX = Math.max(2400, maxX - minX);
   const spanY = Math.max(1600, maxY - minY);
-  const pullZ = Math.max(4600, spanX * 0.82, spanY * 1.35);
+  const pullZ = Math.max(3600, spanX * 0.72, spanY * 1.15);
 
+  // 居中平视略带轻柔水平环绕，让星图稳稳落在画面正中偏上，完全避开底部标题
   return {
-    x: midX + Math.sin(orbitT * Math.PI * 0.6) * 420,
-    y: midY - 380,
+    x: midX + lerp(280, -180, orbitT),
+    y: midY + 220,
     z: maxZ + pullZ,
-    rx: -10 + orbitT * 4,
-    ry: lerp(14, -10, orbitT),
-    rz: lerp(-2.5, 1.5, orbitT),
+    rx: 2,
+    ry: lerp(10, -4, orbitT),
+    rz: 0,
   };
 }
 
@@ -639,9 +996,9 @@ function evalPose(
   scenes: SceneT[],
   plans: ScenePlan[],
   frame: number,
-): { pose: Pose; activeIndex: number; transitionProgress: number; overviewProgress: number; move: TrajectoryKind } {
+): { pose: Pose; activeIndex: number; transitionProgress: number; overviewProgress: number; perspective: number; cutFade: number; move: TrajectoryKind } {
   if (scenes.length === 0) {
-    return { pose: { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, activeIndex: 0, transitionProgress: 1, overviewProgress: 0, move: "punch-in" };
+    return { pose: { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, activeIndex: 0, transitionProgress: 1, overviewProgress: 0, perspective: PERSPECTIVE, cutFade: 0, move: "punch-in" };
   }
 
   let idx = scenes.findIndex((s) => frame >= s.from && frame < s.from + s.dur);
@@ -669,6 +1026,8 @@ function evalPose(
       activeIndex: 0,
       transitionProgress: t0,
       overviewProgress: 0,
+      perspective: PERSPECTIVE,
+      cutFade: 0,
       move: plan.move,
     };
   }
@@ -679,7 +1038,7 @@ function evalPose(
   const toPose = addPose(plan.pose, curIdle);
 
   const baseDur = trajectoryDuration(plan.move);
-  const transDur = Math.min(baseDur, Math.max(10, Math.floor(cur.dur * 0.45)));
+  const transDur = plan.move === "hard-cut" ? 1 : Math.min(baseDur, Math.max(10, Math.floor(cur.dur * 0.45)));
   const rawT = interpolate(local, [0, transDur], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   let basePose: Pose;
@@ -693,29 +1052,13 @@ function evalPose(
     transProg = res.progress;
   }
 
-  // 片尾「拉远俯瞰整张知识星图」：在最后一幕尾段优雅拉离并环绕俯瞰全部节点
-  const isLast = idx === scenes.length - 1 && scenes.length >= 3;
-  const overviewSpan = Math.min(OVERVIEW_FRAMES, Math.floor(cur.dur * 0.46));
-  const overviewStart = cur.dur - overviewSpan;
-  if (isLast && overviewSpan >= 45 && local > overviewStart) {
-    const oLocal = local - overviewStart;
-    const pullDur = Math.round(overviewSpan * 0.72);
-    const rawO = interpolate(oLocal, [0, pullDur], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-    const o = easeExpoInOut(rawO);
-    const orbitT = interpolate(oLocal, [0, overviewSpan], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-    const overPose = computeOverviewPose(plans, orbitT);
-    const pose: Pose = {
-      x: lerp(basePose.x, overPose.x, o),
-      y: lerp(basePose.y, overPose.y, o),
-      z: lerp(basePose.z, overPose.z, o),
-      rx: lerp(basePose.rx, overPose.rx, o),
-      ry: lerp(basePose.ry, overPose.ry, o),
-      rz: lerp(basePose.rz, overPose.rz, o),
-    };
-    return { pose, activeIndex: idx, transitionProgress: 1, overviewProgress: o, move: "pull-reveal" };
-  }
+  // 希区柯克滑动变焦（dolly-zoom）：在转场中段把透视焦距剧烈压窄再回弹，制造背景急剧拉伸的眩晕冲击
+  const bell = Math.sin(rawT * Math.PI);
+  const perspective = plan.move === "dolly-zoom" && rawT < 1 ? Math.round(PERSPECTIVE - bell * 820) : PERSPECTIVE;
+  // 黑场淡入淡出（fade-black）：在转场中段平滑压黑再淡入
+  const cutFade = plan.move === "fade-black" && rawT < 1 ? Math.sin(rawT * Math.PI) : 0;
 
-  return { pose: basePose, activeIndex: idx, transitionProgress: transProg, overviewProgress: 0, move: plan.move };
+  return { pose: basePose, activeIndex: idx, transitionProgress: transProg, overviewProgress: 0, perspective, cutFade, move: plan.move };
 }
 
 /** 采样当前帧摄像机完整状态（含差分速度，用于星场速度线与景深）。 */
@@ -736,6 +1079,8 @@ export function sampleCamera(scenes: SceneT[], plans: ScenePlan[], frame: number
     activeIndex: cur.activeIndex,
     transitionProgress: cur.transitionProgress,
     overviewProgress: cur.overviewProgress,
+    perspective: cur.perspective,
+    cutFade: cur.cutFade,
     move: cur.move,
   };
 }

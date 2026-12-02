@@ -147,7 +147,7 @@ function sceneSummary(s: SceneT): string {
   return clean.length > 16 ? `${clean.slice(0, 15)}…` : clean;
 }
 
-/** 知识星图节点：片尾拉远俯瞰时，把走过的每一幕以高可读发光 3D 卡片的形式点亮在原本的 3D 坐标上。 */
+/** 知识星图节点：片尾拉远俯瞰时，把走过的每一幕以紧凑、不遮挡的 3D 卡片点亮在原本的 3D 坐标上。 */
 const StarMapNode: React.FC<{ scene: SceneT; index: number; pose: Pose; opacity: number }> = ({ scene, index, pose, opacity }) => {
   const t = useTheme();
   const accent = accentIn(t, scene.accent);
@@ -160,32 +160,33 @@ const StarMapNode: React.FC<{ scene: SceneT; index: number; pose: Pose; opacity:
         transform: sceneTransform(pose),
         pointerEvents: "none",
         opacity,
+        backfaceVisibility: "hidden",
       }}
     >
       <div
         style={{
           position: "absolute",
-          left: 80,
-          right: 80,
-          top: SAFE.top - 10,
-          height: SAFE.bottom - SAFE.top + 20,
-          borderRadius: Math.max(16, t.radius * 1.5),
-          border: `6px solid ${accent}`,
-          background: light ? "rgba(255,255,255,0.92)" : `radial-gradient(ellipse at 50% 42%, ${accent}38, ${t.bg}e6 72%)`,
-          boxShadow: light ? `0 40px 120px rgba(20,25,35,0.18)` : `0 0 140px ${accent}55, inset 0 0 80px ${accent}2a`,
+          left: 380,
+          right: 380,
+          top: 230,
+          height: 560,
+          borderRadius: Math.max(18, t.radius * 1.5),
+          border: `5px solid ${accent}`,
+          background: light ? "rgba(255,253,248,0.94)" : `radial-gradient(ellipse at 50% 42%, ${accent}32, ${t.bg}ec 72%)`,
+          boxShadow: light ? `0 32px 90px rgba(20,25,35,0.14)` : `0 0 110px ${accent}48, inset 0 0 60px ${accent}22`,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          gap: 32,
-          padding: 90,
+          gap: 26,
+          padding: 64,
           textAlign: "center",
         }}
       >
-        <div style={{ fontFamily: t.font.label, fontSize: 64, fontWeight: 700, letterSpacing: 12, color: accent, textShadow: glowT(t, accent, 0.8) }}>
+        <div style={{ fontFamily: t.font.label, fontSize: 56, fontWeight: 700, letterSpacing: 10, color: accent, textShadow: glowT(t, accent, 0.7) }}>
           {String(index + 1).padStart(2, "0")} · {scene.chapter ?? "NODE"}
         </div>
-        <div style={{ fontFamily: t.font.display, fontSize: 96, fontWeight: 900, color: t.ink, lineHeight: 1.2, textShadow: glowT(t, accent, 0.45) }}>
+        <div style={{ fontFamily: t.font.display, fontSize: 82, fontWeight: 900, color: t.ink, lineHeight: 1.2, textShadow: glowT(t, accent, 0.35) }}>
           {label}
         </div>
       </div>
@@ -193,11 +194,11 @@ const StarMapNode: React.FC<{ scene: SceneT; index: number; pose: Pose; opacity:
   );
 };
 
-/** 知识星图连线层：将全部 3D 节点精准投影到 2D SVG，绘制串联整期视频的发光星座航线与流动光点。 */
+/** 知识星图连线层：只连接已安全退到镜头前方的节点，避免近平面穿刺导致 SVG 飞线闪烁。 */
 const StarMapOverlay: React.FC<{ timeline: Timeline; plans: ScenePlan[]; cam: CameraState }> = ({ timeline, plans, cam }) => {
   const t = useTheme();
   const o = cam.overviewProgress;
-  if (o <= 0.02 || plans.length < 2) return null;
+  if (o <= 0.12 || plans.length < 2) return null;
 
   const projected = plans.map((pl, i) => ({
     ...projectPoint(pl.pose, cam),
@@ -205,7 +206,8 @@ const StarMapOverlay: React.FC<{ timeline: Timeline; plans: ScenePlan[]; cam: Ca
     chapterChanged: i === 0 || timeline.scenes[i]?.chapter !== timeline.scenes[i - 1]?.chapter,
   }));
 
-  const pts = projected.filter((p) => p.visible);
+  // 严格过滤掉还在镜头后方或紧贴近平面的节点（z >= -200），彻底杜绝坐标爆炸与闪屏
+  const pts = projected.filter((p) => p.visible && p.z < -200 && p.x > -400 && p.x < W + 400 && p.y > -300 && p.y < H + 300);
   if (pts.length < 2) return null;
 
   // 平滑二次贝塞尔星座航线
@@ -300,6 +302,7 @@ export const Episode: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
   const current = timeline.scenes[idx] ?? timeline.scenes[timeline.scenes.length - 1];
   const bgmBase = timeline.bgmVolume ?? 0.12;
   const isSpatial = timeline.camera === "spatial" || theme.id === "space";
+  const StageComp = custom.Stage;
   const plans = useMemo(() => (isSpatial ? computePlans(timeline.scenes, timeline.slug) : []), [isSpatial, timeline.scenes, timeline.slug]);
   const cam = isSpatial ? sampleCamera(timeline.scenes, plans, frame) : undefined;
   const reactive = isSpatial ? sampleReactive(timeline, cam, frame) : undefined;
@@ -308,42 +311,69 @@ export const Episode: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
     <ThemeContext.Provider value={theme}>
       <AbsoluteFill style={{ background: theme.bg }}>
         <Background accent={accentIn(theme, current?.accent)} camera={cam} reactive={reactive} bgEffect={timeline.bgEffect} />
-        {isSpatial && cam ? (
+        {StageComp ? (
           <>
-            <AbsoluteFill style={{ perspective: PERSPECTIVE, perspectiveOrigin: "50% 50%", overflow: "hidden" }}>
+            {/* 电影级连续长镜头舞台：真实 3D 世界（worldTransform）+ 镜头耦合的唯一主角（带惯性 3D 倾斜），兼得强空间感与零重影连贯性 */}
+            <SceneContext.Provider value={{ cues: current?.cues ?? [], dur: current?.dur ?? 1, accent: accentIn(theme, current?.accent), accentName: current?.accent }}>
+              <AbsoluteFill>
+                <StageComp timeline={timeline} camera={cam} plans={plans} />
+              </AbsoluteFill>
+            </SceneContext.Provider>
+            {cam && cam.cutFade > 0.01 && (
+              <AbsoluteFill style={{ background: "#0A0B0F", opacity: cam.cutFade, pointerEvents: "none" }} />
+            )}
+            {timeline.scenes.map((s) => {
+              const lead = s.audioLead ?? 0;
+              const audioFrom = Math.max(0, s.from - lead);
+              return (
+                <Sequence key={`audio-${s.id}`} from={audioFrom} durationInFrames={s.dur + Math.abs(lead)} layout="none">
+                  {s.sfx && <Audio src={staticFile(`sfx/${s.sfx}.wav`)} volume={0.3} />}
+                  {s.cues.map((c, i) => (
+                    <Sequence key={i} from={c.from} durationInFrames={c.dur + 2} layout="none">
+                      <Audio src={staticFile(c.audio)} />
+                    </Sequence>
+                  ))}
+                </Sequence>
+              );
+            })}
+          </>
+        ) : isSpatial && cam ? (
+          <>
+            <AbsoluteFill style={{ perspective: cam.perspective, perspectiveOrigin: "50% 50%", overflow: "hidden" }}>
               <AbsoluteFill style={{ transformStyle: "preserve-3d", transformOrigin: "50% 50%", transform: worldTransform(cam) }}>
-                {/* 片尾拉远俯瞰时，把走过的全部历史场景点亮为 3D 知识星图节点 */}
-                {cam.overviewProgress > 0.01 &&
-                  timeline.scenes.map((s, i) => {
-                    if (i === timeline.scenes.length - 1) return null;
-                    const nodeOp = interpolate(cam.overviewProgress, [0.02, 0.4], [0, 0.92], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-                    return <StarMapNode key={`starmap-${s.id}`} scene={s} index={i} pose={plans[i].pose} opacity={nodeOp} />;
-                  })}
+                {/* 悬浮在深空前方的未来节点（同台演进/局部推入/硬切/叠化/黑场不显示远景锚框） */}
+                {[idx + 1, idx + 2].map((j) => {
+                  const next = timeline.scenes[j];
+                  if (!next) return null;
+                  const m = plans[j]?.move;
+                  if (m === "continue" || m?.startsWith("zoom-") || m === "hard-cut" || m === "dissolve" || m === "fade-black") return null;
+                  return <SpatialBeacon key={`beacon-${next.id}`} scene={next} index={j} pose={plans[j].pose} opacity={j === idx + 1 ? 0.34 : 0.14} />;
+                })}
 
-                {/* 悬浮在深空前方的未来节点（下一幕 / 下下幕） */}
-                {cam.overviewProgress < 0.05 &&
-                  [idx + 1, idx + 2].map((j) => {
-                    const next = timeline.scenes[j];
-                    if (!next) return null;
-                    return <SpatialBeacon key={`beacon-${next.id}`} scene={next} index={j} pose={plans[j].pose} opacity={j === idx + 1 ? 0.34 : 0.14} />;
-                  })}
-
-                {/* 当前幕 + 刚刚飞掠过去的上一幕 */}
+                {/* 当前幕 + 刚刚飞掠过去的上一幕（hard-cut 零拖影瞬切，dissolve 纯净叠化） */}
                 {timeline.scenes.map((s, i) => {
-                  const alive = frame >= s.from && frame < s.from + s.dur + POST_HOLD;
+                  const nextMove = plans[i + 1]?.move;
+                  const hold = nextMove === "hard-cut" ? 0 : POST_HOLD;
+                  const alive = frame >= s.from && frame < s.from + s.dur + hold;
                   if (!alive) return null;
                   const leaving = frame >= s.from + s.dur;
+                  const leaveDur = nextMove === "dissolve" ? 16 : TRANSITION_FRAMES;
                   const leaveP = leaving
-                    ? interpolate(frame, [s.from + s.dur, s.from + s.dur + TRANSITION_FRAMES], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
+                    ? interpolate(frame, [s.from + s.dur, s.from + s.dur + leaveDur], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
                     : 0;
-                  const enterP = interpolate(frame - s.from, [0, 5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+                  const curMove = plans[i]?.move;
+                  const enterDur = curMove === "hard-cut" ? 1 : curMove === "dissolve" ? 16 : 5;
+                  const enterP = curMove === "hard-cut" ? 1 : interpolate(frame - s.from, [0, enterDur], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
                   const opacity = leaving ? 1 - leaveP : enterP;
-                  const blur = leaving ? leaveP * 8 : 0;
-                  const frameGlow = leaving
-                    ? 1 - leaveP * 0.6
-                    : i === idx
-                    ? Math.max(1 - cam.transitionProgress, cam.overviewProgress)
-                    : 0;
+                  const blur = leaving && nextMove !== "dissolve" && nextMove !== "fade-black" ? leaveP * 8 : 0;
+                  const frameGlow =
+                    curMove === "hard-cut" || curMove === "dissolve" || curMove === "fade-black"
+                      ? 0
+                      : leaving
+                      ? 1 - leaveP * 0.6
+                      : i === idx
+                      ? 1 - cam.transitionProgress
+                      : 0;
                   return (
                     <AbsoluteFill
                       key={s.id}
@@ -352,7 +382,7 @@ export const Episode: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
                         transform: sceneTransform(plans[i].pose),
                       }}
                     >
-                      <Sequence from={s.from} durationInFrames={s.dur + POST_HOLD} name={`${s.id} · ${s.visual.type === "custom" ? s.visual.component : s.visual.type}`}>
+                      <Sequence from={s.from} durationInFrames={s.dur + hold} name={`${s.id} · ${s.visual.type === "custom" ? s.visual.component : s.visual.type}`}>
                         <Freeze frame={Math.max(0, s.dur - 1)} active={leaving}>
                           <SpatialSceneBody scene={s} custom={custom} opacity={opacity} blur={blur} frameGlow={frameGlow} />
                         </Freeze>
@@ -362,19 +392,24 @@ export const Episode: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
                 })}
               </AbsoluteFill>
             </AbsoluteFill>
-            {/* 片尾 3D→2D 精准投影的知识星图星座航线 */}
-            <StarMapOverlay timeline={timeline} plans={plans} cam={cam} />
-            {/* 音频严格按原始时间轴播放，不受视觉冻结/延展影响 */}
-            {timeline.scenes.map((s) => (
-              <Sequence key={`audio-${s.id}`} from={s.from} durationInFrames={s.dur} layout="none">
-                {s.sfx && <Audio src={staticFile(`sfx/${s.sfx}.wav`)} volume={0.3} />}
-                {s.cues.map((c, i) => (
-                  <Sequence key={i} from={c.from} durationInFrames={c.dur + 2} layout="none">
-                    <Audio src={staticFile(c.audio)} />
-                  </Sequence>
-                ))}
-              </Sequence>
-            ))}
+            {cam.cutFade > 0.01 && (
+              <AbsoluteFill style={{ background: "#0A0B0F", opacity: cam.cutFade, pointerEvents: "none" }} />
+            )}
+            {/* 音频按原始时间轴 + audioLead（J-Cut / L-Cut）播放，不受视觉冻结/延展影响 */}
+            {timeline.scenes.map((s) => {
+              const lead = s.audioLead ?? 0;
+              const audioFrom = Math.max(0, s.from - lead);
+              return (
+                <Sequence key={`audio-${s.id}`} from={audioFrom} durationInFrames={s.dur + Math.abs(lead)} layout="none">
+                  {s.sfx && <Audio src={staticFile(`sfx/${s.sfx}.wav`)} volume={0.3} />}
+                  {s.cues.map((c, i) => (
+                    <Sequence key={i} from={c.from} durationInFrames={c.dur + 2} layout="none">
+                      <Audio src={staticFile(c.audio)} />
+                    </Sequence>
+                  ))}
+                </Sequence>
+              );
+            })}
           </>
         ) : (
           timeline.scenes.map((s) => (

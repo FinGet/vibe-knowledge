@@ -1,0 +1,779 @@
+{
+  "slug": "you-ling-du-che",
+  "title": "高速幽灵堵车\n怎么自己堵死的？",
+  "subtitle": "22 辆车的环形实验，算清堵车波从哪来",
+  "series": "VIBE 知识",
+  "theme": "signal",
+  "themeOverrides": {
+    "bg": "#0D1117",
+    "bg2": "#151D28",
+    "ink": "#F2F4F8",
+    "dim": "#8896AA",
+    "faint": "rgba(242,244,248,0.09)",
+    "hot": "#FF3B2F",
+    "cool": "#34D8B8",
+    "chrome": "hud",
+    "panel": "rgba(17,24,35,0.84)",
+    "glowK": 0.45,
+    "accents": {
+      "cyan": "#34D8B8",
+      "violet": "#7FA7E8",
+      "magenta": "#FF3B2F",
+      "amber": "#FF3B2F",
+      "red": "#FF3B2F",
+      "green": "#34D8B8",
+      "hot": "#FF3B2F",
+      "cool": "#34D8B8",
+      "ink": "#F2F4F8"
+    }
+  },
+  "camera": "spatial",
+  "bgEffect": "threads",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "durationInFrames": 4247,
+  "bgm": "music/bgm.mp3",
+  "bgmVolume": 0.12,
+  "scenes": [
+    {
+      "id": "hook",
+      "chapter": "开场",
+      "from": 0,
+      "dur": 233,
+      "accent": "red",
+      "sfx": null,
+      "visual": {
+        "type": "custom",
+        "component": "HighwayHook",
+        "props": {}
+      },
+      "cues": [
+        {
+          "text": "你在高速上龟速挪了二十分钟，以为前面一定出了大事。",
+          "from": 6,
+          "dur": 119,
+          "audio": "episodes/you-ling-du-che/audio/fdf092e4eaea.mp3",
+          "lines": [
+            {
+              "text": "你在高速上龟速挪了二十分钟",
+              "from": 0,
+              "dur": 67
+            },
+            {
+              "text": "以为前面一定出了大事",
+              "from": 67,
+              "dur": 58
+            }
+          ]
+        },
+        {
+          "text": "可开到尽头，路突然空了，什么都没有。",
+          "from": 131,
+          "dur": 88,
+          "audio": "episodes/you-ling-du-che/audio/e2d3b5b7d861.mp3",
+          "lines": [
+            {
+              "text": "可开到尽头，路突然空了，什么都没有",
+              "from": 0,
+              "dur": 94
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "chapter": "开场",
+      "from": 233,
+      "dur": 214,
+      "accent": "red",
+      "sfx": "whoosh",
+      "move": "punch-in",
+      "visual": {
+        "type": "title",
+        "kicker": "交通物理学",
+        "title": "凭空长出来的\n幽灵堵车",
+        "subtitle": "没有事故，没有施工，车流怎么会自己崩溃？"
+      },
+      "cues": [
+        {
+          "text": "没有事故，没有施工，车怎么就自己堵死了？",
+          "from": 6,
+          "dur": 105,
+          "audio": "episodes/you-ling-du-che/audio/a8d8f65239a6.mp3",
+          "lines": [
+            {
+              "text": "没有事故，没有施工，车怎么就自己堵死了？",
+              "from": 0,
+              "dur": 111
+            }
+          ]
+        },
+        {
+          "text": "这就是交通物理学里著名的幽灵堵车。",
+          "from": 117,
+          "dur": 83,
+          "audio": "episodes/you-ling-du-che/audio/c4890c20e761.mp3",
+          "lines": [
+            {
+              "text": "这就是交通物理学里著名的幽灵堵车",
+              "from": 0,
+              "dur": 89
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ring-exp",
+      "chapter": "环形跑道实验",
+      "from": 447,
+      "dur": 463,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "move": "spiral-dive",
+      "visual": {
+        "type": "custom",
+        "component": "RingExperiment",
+        "props": {
+          "mode": "emerge"
+        }
+      },
+      "source": "Sugiyama et al., New Journal of Physics, 2008",
+      "cues": [
+        {
+          "text": "2008年，日本名古屋大学做了个经典实验。",
+          "from": 6,
+          "dur": 106,
+          "audio": "episodes/you-ling-du-che/audio/cab15287037f.mp3",
+          "lines": [
+            {
+              "text": "2008年，日本名古屋大学做了个经典实验",
+              "from": 0,
+              "dur": 112
+            }
+          ]
+        },
+        {
+          "text": "二十二辆车，在两百三十米的环形跑道上匀速开，没有任何红绿灯和障碍。",
+          "from": 118,
+          "dur": 156,
+          "audio": "episodes/you-ling-du-che/audio/0176b3146141.mp3",
+          "lines": [
+            {
+              "text": "二十二辆车，在两百三十米的环形跑道上匀速开",
+              "from": 0,
+              "dur": 104
+            },
+            {
+              "text": "没有任何红绿灯和障碍",
+              "from": 104,
+              "dur": 58
+            }
+          ]
+        },
+        {
+          "text": "可不到半分钟，仅仅因为有人轻点了一下刹车，一道红色的堵车带就凭空长了出来。",
+          "from": 280,
+          "dur": 169,
+          "audio": "episodes/you-ling-du-che/audio/b8107e97cd8b.mp3",
+          "lines": [
+            {
+              "text": "可不到半分钟，仅仅因为有人轻点了一下刹车",
+              "from": 0,
+              "dur": 94
+            },
+            {
+              "text": "一道红色的堵车带就凭空长了出来",
+              "from": 94,
+              "dur": 81
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "backwards",
+      "chapter": "环形跑道实验",
+      "from": 910,
+      "dur": 250,
+      "accent": "red",
+      "sfx": "whoosh",
+      "move": "orbit-arc",
+      "visual": {
+        "type": "custom",
+        "component": "RingExperiment",
+        "props": {
+          "mode": "backwards"
+        }
+      },
+      "source": "Bando 最优速度模型仿真（22 辆 / 230 m）",
+      "cues": [
+        {
+          "text": "更反直觉的是，你看堵车带移动的方向。",
+          "from": 6,
+          "dur": 89,
+          "audio": "episodes/you-ling-du-che/audio/c32e7122fd9e.mp3",
+          "lines": [
+            {
+              "text": "更反直觉的是，你看堵车带移动的方向",
+              "from": 0,
+              "dur": 95
+            }
+          ]
+        },
+        {
+          "text": "所有车都在往前开，可堵车本身，却在逆着车流向后传播。",
+          "from": 101,
+          "dur": 135,
+          "audio": "episodes/you-ling-du-che/audio/94851bebf2d5.mp3",
+          "lines": [
+            {
+              "text": "所有车都在往前开，可堵车本身",
+              "from": 0,
+              "dur": 76
+            },
+            {
+              "text": "却在逆着车流向后传播",
+              "from": 76,
+              "dur": 65
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wave-nature",
+      "chapter": "堵车是一种波",
+      "from": 1160,
+      "dur": 286,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "move": "bank-turn",
+      "visual": {
+        "type": "custom",
+        "component": "OceanVsTraffic",
+        "props": {}
+      },
+      "cues": [
+        {
+          "text": "所以堵车根本不是一堆静止的车，它是一种密度波。",
+          "from": 6,
+          "dur": 112,
+          "audio": "episodes/you-ling-du-che/audio/3a5576b51f33.mp3",
+          "lines": [
+            {
+              "text": "所以堵车根本不是一堆静止的车，它是一种密度波",
+              "from": 0,
+              "dur": 118
+            }
+          ]
+        },
+        {
+          "text": "就像海浪，水分子只在原地上下起伏，波形却能传出几公里。",
+          "from": 124,
+          "dur": 148,
+          "audio": "episodes/you-ling-du-che/audio/63c7f932935c.mp3",
+          "lines": [
+            {
+              "text": "就像海浪，水分子只在原地上下起伏",
+              "from": 0,
+              "dur": 93
+            },
+            {
+              "text": "波形却能传出几公里",
+              "from": 93,
+              "dur": 61
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delay-slam",
+      "chapter": "为什么会被放大",
+      "from": 1446,
+      "dur": 225,
+      "accent": "red",
+      "sfx": "whoosh",
+      "move": "punch-in",
+      "visual": {
+        "type": "slam",
+        "value": "1.0",
+        "unit": "秒",
+        "label": "人类看到前车尾灯后的典型反应延迟",
+        "labelAt": 0,
+        "at": "1@一秒钟",
+        "note": "晚踩一秒，就得**更重地刹**",
+        "noteAt": "1@反应延迟",
+        "hot": true
+      },
+      "source": "驾驶反应时间统计（典型值 0.7~1.5 s）",
+      "cues": [
+        {
+          "text": "凭什么轻轻一脚刹车，能把整条高速拖垮？",
+          "from": 6,
+          "dur": 101,
+          "audio": "episodes/you-ling-du-che/audio/b7a5a5e2811a.mp3",
+          "lines": [
+            {
+              "text": "凭什么轻轻一脚刹车，能把整条高速拖垮？",
+              "from": 0,
+              "dur": 107
+            }
+          ]
+        },
+        {
+          "text": "罪魁祸首，是人类大约一秒钟的反应延迟。",
+          "from": 113,
+          "dur": 98,
+          "audio": "episodes/you-ling-du-che/audio/8a383794abe0.mp3",
+          "lines": [
+            {
+              "text": "罪魁祸首，是人类大约一秒钟的反应延迟",
+              "from": 0,
+              "dur": 104
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chain",
+      "chapter": "为什么会被放大",
+      "from": 1671,
+      "dur": 341,
+      "accent": "red",
+      "sfx": "whoosh",
+      "move": "whip-right",
+      "visual": {
+        "type": "custom",
+        "component": "ReactionChain",
+        "props": {}
+      },
+      "source": "跟驰逐级放大效应示意",
+      "cues": [
+        {
+          "text": "第一辆车只慢了五公里。",
+          "from": 6,
+          "dur": 52,
+          "audio": "episodes/you-ling-du-che/audio/c961c87b3516.mp3",
+          "lines": [
+            {
+              "text": "第一辆车只慢了五公里",
+              "from": 0,
+              "dur": 58
+            }
+          ]
+        },
+        {
+          "text": "第二辆车晚一秒才看见尾灯，为了保安全，多踩了一点刹车。",
+          "from": 64,
+          "dur": 118,
+          "audio": "episodes/you-ling-du-che/audio/716eb8cf6d88.mp3",
+          "lines": [
+            {
+              "text": "第二辆车晚一秒才看见尾灯，为了保安全",
+              "from": 0,
+              "dur": 84
+            },
+            {
+              "text": "多踩了一点刹车",
+              "from": 84,
+              "dur": 40
+            }
+          ]
+        },
+        {
+          "text": "传到第五辆车，速度直接归零，整条车道被彻底截停。",
+          "from": 188,
+          "dur": 139,
+          "audio": "episodes/you-ling-du-che/audio/17e68757408a.mp3",
+          "lines": [
+            {
+              "text": "传到第五辆车，速度直接归零，整条车道被彻底截停",
+              "from": 0,
+              "dur": 145
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase",
+      "chapter": "相变临界点",
+      "from": 2012,
+      "dur": 356,
+      "accent": "red",
+      "sfx": "whoosh",
+      "move": "swoop-over",
+      "visual": {
+        "type": "plot",
+        "expr": "x <= 22 ? x * 95 : Math.max(250, 2090 - (x - 22) * 34)",
+        "domain": [
+          0,
+          75
+        ],
+        "range": [
+          0,
+          2400
+        ],
+        "xLabel": "车流密度（辆/公里）",
+        "yLabel": "通行流量（辆/小时）",
+        "area": true,
+        "marks": [
+          {
+            "x": 22,
+            "label": "临界相变点",
+            "at": "1@临界线"
+          }
+        ],
+        "caption": "跨过临界密度\n车流像水结冰一样**失稳**",
+        "captionAt": "1@相变"
+      },
+      "source": "交通流基本图（示意）",
+      "cues": [
+        {
+          "text": "车很少时，一脚刹车很快就被消化掉。",
+          "from": 6,
+          "dur": 97,
+          "audio": "episodes/you-ling-du-che/audio/f187befd072d.mp3",
+          "lines": [
+            {
+              "text": "车很少时，一脚刹车很快就被消化掉",
+              "from": 0,
+              "dur": 103
+            }
+          ]
+        },
+        {
+          "text": "可一旦车流密度跨过每公里二十辆的临界线，道路就会像水结冰一样发生相变，任何微小的抖动都会滚雪球。",
+          "from": 109,
+          "dur": 233,
+          "audio": "episodes/you-ling-du-che/audio/0832e78358c6.mp3",
+          "lines": [
+            {
+              "text": "可一旦车流密度跨过每公里二十辆的临界线",
+              "from": 0,
+              "dur": 98
+            },
+            {
+              "text": "道路就会像水结冰一样发生相变",
+              "from": 98,
+              "dur": 72
+            },
+            {
+              "text": "任何微小的抖动都会滚雪球",
+              "from": 170,
+              "dur": 69
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "chapter": "相变临界点",
+      "from": 2368,
+      "dur": 312,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "move": "drift-peek",
+      "visual": {
+        "type": "formula",
+        "title": "Bando 最优速度模型",
+        "tex": "\\ddot{x}_n = a\\,\\bigl[\\,V(\\Delta x_n) - \\dot{x}_n\\,\\bigr]",
+        "notes": [
+          {
+            "text": "Δxₙ 前后车距 · V(Δxₙ) 期望车速",
+            "at": 0
+          },
+          {
+            "text": "当反应敏感度 **a < 2V′** 时，微小扰动必然自发放大",
+            "at": "1@失去稳定"
+          }
+        ]
+      },
+      "source": "Bando et al., Physical Review E, 1995",
+      "cues": [
+        {
+          "text": "物理学家用这个跟驰方程算出了它的本质。",
+          "from": 6,
+          "dur": 90,
+          "audio": "episodes/you-ling-du-che/audio/c50ef5c89c96.mp3",
+          "lines": [
+            {
+              "text": "物理学家用这个跟驰方程算出了它的本质",
+              "from": 0,
+              "dur": 96
+            }
+          ]
+        },
+        {
+          "text": "只要司机对车距变化过于敏感，或者反应太慢，原本均匀的车流就会在数学上失去稳定。",
+          "from": 102,
+          "dur": 196,
+          "audio": "episodes/you-ling-du-che/audio/348d40922bf4.mp3",
+          "lines": [
+            {
+              "text": "只要司机对车距变化过于敏感，或者反应太慢",
+              "from": 0,
+              "dur": 103
+            },
+            {
+              "text": "原本均匀的车流就会在数学上失去稳定",
+              "from": 103,
+              "dur": 99
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five-percent",
+      "chapter": "怎么消掉幽灵堵车",
+      "from": 2680,
+      "dur": 264,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "move": "slingshot",
+      "visual": {
+        "type": "slam",
+        "value": "5",
+        "unit": "%",
+        "label": "只需要车流中极少数的平稳缓冲车",
+        "labelAt": 0,
+        "at": "1@百分之五",
+        "note": "22 辆车里，**只需 1 辆**",
+        "noteAt": "1@百分之五",
+        "hot": false
+      },
+      "source": "Stern et al., Univ. of Arizona, 2018",
+      "cues": [
+        {
+          "text": "难道要等全人类都换上自动驾驶，才能治好它？",
+          "from": 6,
+          "dur": 105,
+          "audio": "episodes/you-ling-du-che/audio/c4f6f7b4d060.mp3",
+          "lines": [
+            {
+              "text": "难道要等全人类都换上自动驾驶，才能治好它？",
+              "from": 0,
+              "dur": 111
+            }
+          ]
+        },
+        {
+          "text": "2018年亚利桑那大学的实验给出了一个惊人数字：只要百分之五。",
+          "from": 117,
+          "dur": 133,
+          "audio": "episodes/you-ling-du-che/audio/df78d06d65d0.mp3",
+          "lines": [
+            {
+              "text": "2018年亚利桑那大学的实验给出了一个惊人数字",
+              "from": 0,
+              "dur": 105
+            },
+            {
+              "text": "只要百分之五",
+              "from": 105,
+              "dur": 34
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dampener",
+      "chapter": "怎么消掉幽灵堵车",
+      "from": 2944,
+      "dur": 435,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "move": "spiral-dive",
+      "visual": {
+        "type": "custom",
+        "component": "DampenerCompare",
+        "props": {}
+      },
+      "source": "Bando OVM 对比仿真 · Stern et al., 2018",
+      "cues": [
+        {
+          "text": "同样是二十二辆车，左边全是急刹急加的人类司机，堵车波越滚越大。",
+          "from": 6,
+          "dur": 157,
+          "audio": "episodes/you-ling-du-che/audio/475cce42b6d5.mp3",
+          "lines": [
+            {
+              "text": "同样是二十二辆车，左边全是急刹急加的人类司机",
+              "from": 0,
+              "dur": 118
+            },
+            {
+              "text": "堵车波越滚越大",
+              "from": 118,
+              "dur": 45
+            }
+          ]
+        },
+        {
+          "text": "右边只把其中一辆车换成平稳留距的缓冲车，它就像一块海绵，把整个刹车波直接吞掉了，车队均速反而高出两成。",
+          "from": 169,
+          "dur": 252,
+          "audio": "episodes/you-ling-du-che/audio/59a440f149e7.mp3",
+          "lines": [
+            {
+              "text": "右边只把其中一辆车换成平稳留距的缓冲车",
+              "from": 0,
+              "dur": 102
+            },
+            {
+              "text": "它就像一块海绵，把整个刹车波直接吞掉了",
+              "from": 102,
+              "dur": 97
+            },
+            {
+              "text": "车队均速反而高出两成",
+              "from": 199,
+              "dur": 59
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "chapter": "上路怎么做",
+      "from": 3379,
+      "dur": 421,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "move": "diagonal-glide",
+      "visual": {
+        "type": "custom",
+        "component": "SpongeDemo",
+        "props": {}
+      },
+      "cues": [
+        {
+          "text": "下次再遇到莫名其妙的走走停停，你一个人就能当这块海绵。",
+          "from": 6,
+          "dur": 137,
+          "audio": "episodes/you-ling-du-che/audio/449631f02080.mp3",
+          "lines": [
+            {
+              "text": "下次再遇到莫名其妙的走走停停",
+              "from": 0,
+              "dur": 77
+            },
+            {
+              "text": "你一个人就能当这块海绵",
+              "from": 77,
+              "dur": 66
+            }
+          ]
+        },
+        {
+          "text": "第一，跟前车留出两秒缓冲距；",
+          "from": 149,
+          "dur": 74,
+          "audio": "episodes/you-ling-du-che/audio/abe2ef38ab5d.mp3",
+          "lines": [
+            {
+              "text": "第一，跟前车留出两秒缓冲距",
+              "from": 0,
+              "dur": 80
+            }
+          ]
+        },
+        {
+          "text": "第二，尽量用松油门代替急刹车；",
+          "from": 229,
+          "dur": 84,
+          "audio": "episodes/you-ling-du-che/audio/63e10e7abf78.mp3",
+          "lines": [
+            {
+              "text": "第二，尽量用松油门代替急刹车",
+              "from": 0,
+              "dur": 90
+            }
+          ]
+        },
+        {
+          "text": "第三，不抢那一个车位，稳住匀速。",
+          "from": 319,
+          "dur": 88,
+          "audio": "episodes/you-ling-du-che/audio/040339e0511f.mp3",
+          "lines": [
+            {
+              "text": "第三，不抢那一个车位，稳住匀速",
+              "from": 0,
+              "dur": 94
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "chapter": "结尾",
+      "from": 3800,
+      "dur": 447,
+      "accent": "red",
+      "sfx": "whoosh",
+      "visual": {
+        "type": "outro",
+        "title": "堵车不是某个人的错\n而是紧贴前车叠加出的**共振**",
+        "text": "下次上高速，你当油门，还是当减震器？",
+        "cta": "关注我，下期见"
+      },
+      "cues": [
+        {
+          "text": "幽灵堵车不是某一个坏司机造成的，而是每个人紧贴前车叠加出的共振。",
+          "from": 6,
+          "dur": 158,
+          "audio": "episodes/you-ling-du-che/audio/5a93c99533ba.mp3",
+          "lines": [
+            {
+              "text": "幽灵堵车不是某一个坏司机造成的",
+              "from": 0,
+              "dur": 79
+            },
+            {
+              "text": "而是每个人紧贴前车叠加出的共振",
+              "from": 79,
+              "dur": 85
+            }
+          ]
+        },
+        {
+          "text": "下次上高速，你会当贴尾的油门，还是当消波的减震器？",
+          "from": 170,
+          "dur": 125,
+          "audio": "episodes/you-ling-du-che/audio/5910d80f94ed.mp3",
+          "lines": [
+            {
+              "text": "下次上高速，你会当贴尾的油门，还是当消波的减震器？",
+              "from": 0,
+              "dur": 131
+            }
+          ]
+        },
+        {
+          "text": "关注我，下期见。",
+          "from": 301,
+          "dur": 48,
+          "audio": "episodes/you-ling-du-che/audio/82de3c88a631.mp3",
+          "lines": [
+            {
+              "text": "关注我，下期见",
+              "from": 0,
+              "dur": 54
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

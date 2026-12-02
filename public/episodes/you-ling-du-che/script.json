@@ -1,0 +1,220 @@
+{
+  "title": "高速幽灵堵车\n怎么自己堵死的？",
+  "subtitle": "22 辆车的环形实验，算清堵车波从哪来",
+  "series": "VIBE 知识",
+  "prompt": "为什么高速经常莫名其妙堵车，开到前面却什么事故都没有？",
+  "theme": "signal",
+  "themeOverrides": {
+    "bg": "#0D1117",
+    "bg2": "#151D28",
+    "ink": "#F2F4F8",
+    "dim": "#8896AA",
+    "faint": "rgba(242,244,248,0.09)",
+    "hot": "#FF3B2F",
+    "cool": "#34D8B8",
+    "chrome": "hud",
+    "panel": "rgba(17,24,35,0.84)",
+    "glowK": 0.45,
+    "accents": {
+      "cyan": "#34D8B8",
+      "violet": "#7FA7E8",
+      "magenta": "#FF3B2F",
+      "amber": "#FF3B2F",
+      "red": "#FF3B2F",
+      "green": "#34D8B8",
+      "hot": "#FF3B2F",
+      "cool": "#34D8B8",
+      "ink": "#F2F4F8"
+    }
+  },
+  "camera": "spatial",
+  "bgEffect": "threads",
+  "voice": { "provider": "edge", "name": "zh-CN-YunxiNeural", "rate": "+8%" },
+  "scenes": [
+    {
+      "id": "hook",
+      "chapter": "开场",
+      "accent": "red",
+      "narration": "你在高速上龟速挪了二十分钟，以为前面一定出了大事。可开到尽头，路突然空了，什么都没有。",
+      "visual": {
+        "type": "custom",
+        "component": "HighwayHook",
+        "props": {}
+      }
+    },
+    {
+      "id": "title",
+      "accent": "red",
+      "move": "punch-in",
+      "narration": "没有事故，没有施工，车怎么就自己堵死了？这就是交通物理学里著名的幽灵堵车。",
+      "visual": {
+        "type": "title",
+        "kicker": "交通物理学",
+        "title": "凭空长出来的\n幽灵堵车",
+        "subtitle": "没有事故，没有施工，车流怎么会自己崩溃？"
+      }
+    },
+    {
+      "id": "ring-exp",
+      "chapter": "环形跑道实验",
+      "accent": "cyan",
+      "move": "spiral-dive",
+      "source": "Sugiyama et al., New Journal of Physics, 2008",
+      "narration": "{2008年|二零零八年}，日本名古屋大学做了个经典实验。二十二辆车，在两百三十米的环形跑道上匀速开，没有任何红绿灯和障碍。可不到半分钟，仅仅因为有人轻点了一下刹车，一道红色的堵车带就凭空长了出来。",
+      "visual": {
+        "type": "custom",
+        "component": "RingExperiment",
+        "props": { "mode": "emerge" }
+      }
+    },
+    {
+      "id": "backwards",
+      "accent": "red",
+      "move": "orbit-arc",
+      "source": "Bando 最优速度模型仿真（22 辆 / 230 m）",
+      "narration": "更反直觉的是，你看堵车带移动的方向。所有车都在往前开，可堵车本身，却在逆着车流向后传播。",
+      "visual": {
+        "type": "custom",
+        "component": "RingExperiment",
+        "props": { "mode": "backwards" }
+      }
+    },
+    {
+      "id": "wave-nature",
+      "chapter": "堵车是一种波",
+      "accent": "cyan",
+      "move": "bank-turn",
+      "narration": "所以堵车根本不是一堆静止的车，它是一种密度波。就像海浪，水分子只在原地上下起伏，波形却能传出几公里。",
+      "visual": {
+        "type": "custom",
+        "component": "OceanVsTraffic",
+        "props": {}
+      }
+    },
+    {
+      "id": "delay-slam",
+      "chapter": "为什么会被放大",
+      "accent": "red",
+      "move": "punch-in",
+      "source": "驾驶反应时间统计（典型值 0.7~1.5 s）",
+      "narration": "凭什么轻轻一脚刹车，能把整条高速拖垮？罪魁祸首，是人类大约一秒钟的反应延迟。",
+      "visual": {
+        "type": "slam",
+        "value": "1.0",
+        "unit": "秒",
+        "label": "人类看到前车尾灯后的典型反应延迟",
+        "labelAt": 0,
+        "at": "1@一秒钟",
+        "note": "晚踩一秒，就得**更重地刹**",
+        "noteAt": "1@反应延迟",
+        "hot": true
+      }
+    },
+    {
+      "id": "chain",
+      "accent": "red",
+      "move": "whip-right",
+      "source": "跟驰逐级放大效应示意",
+      "narration": "第一辆车只慢了五公里。第二辆车晚一秒才看见尾灯，为了保安全，多踩了一点刹车。传到第五辆车，速度直接归零，整条车道被彻底截停。",
+      "visual": {
+        "type": "custom",
+        "component": "ReactionChain",
+        "props": {}
+      }
+    },
+    {
+      "id": "phase",
+      "chapter": "相变临界点",
+      "accent": "red",
+      "move": "swoop-over",
+      "source": "交通流基本图（示意）",
+      "narration": "车很少时，一脚刹车很快就被消化掉。可一旦车流密度跨过每公里二十辆的临界线，道路就会像水结冰一样发生相变，任何微小的抖动都会滚雪球。",
+      "visual": {
+        "type": "plot",
+        "expr": "x <= 22 ? x * 95 : Math.max(250, 2090 - (x - 22) * 34)",
+        "domain": [0, 75],
+        "range": [0, 2400],
+        "xLabel": "车流密度（辆/公里）",
+        "yLabel": "通行流量（辆/小时）",
+        "area": true,
+        "marks": [
+          { "x": 22, "label": "临界相变点", "at": "1@临界线" }
+        ],
+        "caption": "跨过临界密度\n车流像水结冰一样**失稳**",
+        "captionAt": "1@相变"
+      }
+    },
+    {
+      "id": "formula",
+      "accent": "cyan",
+      "move": "drift-peek",
+      "source": "Bando et al., Physical Review E, 1995",
+      "narration": "物理学家用这个跟驰方程算出了它的本质。只要司机对车距变化过于敏感，或者反应太慢，原本均匀的车流就会在数学上失去稳定。",
+      "visual": {
+        "type": "formula",
+        "title": "Bando 最优速度模型",
+        "tex": "\\ddot{x}_n = a\\,\\bigl[\\,V(\\Delta x_n) - \\dot{x}_n\\,\\bigr]",
+        "notes": [
+          { "text": "Δxₙ 前后车距 · V(Δxₙ) 期望车速", "at": 0 },
+          { "text": "当反应敏感度 **a < 2V′** 时，微小扰动必然自发放大", "at": "1@失去稳定" }
+        ]
+      }
+    },
+    {
+      "id": "five-percent",
+      "chapter": "怎么消掉幽灵堵车",
+      "accent": "cyan",
+      "move": "slingshot",
+      "source": "Stern et al., Univ. of Arizona, 2018",
+      "narration": "难道要等全人类都换上自动驾驶，才能治好它？{2018年|二零一八年}亚利桑那大学的实验给出了一个惊人数字：只要百分之五。",
+      "visual": {
+        "type": "slam",
+        "value": "5",
+        "unit": "%",
+        "label": "只需要车流中极少数的平稳缓冲车",
+        "labelAt": 0,
+        "at": "1@百分之五",
+        "note": "22 辆车里，**只需 1 辆**",
+        "noteAt": "1@百分之五",
+        "hot": false
+      }
+    },
+    {
+      "id": "dampener",
+      "accent": "cyan",
+      "move": "spiral-dive",
+      "source": "Bando OVM 对比仿真 · Stern et al., 2018",
+      "narration": "同样是二十二辆车，左边全是急刹急加的人类司机，堵车波越滚越大。右边只把其中一辆车换成平稳留距的缓冲车，它就像一块海绵，把整个刹车波直接吞掉了，车队均速反而高出两成。",
+      "visual": {
+        "type": "custom",
+        "component": "DampenerCompare",
+        "props": {}
+      }
+    },
+    {
+      "id": "takeaway",
+      "chapter": "上路怎么做",
+      "accent": "cyan",
+      "move": "diagonal-glide",
+      "narration": "下次再遇到莫名其妙的走走停停，你一个人就能当这块海绵。第一，跟前车留出两秒缓冲距；第二，尽量用松油门代替急刹车；第三，不抢那一个车位，稳住匀速。",
+      "visual": {
+        "type": "custom",
+        "component": "SpongeDemo",
+        "props": {}
+      }
+    },
+    {
+      "id": "outro",
+      "chapter": "结尾",
+      "accent": "red",
+      "hold": 2.8,
+      "narration": "幽灵堵车不是某一个坏司机造成的，而是每个人紧贴前车叠加出的共振。下次上高速，你会当贴尾的油门，还是当消波的减震器？关注我，下期见。",
+      "visual": {
+        "type": "outro",
+        "title": "堵车不是某个人的错\n而是紧贴前车叠加出的**共振**",
+        "text": "下次上高速，你当油门，还是当减震器？",
+        "cta": "关注我，下期见"
+      }
+    }
+  ]
+}

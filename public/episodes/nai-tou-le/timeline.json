@@ -1,0 +1,492 @@
+{
+  "slug": "nai-tou-le",
+  "title": "小红点背后\n奶头乐怎么偷走你的时间？",
+  "subtitle": "从指尖一次上滑，看懂廉价多巴胺的完整闭环",
+  "series": "VIBE 知识",
+  "theme": "gallery",
+  "themeOverrides": {
+    "bg": "#F4F0E6",
+    "bg2": "#EBE4D5",
+    "ink": "#16181E",
+    "dim": "#6B6860",
+    "faint": "rgba(22,24,30,0.09)",
+    "hot": "#E03A2F",
+    "cool": "#2356A8",
+    "panel": "rgba(255,253,248,0.9)",
+    "accents": {
+      "cyan": "#2356A8",
+      "violet": "#5E4FA2",
+      "magenta": "#E03A2F",
+      "amber": "#D97706",
+      "red": "#E03A2F",
+      "green": "#1F7A5C",
+      "hot": "#E03A2F",
+      "cool": "#2356A8",
+      "ink": "#16181E"
+    }
+  },
+  "camera": "spatial",
+  "bgEffect": "dot-grid",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "durationInFrames": 2886,
+  "bgm": "music/bgm.mp3",
+  "bgmVolume": 0.12,
+  "scenes": [
+    {
+      "id": "s01-dot",
+      "chapter": "一颗小红点",
+      "from": 0,
+      "dur": 201,
+      "accent": "red",
+      "sfx": null,
+      "visual": {
+        "type": "custom",
+        "component": "Act1PhoneEntry",
+        "props": {}
+      },
+      "cues": [
+        {
+          "text": "你有没有注意过，手机右上角这个小红点？",
+          "from": 6,
+          "dur": 79,
+          "audio": "episodes/nai-tou-le/audio/2752e9d55af3.mp3",
+          "lines": [
+            {
+              "text": "你有没有注意过，手机右上角这个小红点？",
+              "from": 0,
+              "dur": 85
+            }
+          ]
+        },
+        {
+          "text": "本来只是想看一眼时间，手指却先一步点了上去。",
+          "from": 91,
+          "dur": 96,
+          "audio": "episodes/nai-tou-le/audio/0507e7eb5a6b.mp3",
+          "lines": [
+            {
+              "text": "本来只是想看一眼时间，手指却先一步点了上去",
+              "from": 0,
+              "dur": 102
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02-loop",
+      "chapter": "屏幕里的机关",
+      "from": 201,
+      "dur": 395,
+      "accent": "red",
+      "sfx": "whoosh",
+      "move": "orbit-arc",
+      "visual": {
+        "type": "custom",
+        "component": "Act1SkinnerMirror",
+        "props": {}
+      },
+      "source": "B. F. Skinner, Schedules of Reinforcement, 1957",
+      "cues": [
+        {
+          "text": "手指每往上划一次，就像心理学里的斯金纳箱，按下一次杠杆。",
+          "from": 6,
+          "dur": 136,
+          "audio": "episodes/nai-tou-le/audio/b8a290bb8ec7.mp3",
+          "lines": [
+            {
+              "text": "手指每往上划一次，就像心理学里的斯金纳箱",
+              "from": 0,
+              "dur": 103
+            },
+            {
+              "text": "按下一次杠杆",
+              "from": 103,
+              "dur": 39
+            }
+          ]
+        },
+        {
+          "text": "有时是无聊的空包，有时突然爆出一条让你停不下来的爆款。",
+          "from": 148,
+          "dur": 118,
+          "audio": "episodes/nai-tou-le/audio/665f83b2b9d7.mp3",
+          "lines": [
+            {
+              "text": "有时是无聊的空包",
+              "from": 0,
+              "dur": 38
+            },
+            {
+              "text": "有时突然爆出一条让你停不下来的爆款",
+              "from": 38,
+              "dur": 86
+            }
+          ]
+        },
+        {
+          "text": "正是这种猜不到下一次的随机感，把你死死锁在屏幕前。",
+          "from": 272,
+          "dur": 109,
+          "audio": "episodes/nai-tou-le/audio/cef67367c304.mp3",
+          "lines": [
+            {
+              "text": "正是这种猜不到下一次的随机感",
+              "from": 0,
+              "dur": 66
+            },
+            {
+              "text": "把你死死锁在屏幕前",
+              "from": 66,
+              "dur": 49
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03-peak",
+      "chapter": "屏幕里的机关",
+      "from": 596,
+      "dur": 298,
+      "accent": "red",
+      "sfx": "whoosh",
+      "move": "bank-turn",
+      "visual": {
+        "type": "custom",
+        "component": "Act1DopamineWave",
+        "props": {}
+      },
+      "source": "Schultz et al., Science, 1997（奖赏预测误差示意）",
+      "cues": [
+        {
+          "text": "神经科学发现，多巴胺冲到顶峰的瞬间，根本不是你笑出来的那一刻。",
+          "from": 6,
+          "dur": 136,
+          "audio": "episodes/nai-tou-le/audio/d5aad19bb69d.mp3",
+          "lines": [
+            {
+              "text": "神经科学发现，多巴胺冲到顶峰的瞬间",
+              "from": 0,
+              "dur": 78
+            },
+            {
+              "text": "根本不是你笑出来的那一刻",
+              "from": 78,
+              "dur": 64
+            }
+          ]
+        },
+        {
+          "text": "而是你手指刚划上去、心里期待下一条会更好看的那零点五秒。",
+          "from": 148,
+          "dur": 136,
+          "audio": "episodes/nai-tou-le/audio/0b70ea2699da.mp3",
+          "lines": [
+            {
+              "text": "而是你手指刚划上去",
+              "from": 0,
+              "dur": 47
+            },
+            {
+              "text": "心里期待下一条会更好看的那零点五秒",
+              "from": 47,
+              "dur": 95
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04-zoomout",
+      "chapter": "拉远看人群",
+      "from": 894,
+      "dur": 472,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "move": "pull-reveal",
+      "visual": {
+        "type": "custom",
+        "component": "Act2CrowdWorld",
+        "props": {
+          "phase": "split"
+        }
+      },
+      "source": "《全球化陷阱》· 1995 年旧金山费尔蒙特酒店会议",
+      "cues": [
+        {
+          "text": "把镜头拉远，被锁住的不只你一个人。",
+          "from": 6,
+          "dur": 84,
+          "audio": "episodes/nai-tou-le/audio/deadd7914e2f.mp3",
+          "lines": [
+            {
+              "text": "把镜头拉远，被锁住的不只你一个人",
+              "from": 0,
+              "dur": 90
+            }
+          ]
+        },
+        {
+          "text": "1995年旧金山的一场闭门会议上，政商领袖们推演过一个残酷的二八社会：未来只需要百分之二十的精英，就能维持世界运转。",
+          "from": 96,
+          "dur": 288,
+          "audio": "episodes/nai-tou-le/audio/f5fbc966376d.mp3",
+          "lines": [
+            {
+              "text": "1995年旧金山的一场闭门会议上",
+              "from": 0,
+              "dur": 85
+            },
+            {
+              "text": "政商领袖们推演过一个残酷的二八社会",
+              "from": 85,
+              "dur": 91
+            },
+            {
+              "text": "未来只需要百分之二十的精英，就能维持世界运转",
+              "from": 176,
+              "dur": 118
+            }
+          ]
+        },
+        {
+          "text": "剩下百分之八十的人，怎么办？",
+          "from": 390,
+          "dur": 68,
+          "audio": "episodes/nai-tou-le/audio/2aea77882a01.mp3",
+          "lines": [
+            {
+              "text": "剩下百分之八十的人，怎么办？",
+              "from": 0,
+              "dur": 74
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05-pacify",
+      "chapter": "拉远看人群",
+      "from": 1366,
+      "dur": 380,
+      "accent": "red",
+      "sfx": "whoosh",
+      "move": "spiral-dive",
+      "visual": {
+        "type": "custom",
+        "component": "Act2CrowdWorld",
+        "props": {
+          "phase": "pacify"
+        }
+      },
+      "source": "布热津斯基提出 Tittytainment（1995）",
+      "cues": [
+        {
+          "text": "美国前国家安全顾问布热津斯基，给他们想了个办法，叫奶头乐。",
+          "from": 6,
+          "dur": 145,
+          "audio": "episodes/nai-tou-le/audio/b98718e99e1c.mp3",
+          "lines": [
+            {
+              "text": "美国前国家安全顾问布热津斯基，给他们想了个办法",
+              "from": 0,
+              "dur": 123
+            },
+            {
+              "text": "叫奶头乐",
+              "from": 123,
+              "dur": 28
+            }
+          ]
+        },
+        {
+          "text": "用海量廉价、随时可得的娱乐，像给婴儿塞上奶嘴一样，把百分之八十的焦躁，温和地麻醉掉。",
+          "from": 157,
+          "dur": 209,
+          "audio": "episodes/nai-tou-le/audio/a40aa8f9dd15.mp3",
+          "lines": [
+            {
+              "text": "用海量廉价、随时可得的娱乐，像给婴儿塞上奶嘴一样",
+              "from": 0,
+              "dur": 124
+            },
+            {
+              "text": "把百分之八十的焦躁，温和地麻醉掉",
+              "from": 124,
+              "dur": 91
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06-mine",
+      "chapter": "时间的生意",
+      "from": 1746,
+      "dur": 295,
+      "accent": "red",
+      "sfx": "whoosh",
+      "move": "orbit-arc",
+      "visual": {
+        "type": "custom",
+        "component": "Act2AttentionMine",
+        "props": {}
+      },
+      "source": "中国网络视听发展研究报告（2024）",
+      "cues": [
+        {
+          "text": "只是今天，根本不需要什么秘密会议来密谋。",
+          "from": 6,
+          "dur": 91,
+          "audio": "episodes/nai-tou-le/audio/788209ed153d.mp3",
+          "lines": [
+            {
+              "text": "只是今天，根本不需要什么秘密会议来密谋",
+              "from": 0,
+              "dur": 97
+            }
+          ]
+        },
+        {
+          "text": "当你我每天平均交出两个半小时，无数人的注意力汇在一起，就成了免费时代最暴利的矿产。",
+          "from": 103,
+          "dur": 178,
+          "audio": "episodes/nai-tou-le/audio/f71527d2dcd3.mp3",
+          "lines": [
+            {
+              "text": "当你我每天平均交出两个半小时",
+              "from": 0,
+              "dur": 66
+            },
+            {
+              "text": "无数人的注意力汇在一起",
+              "from": 66,
+              "dur": 52
+            },
+            {
+              "text": "就成了免费时代最暴利的矿产",
+              "from": 118,
+              "dur": 66
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07-return",
+      "chapter": "回到你的桌面",
+      "from": 2041,
+      "dur": 402,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "returnTo": "s01-dot",
+      "visual": {
+        "type": "custom",
+        "component": "Act3ReturnPhone",
+        "props": {}
+      },
+      "cues": [
+        {
+          "text": "想拿回主动权，靠的不是跟算法硬拼意志力，而是回到你手边这部手机，亲手改掉摩擦系数。",
+          "from": 6,
+          "dur": 216,
+          "audio": "episodes/nai-tou-le/audio/a8ee09f2e97c.mp3",
+          "lines": [
+            {
+              "text": "想拿回主动权，靠的不是跟算法硬拼意志力",
+              "from": 0,
+              "dur": 105
+            },
+            {
+              "text": "而是回到你手边这部手机，亲手改掉摩擦系数",
+              "from": 105,
+              "dur": 117
+            }
+          ]
+        },
+        {
+          "text": "关掉红点推送，把短视频移出首屏，把想读的书放到伸手就能够到的地方。",
+          "from": 228,
+          "dur": 160,
+          "audio": "episodes/nai-tou-le/audio/a3ff028f947c.mp3",
+          "lines": [
+            {
+              "text": "关掉红点推送，把短视频移出首屏",
+              "from": 0,
+              "dur": 75
+            },
+            {
+              "text": "把想读的书放到伸手就能够到的地方",
+              "from": 75,
+              "dur": 91
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s08-outro",
+      "chapter": "结尾",
+      "from": 2443,
+      "dur": 443,
+      "accent": "red",
+      "sfx": "whoosh",
+      "move": "pull-reveal",
+      "visual": {
+        "type": "outro",
+        "title": "它没有强迫你\n只是让你**心甘情愿交出时间**",
+        "text": "今晚，你是被算法喂饱，还是自己挑食？",
+        "cta": "关注我，下期见"
+      },
+      "cues": [
+        {
+          "text": "奶头乐从没强迫过你，它只是用最低的门槛，让你心甘情愿交出时间。",
+          "from": 6,
+          "dur": 154,
+          "audio": "episodes/nai-tou-le/audio/15bf63b90dc2.mp3",
+          "lines": [
+            {
+              "text": "奶头乐从没强迫过你，它只是用最低的门槛",
+              "from": 0,
+              "dur": 99
+            },
+            {
+              "text": "让你心甘情愿交出时间",
+              "from": 99,
+              "dur": 61
+            }
+          ]
+        },
+        {
+          "text": "今晚放下手机之前，你是被算法喂饱，还是自己挑食？",
+          "from": 166,
+          "dur": 125,
+          "audio": "episodes/nai-tou-le/audio/32c3280eeafc.mp3",
+          "lines": [
+            {
+              "text": "今晚放下手机之前，你是被算法喂饱，还是自己挑食？",
+              "from": 0,
+              "dur": 131
+            }
+          ]
+        },
+        {
+          "text": "关注我，下期见。",
+          "from": 297,
+          "dur": 48,
+          "audio": "episodes/nai-tou-le/audio/82de3c88a631.mp3",
+          "lines": [
+            {
+              "text": "关注我，下期见",
+              "from": 0,
+              "dur": 54
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

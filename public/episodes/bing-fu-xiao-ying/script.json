@@ -1,0 +1,134 @@
+{
+  "title": "一只杯子涨价两倍\n禀赋效应怎么绑架你的钱包？",
+  "subtitle": "为什么东西一到自己手里，就突然舍不得放手",
+  "series": "VIBE 知识",
+  "prompt": "做一期关于禀赋效应的科普视频，采用 Cinema Rig 双层 3D 架构",
+  "theme": "gallery",
+  "themeOverrides": {
+    "bg": "#F6F2EA",
+    "bg2": "#ECE5D8",
+    "ink": "#181A20",
+    "dim": "#6A665E",
+    "faint": "rgba(24,26,32,0.09)",
+    "hot": "#C94A29",
+    "cool": "#1F5B78",
+    "panel": "rgba(255,253,249,0.92)",
+    "accents": {
+      "cyan": "#1F5B78",
+      "violet": "#5D4E8C",
+      "magenta": "#C94A29",
+      "amber": "#C48A1E",
+      "red": "#C94A29",
+      "green": "#21735A",
+      "hot": "#C94A29",
+      "cool": "#1F5B78",
+      "ink": "#181A20"
+    }
+  },
+  "camera": "spatial",
+  "bgEffect": "threads",
+  "voice": { "provider": "edge", "name": "zh-CN-YunxiNeural", "rate": "+8%" },
+  "scenes": [
+    {
+      "id": "s01-mug",
+      "chapter": "一只普通杯子",
+      "accent": "red",
+      "narration": "商场货架上一只三十块钱的马克杯，路过时你可能看都不会多看一眼。但只要有人把它免费送给你，短短三分钟，它在你心里就会突然涨价。",
+      "visual": {
+        "type": "custom",
+        "component": "MugEntry",
+        "props": {}
+      }
+    },
+    {
+      "id": "s02-cornell",
+      "chapter": "康奈尔杯子实验",
+      "accent": "red",
+      "move": "orbit-arc",
+      "source": "Kahneman, Knetsch & Thaler, JPE, 1990",
+      "narration": "{1990年|一九九零年}，诺奖得主理查德·塞勒在康奈尔大学做了场经典实验。一半学生免费领到一只印着校徽的杯子，要卖掉它，他们平均开口七点一二美元。而没领到杯子的同学，最高只愿出二点八七美元去买。同一只杯子，仅仅因为写上了你的名字，身价直接翻了二点五倍。",
+      "visual": {
+        "type": "custom",
+        "component": "CornellScale",
+        "props": {}
+      }
+    },
+    {
+      "id": "s03-brain",
+      "chapter": "失去比得到更痛",
+      "accent": "red",
+      "move": "bank-turn",
+      "source": "Kahneman & Tversky, Prospect Theory, 1979",
+      "narration": "这就是行为经济学里的禀赋效应。根源藏在人类大脑的损失厌恶里：捡到一百块的快乐，远远抵不上丢掉一百块的痛苦。在心理账本上，失去一单位的痛感，大约是得到同样东西快感的二点二五倍。",
+      "visual": {
+        "type": "custom",
+        "component": "LossAversionCurve",
+        "props": {}
+      }
+    },
+    {
+      "id": "s04-ownership",
+      "chapter": "摸一下就上头",
+      "accent": "amber",
+      "move": "spiral-dive",
+      "source": "Peck & Shu, Journal of Consumer Research, 2009",
+      "narration": "更可怕的是，你甚至不需要真正买下它。研究发现，只要把商品捧在手里摸上三十秒，大脑就会自动激活心理所有权，提前把它划进我的领地。",
+      "visual": {
+        "type": "custom",
+        "component": "TouchMeter",
+        "props": {}
+      }
+    },
+    {
+      "id": "s05-traps",
+      "chapter": "商家的温柔陷阱",
+      "accent": "red",
+      "move": "pull-reveal",
+      "source": "商业行为设计 · 免费试用与无理由退货机制",
+      "narration": "所以你才会在到处看见这些温柔的邀请：软件七天免费试用、新车免费开回家试驾、衣服七天无理由退货。商家根本不怕你退，因为只要东西先住进你家，退货就变成了割肉。",
+      "visual": {
+        "type": "custom",
+        "component": "RetailTraps",
+        "props": {}
+      }
+    },
+    {
+      "id": "s06-sunk",
+      "chapter": "越堆越满的房间",
+      "accent": "cyan",
+      "move": "orbit-arc",
+      "narration": "这也是为什么二手平台上，大家总觉得自己的旧耳机、旧衣服值个高价，挂半年没人买也宁可留着吃灰。你舍不得的不是它现在的用处，而是剥离所有权那一刻的痛感。",
+      "visual": {
+        "type": "custom",
+        "component": "ResaleGap",
+        "props": {}
+      }
+    },
+    {
+      "id": "s07-return",
+      "chapter": "回到理性视角",
+      "accent": "cyan",
+      "returnTo": "s01-mug",
+      "narration": "想拆掉这个心理滤镜，只要回到最初，问自己一个反直觉的问题：假如我现在没有这只杯子，手里只有等价的现金，我还愿意花这笔钱把它买回来吗？如果答案是不愿意，那就果断放手。",
+      "visual": {
+        "type": "custom",
+        "component": "CashSwapTest",
+        "props": {}
+      }
+    },
+    {
+      "id": "s08-outro",
+      "chapter": "结尾",
+      "accent": "red",
+      "move": "pull-reveal",
+      "hold": 2.2,
+      "narration": "很多时候，真正值钱的不是你手里的东西，而是你给它贴上的我的标签。下次舍不得放手之前，先问问自己：是它真的好，还是刚好属于你？关注我，下期见。",
+      "visual": {
+        "type": "outro",
+        "title": "值钱的往往不是物品本身\n而是那张**「属于我」的标签**",
+        "text": "下次舍不得放手前，先问一句：给我现金，我还会买它吗？",
+        "cta": "关注我，下期见"
+      }
+    }
+  ]
+}

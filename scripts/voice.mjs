@@ -141,7 +141,7 @@ for (const [si, s] of script.scenes.entries()) {
     else if (!pool.some((c) => c.text.includes(m[2]))) warnings.push(`${id} 的 ${where}="${at}"：句子里找不到「${m[2]}」`);
   }
   if (dur / FPS > 12) warnings.push(`${id} 有 ${(dur / FPS).toFixed(1)} 秒，超过 12 秒，考虑拆成两个画面`);
-  scenes.push({ id, chapter: s.chapter, from: cursor, dur, accent: s.accent, sfx: s.sfx === undefined ? (si === 0 ? null : "whoosh") : s.sfx, pose: s.pose, move: s.move, visual: s.visual, source: s.source, cues });
+  scenes.push({ id, chapter: s.chapter, from: cursor, dur, accent: s.accent, sfx: s.sfx === undefined ? (si === 0 ? null : "whoosh") : s.sfx, pose: s.pose, move: s.move, returnTo: s.returnTo, audioLead: s.audioLead, visual: s.visual, source: s.source, cues });
   cursor += dur;
 }
 

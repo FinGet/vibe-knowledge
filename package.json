@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": "^20.19.0 || ^22.13.0 || >=24" },
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
   "scripts": {
     "dev": "remotion studio",
     "voice": "node scripts/voice.mjs",
@@ -15,11 +17,16 @@
   },
   "dependencies": {
     "@remotion/cli": "4.0.539",
-    "@remotion/google-fonts": "4.0.539",
+    "@remotion/google-fonts": "^4.0.539",
+    "@remotion/tailwind-v4": "^4.0.539",
+    "clsx": "^2.1.1",
     "katex": "0.16.22",
+    "lucide-react": "^1.85.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "remotion": "4.0.539"
+    "remotion": "^4.0.539",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@types/katex": "0.16.7",

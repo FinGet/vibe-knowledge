@@ -1,0 +1,525 @@
+{
+  "slug": "bing-fu-xiao-ying",
+  "title": "一只杯子涨价两倍\n禀赋效应怎么绑架你的钱包？",
+  "subtitle": "为什么东西一到自己手里，就突然舍不得放手",
+  "series": "VIBE 知识",
+  "theme": "gallery",
+  "themeOverrides": {
+    "bg": "#F6F2EA",
+    "bg2": "#ECE5D8",
+    "ink": "#181A20",
+    "dim": "#6A665E",
+    "faint": "rgba(24,26,32,0.09)",
+    "hot": "#C94A29",
+    "cool": "#1F5B78",
+    "panel": "rgba(255,253,249,0.92)",
+    "accents": {
+      "cyan": "#1F5B78",
+      "violet": "#5D4E8C",
+      "magenta": "#C94A29",
+      "amber": "#C48A1E",
+      "red": "#C94A29",
+      "green": "#21735A",
+      "hot": "#C94A29",
+      "cool": "#1F5B78",
+      "ink": "#181A20"
+    }
+  },
+  "camera": "spatial",
+  "bgEffect": "threads",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "durationInFrames": 3427,
+  "bgm": "music/bgm.mp3",
+  "bgmVolume": 0.12,
+  "scenes": [
+    {
+      "id": "s01-mug",
+      "chapter": "一只普通杯子",
+      "from": 0,
+      "dur": 357,
+      "accent": "red",
+      "sfx": null,
+      "visual": {
+        "type": "custom",
+        "component": "MugEntry",
+        "props": {}
+      },
+      "cues": [
+        {
+          "text": "商场货架上一只三十块钱的马克杯，路过时你可能看都不会多看一眼。",
+          "from": 6,
+          "dur": 163,
+          "audio": "episodes/bing-fu-xiao-ying/audio/ccc12b9e109a.mp3",
+          "lines": [
+            {
+              "text": "商场货架上一只三十块钱的马克杯",
+              "from": 0,
+              "dur": 84
+            },
+            {
+              "text": "路过时你可能看都不会多看一眼",
+              "from": 84,
+              "dur": 85
+            }
+          ]
+        },
+        {
+          "text": "但只要有人把它免费送给你，短短三分钟，它在你心里就会突然涨价。",
+          "from": 175,
+          "dur": 168,
+          "audio": "episodes/bing-fu-xiao-ying/audio/da9d16223889.mp3",
+          "lines": [
+            {
+              "text": "但只要有人把它免费送给你，短短三分钟",
+              "from": 0,
+              "dur": 102
+            },
+            {
+              "text": "它在你心里就会突然涨价",
+              "from": 102,
+              "dur": 72
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02-cornell",
+      "chapter": "康奈尔杯子实验",
+      "from": 357,
+      "dur": 619,
+      "accent": "red",
+      "sfx": "whoosh",
+      "move": "orbit-arc",
+      "visual": {
+        "type": "custom",
+        "component": "CornellScale",
+        "props": {}
+      },
+      "source": "Kahneman, Knetsch & Thaler, JPE, 1990",
+      "cues": [
+        {
+          "text": "1990年，诺奖得主理查德·塞勒在康奈尔大学做了场经典实验。",
+          "from": 6,
+          "dur": 163,
+          "audio": "episodes/bing-fu-xiao-ying/audio/8237d0daebed.mp3",
+          "lines": [
+            {
+              "text": "1990年",
+              "from": 0,
+              "dur": 29
+            },
+            {
+              "text": "诺奖得主理查德·塞勒在康奈尔大学做了场经典实验",
+              "from": 29,
+              "dur": 140
+            }
+          ]
+        },
+        {
+          "text": "一半学生免费领到一只印着校徽的杯子，要卖掉它，他们平均开口七点一二美元。",
+          "from": 175,
+          "dur": 175,
+          "audio": "episodes/bing-fu-xiao-ying/audio/60c134d26386.mp3",
+          "lines": [
+            {
+              "text": "一半学生免费领到一只印着校徽的杯子，要卖掉它",
+              "from": 0,
+              "dur": 111
+            },
+            {
+              "text": "他们平均开口七点一二美元",
+              "from": 111,
+              "dur": 70
+            }
+          ]
+        },
+        {
+          "text": "而没领到杯子的同学，最高只愿出二点八七美元去买。",
+          "from": 356,
+          "dur": 108,
+          "audio": "episodes/bing-fu-xiao-ying/audio/ddf276611367.mp3",
+          "lines": [
+            {
+              "text": "而没领到杯子的同学，最高只愿出二点八七美元去买",
+              "from": 0,
+              "dur": 114
+            }
+          ]
+        },
+        {
+          "text": "同一只杯子，仅仅因为写上了你的名字，身价直接翻了二点五倍。",
+          "from": 470,
+          "dur": 135,
+          "audio": "episodes/bing-fu-xiao-ying/audio/642422274916.mp3",
+          "lines": [
+            {
+              "text": "同一只杯子，仅仅因为写上了你的名字",
+              "from": 0,
+              "dur": 83
+            },
+            {
+              "text": "身价直接翻了二点五倍",
+              "from": 83,
+              "dur": 58
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03-brain",
+      "chapter": "失去比得到更痛",
+      "from": 976,
+      "dur": 440,
+      "accent": "red",
+      "sfx": "whoosh",
+      "move": "bank-turn",
+      "visual": {
+        "type": "custom",
+        "component": "LossAversionCurve",
+        "props": {}
+      },
+      "source": "Kahneman & Tversky, Prospect Theory, 1979",
+      "cues": [
+        {
+          "text": "这就是行为经济学里的禀赋效应。",
+          "from": 6,
+          "dur": 60,
+          "audio": "episodes/bing-fu-xiao-ying/audio/5819451dd55e.mp3",
+          "lines": [
+            {
+              "text": "这就是行为经济学里的禀赋效应",
+              "from": 0,
+              "dur": 66
+            }
+          ]
+        },
+        {
+          "text": "根源藏在人类大脑的损失厌恶里：捡到一百块的快乐，远远抵不上丢掉一百块的痛苦。",
+          "from": 72,
+          "dur": 178,
+          "audio": "episodes/bing-fu-xiao-ying/audio/59919adb77d1.mp3",
+          "lines": [
+            {
+              "text": "根源藏在人类大脑的损失厌恶里：捡到一百块的快乐",
+              "from": 0,
+              "dur": 112
+            },
+            {
+              "text": "远远抵不上丢掉一百块的痛苦",
+              "from": 112,
+              "dur": 72
+            }
+          ]
+        },
+        {
+          "text": "在心理账本上，失去一单位的痛感，大约是得到同样东西快感的二点二五倍。",
+          "from": 256,
+          "dur": 170,
+          "audio": "episodes/bing-fu-xiao-ying/audio/6db56a7c9a91.mp3",
+          "lines": [
+            {
+              "text": "在心理账本上，失去一单位的痛感",
+              "from": 0,
+              "dur": 77
+            },
+            {
+              "text": "大约是得到同样东西快感的二点二五倍",
+              "from": 77,
+              "dur": 99
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04-ownership",
+      "chapter": "摸一下就上头",
+      "from": 1416,
+      "dur": 341,
+      "accent": "amber",
+      "sfx": "whoosh",
+      "move": "spiral-dive",
+      "visual": {
+        "type": "custom",
+        "component": "TouchMeter",
+        "props": {}
+      },
+      "source": "Peck & Shu, Journal of Consumer Research, 2009",
+      "cues": [
+        {
+          "text": "更可怕的是，你甚至不需要真正买下它。",
+          "from": 6,
+          "dur": 102,
+          "audio": "episodes/bing-fu-xiao-ying/audio/d364757d3886.mp3",
+          "lines": [
+            {
+              "text": "更可怕的是，你甚至不需要真正买下它",
+              "from": 0,
+              "dur": 108
+            }
+          ]
+        },
+        {
+          "text": "研究发现，只要把商品捧在手里摸上三十秒，大脑就会自动激活心理所有权，提前把它划进我的领地。",
+          "from": 114,
+          "dur": 213,
+          "audio": "episodes/bing-fu-xiao-ying/audio/32866679dff1.mp3",
+          "lines": [
+            {
+              "text": "研究发现，只要把商品捧在手里摸上三十秒",
+              "from": 0,
+              "dur": 94
+            },
+            {
+              "text": "大脑就会自动激活心理所有权",
+              "from": 94,
+              "dur": 68
+            },
+            {
+              "text": "提前把它划进我的领地",
+              "from": 162,
+              "dur": 57
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05-traps",
+      "chapter": "商家的温柔陷阱",
+      "from": 1757,
+      "dur": 420,
+      "accent": "red",
+      "sfx": "whoosh",
+      "move": "pull-reveal",
+      "visual": {
+        "type": "custom",
+        "component": "RetailTraps",
+        "props": {}
+      },
+      "source": "商业行为设计 · 免费试用与无理由退货机制",
+      "cues": [
+        {
+          "text": "所以你才会在到处看见这些温柔的邀请：软件七天免费试用、新车免费开回家试驾、衣服七天无理由退货。",
+          "from": 6,
+          "dur": 252,
+          "audio": "episodes/bing-fu-xiao-ying/audio/07bf3265fa39.mp3",
+          "lines": [
+            {
+              "text": "所以你才会在到处看见这些温柔的邀请",
+              "from": 0,
+              "dur": 100
+            },
+            {
+              "text": "软件七天免费试用、新车免费开回家试驾",
+              "from": 100,
+              "dur": 100
+            },
+            {
+              "text": "衣服七天无理由退货",
+              "from": 200,
+              "dur": 58
+            }
+          ]
+        },
+        {
+          "text": "商家根本不怕你退，因为只要东西先住进你家，退货就变成了割肉。",
+          "from": 264,
+          "dur": 142,
+          "audio": "episodes/bing-fu-xiao-ying/audio/f4ed23f62d27.mp3",
+          "lines": [
+            {
+              "text": "商家根本不怕你退，因为只要东西先住进你家",
+              "from": 0,
+              "dur": 100
+            },
+            {
+              "text": "退货就变成了割肉",
+              "from": 100,
+              "dur": 48
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06-sunk",
+      "chapter": "越堆越满的房间",
+      "from": 2177,
+      "dur": 402,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "move": "orbit-arc",
+      "visual": {
+        "type": "custom",
+        "component": "ResaleGap",
+        "props": {}
+      },
+      "cues": [
+        {
+          "text": "这也是为什么二手平台上，大家总觉得自己的旧耳机、旧衣服值个高价，挂半年没人买也宁可留着吃灰。",
+          "from": 6,
+          "dur": 243,
+          "audio": "episodes/bing-fu-xiao-ying/audio/03b643948398.mp3",
+          "lines": [
+            {
+              "text": "这也是为什么二手平台上，大家总觉得自己的旧耳机",
+              "from": 0,
+              "dur": 127
+            },
+            {
+              "text": "旧衣服值个高价，挂半年没人买也宁可留着吃灰",
+              "from": 127,
+              "dur": 122
+            }
+          ]
+        },
+        {
+          "text": "你舍不得的不是它现在的用处，而是剥离所有权那一刻的痛感。",
+          "from": 255,
+          "dur": 133,
+          "audio": "episodes/bing-fu-xiao-ying/audio/0d9b79ca6681.mp3",
+          "lines": [
+            {
+              "text": "你舍不得的不是它现在的用处",
+              "from": 0,
+              "dur": 67
+            },
+            {
+              "text": "而是剥离所有权那一刻的痛感",
+              "from": 67,
+              "dur": 72
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07-return",
+      "chapter": "回到理性视角",
+      "from": 2579,
+      "dur": 401,
+      "accent": "cyan",
+      "sfx": "whoosh",
+      "returnTo": "s01-mug",
+      "visual": {
+        "type": "custom",
+        "component": "CashSwapTest",
+        "props": {}
+      },
+      "cues": [
+        {
+          "text": "想拆掉这个心理滤镜，只要回到最初，问自己一个反直觉的问题：假如我现在没有这只杯子，手里只有等价的现金，我还愿意花这笔钱把它买回来吗？",
+          "from": 6,
+          "dur": 305,
+          "audio": "episodes/bing-fu-xiao-ying/audio/391f7e18fa7f.mp3",
+          "lines": [
+            {
+              "text": "想拆掉这个心理滤镜，只要回到最初",
+              "from": 0,
+              "dur": 76
+            },
+            {
+              "text": "问自己一个反直觉的问题：假如我现在没有这只杯子",
+              "from": 76,
+              "dur": 112
+            },
+            {
+              "text": "手里只有等价的现金",
+              "from": 188,
+              "dur": 46
+            },
+            {
+              "text": "我还愿意花这笔钱把它买回来吗？",
+              "from": 234,
+              "dur": 77
+            }
+          ]
+        },
+        {
+          "text": "如果答案是不愿意，那就果断放手。",
+          "from": 317,
+          "dur": 70,
+          "audio": "episodes/bing-fu-xiao-ying/audio/22fe29df01b6.mp3",
+          "lines": [
+            {
+              "text": "如果答案是不愿意，那就果断放手",
+              "from": 0,
+              "dur": 76
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s08-outro",
+      "chapter": "结尾",
+      "from": 2980,
+      "dur": 447,
+      "accent": "red",
+      "sfx": "whoosh",
+      "move": "pull-reveal",
+      "visual": {
+        "type": "outro",
+        "title": "值钱的往往不是物品本身\n而是那张**「属于我」的标签**",
+        "text": "下次舍不得放手前，先问一句：给我现金，我还会买它吗？",
+        "cta": "关注我，下期见"
+      },
+      "cues": [
+        {
+          "text": "很多时候，真正值钱的不是你手里的东西，而是你给它贴上的我的标签。",
+          "from": 6,
+          "dur": 151,
+          "audio": "episodes/bing-fu-xiao-ying/audio/158382a9f9e7.mp3",
+          "lines": [
+            {
+              "text": "很多时候，真正值钱的不是你手里的东西",
+              "from": 0,
+              "dur": 89
+            },
+            {
+              "text": "而是你给它贴上的我的标签",
+              "from": 89,
+              "dur": 68
+            }
+          ]
+        },
+        {
+          "text": "下次舍不得放手之前，先问问自己：是它真的好，还是刚好属于你？",
+          "from": 163,
+          "dur": 150,
+          "audio": "episodes/bing-fu-xiao-ying/audio/5b6634bbc8ea.mp3",
+          "lines": [
+            {
+              "text": "下次舍不得放手之前，先问问自己：是它真的好",
+              "from": 0,
+              "dur": 110
+            },
+            {
+              "text": "还是刚好属于你？",
+              "from": 110,
+              "dur": 46
+            }
+          ]
+        },
+        {
+          "text": "关注我，下期见。",
+          "from": 319,
+          "dur": 48,
+          "audio": "episodes/bing-fu-xiao-ying/audio/82de3c88a631.mp3",
+          "lines": [
+            {
+              "text": "关注我，下期见",
+              "from": 0,
+              "dur": 54
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
